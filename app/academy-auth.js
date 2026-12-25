@@ -40,8 +40,7 @@
   window.handleSignUp = hostSignInOnly;
   window.handleForgotPassword = hostSignInOnly;
   window.handleChangePassword = function () {
-    notify('Manage your password in TIKORA Settings & Privacy.', true);
-    window.open(config.platformOrigin, '_blank', 'noopener');
+    notify('Manage your password in TIKORA Settings & Privacy. No separate Academy page will be opened.', true);
   };
   window.handleSignOut = function () {
     notify('Sign out from your TIKORA account to end this Academy session.', true);
@@ -179,7 +178,7 @@
 
     window.handleDeleteAccount = function () {
       notify('Academy uses your shared TIKORA account. Manage account deletion from TIKORA Settings & Privacy.', true);
-      window.open(config.platformOrigin, '_blank', 'noopener');
+      notify('Manage account deletion in TIKORA Settings & Privacy.', true);
     };
   } catch (error) {
     notify(error?.message || 'Shared TIKORA sign-in could not be loaded.', true);
