@@ -1,7 +1,7 @@
 /* Compact Academy main navigation. No internal sidebar is rendered. */
 (function (global) {
   'use strict';
-  var iconMap={index:'institution',courses:'book',classrooms:'classroom',tiktok:'resources',map:'map',about:'institution',contact:'messages',account:'profile'};
+  var iconMap={index:'institution',courses:'book',classrooms:'classroom',tiktok:'resources',map:'map',lifetools:'resources',lab3d:'resources',about:'institution',contact:'messages',account:'profile'};
   function icon(name){var n=document.createElement('span');n.setAttribute('data-ta-icon',name);n.setAttribute('aria-hidden','true');return n;}
   function group(nav,label,iconName,className,items){
     var g=document.createElement('div');g.className='ta-nav-group '+className;
@@ -45,12 +45,13 @@
     function take(s){var n=nav.querySelector(s);if(n){n.remove();linkIcon(n);}return n;}
     var home=take('[data-page="index"]'),about=take('[data-page="about"]'),contact=take('[data-page="contact"]'),map=take('[data-page="map"]');
     var courses=take('[data-page="courses"]'),classes=take('[data-page="classrooms"]'),resources=take('[data-page="tiktok"]');
-    var lifeTools=take('.nav-link[data-page="lifetools"]');
+    var lifeTools=take('.nav-link[data-page="lifetools"]'),lab3d=take('.nav-link[data-page="lab3d"]');
     var account=take('.nav-link-account'),settings=take('.ta-settings-entry'),signin=take('.nav-btn-signin'),signout=take('.nav-btn-signout');
     nav.replaceChildren();
     nav.appendChild(group(nav,'Explore','institution','ta-nav-group-explore',[home,about,contact,map]));
     nav.appendChild(group(nav,'Learning','book','ta-nav-group-learning',[courses,classes]));
-    nav.appendChild(group(nav,'Resources','resources','ta-nav-group-resources',[resources,lifeTools]));
+    nav.appendChild(group(nav,'Resources','resources','ta-nav-group-resources',[resources]));
+    nav.appendChild(group(nav,'Tools & Studio','resources','ta-nav-group-tools-studio',[lifeTools,lab3d]));
     var accountGroup=group(nav,'My Account','profile','ta-nav-group-account',[account].concat(accountItems()));
     accountGroup.style.display='none';nav.appendChild(accountGroup);
     if(settings)nav.appendChild(settings);if(signin)nav.appendChild(signin);if(signout)nav.appendChild(signout);
@@ -61,6 +62,6 @@
     if(global.TikoraAcademyIcons)global.TikoraAcademyIcons.enhance(nav);
     if(typeof global.updateAuthUI==='function')global.updateAuthUI();
   }
-  function ready(){build();if(global.TikoraAcademyIcons)global.TikoraAcademyIcons.enhance(document);}
+  function ready(){setTimeout(function(){build();if(global.TikoraAcademyIcons)global.TikoraAcademyIcons.enhance(document);},0);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })(window);
