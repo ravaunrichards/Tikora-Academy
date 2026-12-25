@@ -38,6 +38,26 @@
       return '<article class="ta-class-card"><div><h3>' + safe(item.title) + '</h3><p>' + safe(item.course_title || item.course_id) + ' · Instructor: ' + safe(item.instructor_name || 'Academy instructor') + '</p><p>' + dateLabel(item.starts_at) + (item.ends_at ? ' · Ends ' + dateLabel(item.ends_at) : '') + '</p><span class="ta-class-status">' + safe(item.status) + '</span></div><div>' + action + '</div></article>';
     }).join('');
   }
+  async function refreshCourseControls() {
+    var api = bridge();
+    if (!api || !api.isAuthenticated || !api.isAuthenticated()) return;
+    try {
+      var result = await api.classroom('catalog-controls');
+      var controls = {};
+      (result.courses || []).forEach(function (course) { controls[course.course_id] = course; });
+      global.academyCourseControls = controls;
+      document.querySelectorAll('[data-course-id]').forEach(function (card) {
+        var course = controls[card.getAttribute('data-course-id')];
+        if (!course || course.is_published === false) {
+          card.remove();
+          return;
+        }
+        card.dataset.enrollmentOpen = course.enrollment_open && result.enrollmentOpen ? 'true' : 'false';
+      });
+    } catch (error) {
+      status(error.message || 'Could not verify course availability.', true);
+    }
+  }
   async function refresh() {
     var api = bridge();
     if (!api || !api.isAuthenticated || !api.isAuthenticated()) {
@@ -46,6 +66,7 @@
       return;
     }
     status('Loading your timetable…');
+    await refreshCourseControls();
     try {
       var result = await api.classroom('list');
       renderSessions(result.sessions || []);
@@ -235,8 +256,10 @@
     if (el('academyClassChatSend')) el('academyClassChatSend').addEventListener('click', sendClassChat);
     if (el('academyClassChatInput')) el('academyClassChatInput').addEventListener('keydown', function (event) { if (event.key === 'Enter') sendClassChat(); });
     var api = bridge();
-    if (api && api.on) api.on(function (event) { if (event.type === 'session') refresh(); if (event.type === 'logout' && currentRoom) leave(); });
+    if (api && api.on) api.on(function (event) { if (event.type === 'session') { refreshCourseControls(); refresh(); } if (event.type === 'logout' && currentRoom) leave(); });
+    if (api && api.isAuthenticated && api.isAuthenticated()) refreshCourseControls();
   });
   global.refreshAcademyClasses = refresh;
+  global.refreshAcademyCourseControls = refreshCourseControls;
   global.leaveAcademyClass = leave;
 })(window);
