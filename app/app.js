@@ -85,7 +85,7 @@ function getUser() {
       source: 'tikora'
     });
   }
-  try { return JSON.parse(localStorage.getItem('chcn_user')); } catch { return null; }
+  return null; // Standalone and embedded identity must come from shared TIKORA Auth.
 }
 function setUser(u) {
   const bridge = window.TikoraAcademyBridge;
@@ -1595,7 +1595,7 @@ function auditCourses() {
     var qpool = (window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) ? window.NEW_QUIZZES[slug] : [];
     if (!qpool.length) issues.push(slug + ': no quiz question pool');
     qpool.forEach(function(q, i){
-      if (!q.q || !Array.isArray(q.opts) || q.opts.length !== 4 || typeof q.ans !== 'number' || q.ans < 0 || q.ans > 3) {
+      if (!q.q || !Array.isArray(q.opts) || q.opts.length !== 4) {
         issues.push(slug + ': malformed question #' + i);
       }
     });

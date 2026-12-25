@@ -31,7 +31,7 @@ ids.forEach(function (id) {
   ok(Array.isArray(Q[id]) && Q[id].length > 0, id + ': has quiz bank');
 });
 
-// 4. Every quiz question is well-formed and the answer index is in range
+// 4. Public quiz questions are well-formed and do not expose server answer keys
 Object.keys(Q).forEach(function (id) {
   Q[id].forEach(function (q, i) {
     const ref = id + ' Q' + i;

@@ -8,7 +8,7 @@ const overlay = read('app/chcn-overlay-manager.js');
 const app = read('app/app.js');
 const html = read('app/index.html');
 const classroom = read('app/academy-classrooms.js');
-const bridge = read('app/tikora-platform-bridge.js');
+const bridge = read('app/tikora-platform-bridge.js');\nconst learning = read('app/academy-learning-sync.js');\nconst auth = read('app/academy-auth.js');\nconst quizData = read('app/quizzes-data.js');\nconst courseData = read('app/courses-data.js');
 
 assert.match(icons, /academy:/);
 assert.match(icons, /classroom:/);
@@ -34,3 +34,18 @@ assert.match(app, /TikoraAcademyBridge/);
 assert.match(classroom, /LivekitClient/);
 assert.match(bridge, /functions\/v1\/academy-classroom/);
 console.log('PASS Academy premium settings, privacy, floating controls, close navigation and LiveKit classroom contracts.');
+
+assert.ok(bridge.includes('functions/v1/academy-learning'));
+assert.ok(bridge.includes('setStandaloneSession'));
+assert.ok(learning.includes('assessment-start'));
+assert.ok(learning.includes('assessment-submit'));
+assert.ok(learning.includes('progress-save'));
+assert.ok(learning.includes('academyVerifiedCertificates'));
+assert.ok(auth.includes('signInWithPassword'));
+assert.ok(auth.includes('signUp'));
+assert.ok(auth.includes('resetPasswordForEmail'));
+assert.ok(!/"ans"\\s*:/.test(quizData), 'quiz answer keys must not be shipped to the browser');
+assert.ok(!/"exp"\\s*:/.test(quizData), 'answer explanations must not be shipped to the browser');
+assert.ok(!/"ans"\\s*:/.test(courseData), 'registry question data must not expose answer keys');
+assert.ok(!/"exp"\\s*:/.test(courseData), 'registry question data must not expose answer explanations');
+console.log('PASS shared TIKORA identity, persistent learner records and server-authoritative assessment contracts.');
