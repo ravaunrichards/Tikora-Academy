@@ -1,0 +1,353 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-data-operations-level-2",
+  "title": "Data Operations — Level 2",
+  "category": "ICT",
+  "subject": "ICT",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "💻",
+  "description": "This Level 2 programme equips trainees with the practical skills to work effectively in an information-technology environment and perform data operations. It covers operating a personal computer and word-processing, spreadsheet, database and presentation applications; data entry and internet use; SQL for creating database structures and manipulating data; multimedia production with text, images and graphics; connecting and maintaining hardware and software; and communicating professionally with clients, all underpinned by occupational health and safety and teamwork.",
+  "learningOutcomes": [
+    "Apply occupational health and safety procedures",
+    "Work effectively in an information technology environment",
+    "Communicate in the workplace",
+    "Participate in a team and individually to achieve organisation goals",
+    "Operate a personal computer",
+    "Operate a word processing application (basic)"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Data Operations — Level 2",
+  "unitCount": 37,
+  "totalHours": 690,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 21,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Data Operations — Level 2",
+    "cat": "ICT",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "💻",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Data Operations — Level 2",
+    "desc": "This Level 2 programme equips trainees with the practical skills to work effectively in an information-technology environment and perform data operations. It covers operating a personal computer and word-processing, spreadsheet, database and presentation applications; data entry and internet use; SQL for creating database structures and manipulating data; multimedia production with text, images and graphics; connecting and maintaining hardware and software; and communicating professionally with clients, all underpinned by occupational health and safety and teamwork.",
+    "unitCount": 37,
+    "totalHours": 690,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply occupational health and safety procedures",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Work effectively in an information technology environment",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Communicate in the workplace",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Participate in a team and individually to achieve organisation goals",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Operate a personal computer",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a word processing application (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Send and retrieve information via the internet",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Access the internet",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Interact with clients",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Operate a spreadsheet application (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform data entry operations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a database applicaton (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate a presentation package (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain equipment and consumables",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop macros and templates for clients using standard products",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Customise packaged software for clients",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use advanced features of computer applications",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Design organisational documents using computing packages",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Locate and evaluate on-line information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a spreadsheet application (advance)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a word processing application (advance)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use sql to create database structures and manipulate data",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a database application (advance)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Author a multimedia sequence",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Capture a digital image",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Incorporate digital photography into multimedia presentation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Incorporate text into multimedia presentations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Incorporate 2d graphics into multimedia presentations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare multimedia for different platforms",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a presentation package (advance)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Connect hardware peripherals",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install software applications",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Write content for the world wide web",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain equipment/software inventory",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Connect internal hardware components",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Migrate to new technology",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Relate to clients on a business level",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Data Operations — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 37,
+            "duration": "37 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Apply occupational health and safety procedures",
+      "Work effectively in an information technology environment",
+      "Communicate in the workplace",
+      "Participate in a team and individually to achieve organisation goals",
+      "Operate a personal computer",
+      "Operate a word processing application (basic)"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-housekeeping-linen-room-attendant-level-2",
+  "title": "Housekeeping (Linen Room Attendant) — Level 2",
+  "category": "Hospitality",
+  "subject": "Hospitality",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🏨",
+  "description": "This course is designed to equip learners with the knowledge, skills and attitudes required to perform the duties of a Room Attendant in the housekeeping department of hotels, guesthouses, resorts and other accommodation facilities. Trainees gain hands-on training in cleaning, sanitizing and maintaining guest rooms and public areas to industry standards. The course emphasizes attention to detail, guest satisfaction, time management, safety procedures, and the use of modern cleaning equipment and chemicals.",
+  "learningOutcomes": [
+    "Carry out data entry and retrieval procedures",
+    "Work with colleagues and customers",
+    "Follow health, safety and security procedures",
+    "Develop and update hospitality industry knowledge",
+    "Follow work place hygiene procedure",
+    "Communicate on the telephone"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Housekeeping (Linen Room Attendant) — Level 2",
+  "unitCount": 28,
+  "totalHours": 659,
+  "moduleCount": 6,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Housekeeping (Linen Room Attendant) — Level 2",
+    "cat": "Hospitality",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🏨",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Housekeeping (Linen Room Attendant) — Level 2",
+    "desc": "This course is designed to equip learners with the knowledge, skills and attitudes required to perform the duties of a Room Attendant in the housekeeping department of hotels, guesthouses, resorts and other accommodation facilities. Trainees gain hands-on training in cleaning, sanitizing and maintaining guest rooms and public areas to industry standards. The course emphasizes attention to detail, guest satisfaction, time management, safety procedures, and the use of modern cleaning equipment and chemicals.",
+    "unitCount": 28,
+    "totalHours": 659,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Work with colleagues and customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Follow health, safety and security procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop and update hospitality industry knowledge",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Follow work place hygiene procedure",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Communicate on the telephone",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Operate in a culturally diverse work environment",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Deal with emergency situations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop and update job knowledge",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Receive and store stock",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Respond to guest related complaints and requests",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Launder items",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Carry out stain removal",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Collect and deliver guests’ laundry and room linen",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Provide basic first aid",
+            "type": "lesson",
+            "duration": "24 hrs"
+          },
+          {
+            "title": "Repair and recycle linen",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Control and distribute linen and other housekeeping supplies",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Contribute to the development of self and others",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Control and order stock",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Prepare guest rooms",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Clean toilets and washrooms",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Clean public areas",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan and manage meetings",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Supervise housekeeping operations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Train colleagues in the workplace",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Roster staff",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Housekeeping (Linen Room Attendant) — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 28,
+            "duration": "28 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Carry out data entry and retrieval procedures",
+      "Work with colleagues and customers",
+      "Follow health, safety and security procedures",
+      "Develop and update hospitality industry knowledge",
+      "Follow work place hygiene procedure",
+      "Communicate on the telephone"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-massage-therapy-level-4",
+  "title": "Massage Therapy — Level 4",
+  "category": "Beauty & Wellness",
+  "subject": "Beauty & Wellness",
+  "level": 4,
+  "levelLabel": "Advanced",
+  "icon": "💆",
+  "description": "This Massage Therapy course is a profession in which the practitioner applies manual techniques, and may apply adjunctive therapies, with the intention of positively affecting the health and well-being of the client. Therapeutic massage involves the manipulation of the soft tissue structures of the body to prevent and alleviate pain, discomfort, muscle spasm, and stress; and to promote health and wellness. Massage therapy improves functioning of the circulatory, lymphatic, muscular, skeletal, and nervous systems and may improve the rate at which the body recovers from injury and illness.",
+  "learningOutcomes": [
+    "Maintain a safe, clean and efficient work environment",
+    "Plan and organize work",
+    "Deliver quality service to customers",
+    "Prepare clients for therapeutic services",
+    "Manage self against risks related to hiv and aids in the work place",
+    "Follow occupational health and safety (oh&s) policy and procedures"
+  ],
+  "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 4",
+  "certificateFull": "Certificate of Competence — Massage Therapy — Level 4",
+  "unitCount": 45,
+  "totalHours": 1431,
+  "moduleCount": 9,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Massage Therapy — Level 4",
+    "cat": "Beauty & Wellness",
+    "level": 4,
+    "lvlLabel": "Advanced",
+    "icon": "💆",
+    "price": "Free",
+    "cert": "Tikora Academy Level 4",
+    "certFull": "Certificate of Competence — Massage Therapy — Level 4",
+    "desc": "This Massage Therapy course is a profession in which the practitioner applies manual techniques, and may apply adjunctive therapies, with the intention of positively affecting the health and well-being of the client. Therapeutic massage involves the manipulation of the soft tissue structures of the body to prevent and alleviate pain, discomfort, muscle spasm, and stress; and to promote health and wellness. Massage therapy improves functioning of the circulatory, lymphatic, muscular, skeletal, and nervous systems and may improve the rate at which the body recovers from injury and illness.",
+    "unitCount": 45,
+    "totalHours": 1431,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Maintain a safe, clean and efficient work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan and organize work",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Deliver quality service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare clients for therapeutic services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage self against risks related to hiv and aids in the work place",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Follow occupational health and safety (oh&s) policy and procedures",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Merchandise beauty care and related products",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Receive and direct clients",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Schedule and check out clients",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Sell products and services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct financial transactions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform stock control procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Organise personal work priorities and development",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Deliver and monitor a service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain workplace safety",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Support innovation and change",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Support leadership in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Contribute to effective workplace relationships",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of anatomy and physiology to massage and beauty therapy treatments",
+            "type": "lesson",
+            "duration": "70 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide aromatherapy massage",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide swedish massage",
+            "type": "lesson",
+            "duration": "80 hrs"
+          },
+          {
+            "title": "Maintain customer relations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate salon team",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform chair massage",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply body scrub",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply hydrotherapy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply stone massage (hot/cold)",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Research business opportunities",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Establish business legal and contractual requirements",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Undertake financial planning",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Develop a business plan",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Supervise staff performance",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use reflexology relaxation techniques in beauty treatments",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Develop a treatment plan for beauty therapy treatments",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Provide deep tissue massage",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Provide trigger point therapy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Recruit and select personnel",
+            "type": "lesson",
+            "duration": "36 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide basic sports massage",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Provide leadership in the workplace",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Facilitate and capitalise on change and innovation",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Massage Therapy — Level 4 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Maintain a safe, clean and efficient work environment",
+      "Plan and organize work",
+      "Deliver quality service to customers",
+      "Prepare clients for therapeutic services",
+      "Manage self against risks related to hiv and aids in the work place",
+      "Follow occupational health and safety (oh&s) policy and procedures"
+    ],
+    "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

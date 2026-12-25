@@ -1,0 +1,358 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-general-beauty-therapy-level-3",
+  "title": "General Beauty Therapy — Level 3",
+  "category": "Beauty & Wellness",
+  "subject": "Beauty & Wellness",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "💅",
+  "description": "General Beauty Therapy is one of the most popular areas of study in the beauty services sector. Trainees usually benefit greatly from the exposure gained in this area and are often empowered to establish their own businesses.",
+  "learningOutcomes": [
+    "Apply basic first aid",
+    "Maintain a safe, clean and efficient work environment",
+    "Deliver quality service to customers",
+    "Prepare clients for salon services",
+    "Carry out data entry and retrieval procedures",
+    "Provide manicure and pedicure service"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — General Beauty Therapy — Level 3",
+  "unitCount": 38,
+  "totalHours": 1140,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "General Beauty Therapy — Level 3",
+    "cat": "Beauty & Wellness",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "💅",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — General Beauty Therapy — Level 3",
+    "desc": "General Beauty Therapy is one of the most popular areas of study in the beauty services sector. Trainees usually benefit greatly from the exposure gained in this area and are often empowered to establish their own businesses.",
+    "unitCount": 38,
+    "totalHours": 1140,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply basic first aid",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Maintain a safe, clean and efficient work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Deliver quality service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare clients for salon services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Provide manicure and pedicure service",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply nail enhancement",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply nail art",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide facial treatments",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide lash and brow treatment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Design and apply facial make-up",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide paraffin wax treatment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Receive and direct clients",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Schedule and check-out clients",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Sell products and services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Conduct financial transactions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform stock control procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Deliver and monitor a service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain workplace safety",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Support leadership in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Contribute to effective workplace relationships",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Pierce ears",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide advanced facial treatments",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Apply knowledge of anatomy and physiology to beauty therapy treatments",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide swedish massage",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Apply knowledge of nutrition to beauty therapy treatments",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of cosmetic chemistry to beauty treatments",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply knowledge of electricity to beauty therapy treatments",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain customer relations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply body scrub",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide body treatments",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Develop a treatment plan for beauty therapy treatments",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Provide aromatherapy massage",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply stone massage",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop a business plan",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "General Beauty Therapy — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 38,
+            "duration": "38 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Apply basic first aid",
+      "Maintain a safe, clean and efficient work environment",
+      "Deliver quality service to customers",
+      "Prepare clients for salon services",
+      "Carry out data entry and retrieval procedures",
+      "Provide manicure and pedicure service"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

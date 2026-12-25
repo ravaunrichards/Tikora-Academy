@@ -1,0 +1,332 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-welding-level-2",
+  "title": "Welding — Level 2",
+  "category": "Construction & Trades",
+  "subject": "Construction & Trades",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🔥",
+  "description": "This programme is designed to equip individuals with the essential skills and understanding to function in the metal engineering and maintenance industry.",
+  "learningOutcomes": [
+    "Perform related computations - (basic)",
+    "Mark off/out (general engineering)",
+    "Draw and interpret sketch and simple drawing",
+    "Use and care power tools",
+    "Classify engineering materials –(basic)",
+    "Undertake interactive workplace communication"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Welding — Level 2",
+  "unitCount": 35,
+  "totalHours": 830,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Welding — Level 2",
+    "cat": "Construction & Trades",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🔥",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Welding — Level 2",
+    "desc": "This programme is designed to equip individuals with the essential skills and understanding to function in the metal engineering and maintenance industry.",
+    "unitCount": 35,
+    "totalHours": 830,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform related computations - (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Mark off/out (general engineering)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Draw and interpret sketch and simple drawing",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use and care power tools",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Classify engineering materials –(basic)",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Undertake interactive workplace communication",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Follow principles of occupational health and safety (oh&s) in work environment",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan to undertake a routine task",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use and maintain graduated measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use hand tools",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Carry out mechanical cutting operations – (basic)",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Perform brazing and/or silver soldering",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform manual heating, and thermal cutting",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Undertake fabrication, forming, bending and shaping (basic)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Assemble fabricated components – (basic)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic welding using manual metal arc welding process (mmaw)",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Perform basic welding using oxyacetylene welding process (oaw) - fuel gas welding",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Develop geometric shapes – (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare for oxyacetylene/metal arc welding processes",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform manual handling and lifting",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform housekeeping duties",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use workshop machines for basic operations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan a complete activity",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform related computations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Interpret standard specifications and manuals",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Operate in an autonomous team environment",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Write technical reports (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform advanced welding using manual metal arc welding process (mmaw)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Weld using gas metal arc welding process gmaw – (metal inert gas mig)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform advanced welding using oxyacetylene welding process (oaw)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Weld using gas tungsten metal arc welding process gtaw - (tungsten inert gas -tig)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Order materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Purchase materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Welding — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 35,
+            "duration": "35 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Perform related computations - (basic)",
+      "Mark off/out (general engineering)",
+      "Draw and interpret sketch and simple drawing",
+      "Use and care power tools",
+      "Classify engineering materials –(basic)",
+      "Undertake interactive workplace communication"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

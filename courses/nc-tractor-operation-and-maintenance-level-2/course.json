@@ -1,0 +1,322 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-tractor-operation-and-maintenance-level-2",
+  "title": "Tractor Operation and Maintenance — Level 2",
+  "category": "Agriculture",
+  "subject": "Agriculture",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🚜",
+  "description": "This programme has been developed to provide trainees with the prerequisite skills to function effectively in the tractor operations and maintenance industry. It covers the safe operation of farm machinery, land preparation, and the preventive maintenance and repair of tractor systems.",
+  "learningOutcomes": [
+    "Operate farm machinery and equipment",
+    "Carry out measurement and calculations",
+    "Prepare land for planting",
+    "Practise safety and hygiene in the workplace",
+    "Perform pre-start operation of tractor",
+    "Attach and detach farm equipment to tractor"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Tractor Operation and Maintenance — Level 2",
+  "unitCount": 33,
+  "totalHours": 2805,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Tractor Operation and Maintenance — Level 2",
+    "cat": "Agriculture",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🚜",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Tractor Operation and Maintenance — Level 2",
+    "desc": "This programme has been developed to provide trainees with the prerequisite skills to function effectively in the tractor operations and maintenance industry. It covers the safe operation of farm machinery, land preparation, and the preventive maintenance and repair of tractor systems.",
+    "unitCount": 33,
+    "totalHours": 2805,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate farm machinery and equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Carry out measurement and calculations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare land for planting",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Practise safety and hygiene in the workplace",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform pre-start operation of tractor",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Attach and detach farm equipment to tractor",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate farm tractor with implements",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Perform preventative maintenance on tractors",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Repair tractor cooling systems and associated components",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Repair tractor exhaust systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Repair farm tractor ignition/charging systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Operate tractor with turf equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Use and maintain agricultural chemicals",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Observe environmental workplace practices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Calibrate pesticide application equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Keep and maintain records",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Apply basic science in agriculture",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Install irrigation systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Install drainage systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Diagnose and repair irrigation systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Diagnose and repair drainage systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Maintain farm properties and structures",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety policies and procedures",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Exercise professionalism and ethical behaviour",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage time",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Undertake research and analysis",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Reflect on and improve own professional practice",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Use advanced features of computer applications",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide quality customer service",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Tractor Operation and Maintenance — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 33,
+            "duration": "33 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Operate farm machinery and equipment",
+      "Carry out measurement and calculations",
+      "Prepare land for planting",
+      "Practise safety and hygiene in the workplace",
+      "Perform pre-start operation of tractor",
+      "Attach and detach farm equipment to tractor"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

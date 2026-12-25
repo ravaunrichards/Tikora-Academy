@@ -1,0 +1,476 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-early-childhood-special-needs-level-3",
+  "title": "Early Childhood Special Needs — Level 3",
+  "category": "Education & Childcare",
+  "subject": "Education & Childcare",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🧸",
+  "description": "This qualification offers special needs trainees with the ability to demonstrate specified skills to teach and develop students in special needs.",
+  "learningOutcomes": [
+    "Follow early childhood sector policies, procedures and regulations",
+    "Care for children’s physical needs",
+    "Support children’s nutritional needs",
+    "Support children’s involvement in activities",
+    "Support children’s language and cognitive development",
+    "Support children’s social and emotional development"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Early Childhood Special Needs — Level 3",
+  "unitCount": 55,
+  "totalHours": 1710,
+  "moduleCount": 11,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Early Childhood Special Needs — Level 3",
+    "cat": "Education & Childcare",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🧸",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Early Childhood Special Needs — Level 3",
+    "desc": "This qualification offers special needs trainees with the ability to demonstrate specified skills to teach and develop students in special needs.",
+    "unitCount": 55,
+    "totalHours": 1710,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Follow early childhood sector policies, procedures and regulations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Care for children’s physical needs",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support children’s nutritional needs",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Support children’s involvement in activities",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support children’s language and cognitive development",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support children’s social and emotional development",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support the appropriate management of children’s behaviour",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Observe children and document findings",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support the safety and well being of children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain a child oriented environment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Make learning resources for children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Deliver quality customer service",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Demonstrate knowledge of the stages of child development",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Facilitate play and leisure",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Demonstrate basic knowledge of curriculum",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Promote children’s sensory and motor development",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Facilitate children’s language and cognitive development",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Facilitate the social development of children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Develop and use verbal and written communication skills",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Communicate appropriately with clients and colleagues",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Facilitate children’s creative expression through art, drama, music and movement",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan, implement and evaluate daily activities for children",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain the safety and well being of children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Facilitate the appropriate management of children’s behaviour",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Support parents in their parenting role",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Deliver and monitor service to clients",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Contribute to a harmonious and efficient work environment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Observe, document, interpret and use information about children",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide support to children affected by domestic and family violence",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Facilitate the emotional development of children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Care for infant and toddler",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Care for children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Provide the structure for children’s nutritional development",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Advocate for the rights and needs of children",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work effectively with families in caring for their children",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Operate in a legal context",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work with children with behavioural disorders",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work with children with physical disabilities",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Work with children who are blind and visually impaired",
+            "type": "lesson",
+            "duration": "200 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Work with children with mental health disorders",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Contribute to the development of children’s communication abilities",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Work with children with disabilities to promote their sensory and motor development",
+            "type": "lesson",
+            "duration": "100 hrs"
+          },
+          {
+            "title": "Promote cognitive skills development in children with disabilities",
+            "type": "lesson",
+            "duration": "100 hrs"
+          },
+          {
+            "title": "Detect and respond to signs of abuse in children",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain an environment designed to empower children with disabilities",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Involve parents/guardians in children’s activities",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Facilitate the development of programmes for children with special needs",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Facilitate the development of the gifted and talented child",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Undertake action research",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform administrative management functions for an early childhood institution",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Manage quality customer service",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop project proposal",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Early Childhood Special Needs — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Follow early childhood sector policies, procedures and regulations",
+      "Care for children’s physical needs",
+      "Support children’s nutritional needs",
+      "Support children’s involvement in activities",
+      "Support children’s language and cognitive development",
+      "Support children’s social and emotional development"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "featureKey": "academy",
+  "displayName": "Tikora Academy",
+  "standalone": true,
+  "repository": "ravaunrichards/Tikora-Academy",
+  "defaultBranch": "main",
+  "entrypoint": "https://tikora-academy.onrender.com/",
+  "integration": {
+    "platformRepository": "ravaunrichards/Tikora",
+    "navigationRoute": "/academy",
+    "apiBasePath": "/api/academy/v1",
+    "protocol": "TIKORA_ACADEMY_SESSION",
+    "protocolVersion": 1,
+    "sessionTransport": "postMessage",
+    "tokenStorage": "memory-only"
+  },
+  "providers": {
+    "identity": "TIKORA Identity + shared Supabase Auth",
+    "database": "shared Supabase; Academy tables and RLS",
+    "realtime": "Supabase Realtime; Academy namespace",
+    "storage": "Supabase Storage; private Academy paths",
+    "api": "TIKORA API Gateway",
+    "notifications": "TIKORA Notifications",
+    "messaging": "TIKORA Messaging",
+    "media": "TIKORA Media",
+    "classrooms": "shared LiveKit; optional; server-issued academy-* rooms",
+    "hosting": "Render; independent deployment"
+  },
+  "status": {
+    "integrationContract": "implemented",
+    "mainPlatformNavigation": "pending-companion-change",
+    "providerBackend": "pending",
+    "liveProviderVerification": "not-tested"
+  }
+}

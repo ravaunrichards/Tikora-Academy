@@ -1,0 +1,276 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-electrical-installation-level-4",
+  "title": "Electrical Installation — Level 4",
+  "category": "Electrical & HVAC",
+  "subject": "Electrical & HVAC",
+  "level": 4,
+  "levelLabel": "Advanced",
+  "icon": "🔋",
+  "description": "This programme will put into perspective all the requirements enabling the professional electrician to discharge his/her duties in accordance with the regulations of the Lighting Act and to successfully demonstrate the competencies required to acquire an electrical licence when exposed to this procedure set out by the Board of Electrical Examiners",
+  "learningOutcomes": [
+    "Provide leadership",
+    "Develop critical thinking in others",
+    "Implement customer service standards",
+    "Design and deliver a presentation",
+    "Develop a business proposal",
+    "Build client relationship and business network"
+  ],
+  "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 4",
+  "certificateFull": "Certificate of Competence — Electrical Installation — Level 4",
+  "unitCount": 26,
+  "totalHours": 2115,
+  "moduleCount": 6,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Electrical Installation — Level 4",
+    "cat": "Electrical & HVAC",
+    "level": 4,
+    "lvlLabel": "Advanced",
+    "icon": "🔋",
+    "price": "Free",
+    "cert": "Tikora Academy Level 4",
+    "certFull": "Certificate of Competence — Electrical Installation — Level 4",
+    "desc": "This programme will put into perspective all the requirements enabling the professional electrician to discharge his/her duties in accordance with the regulations of the Lighting Act and to successfully demonstrate the competencies required to acquire an electrical licence when exposed to this procedure set out by the Board of Electrical Examiners",
+    "unitCount": 26,
+    "totalHours": 2115,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide leadership",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Develop critical thinking in others",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Implement customer service standards",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Design and deliver a presentation",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Develop a business proposal",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Build client relationship and business network",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Use digital technologies to collaborate in the work environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain and enhance professional practice",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Design detailed electrical drawing",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Manage safety requirements for high voltage power systems",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Implement regulations and standards to electrical installations",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Design earthing and lightning protection systems",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Design overhead and underground distribution systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Conduct and execute projects",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Design photovoltaic systems",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Install photovoltaic systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Implement effective communication techniques",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Manage the energy consumption within a building",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Modify complex electrical circuits and systems",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Troubleshoot and repair complex electrical electronic circuits and systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Develop maintenance programs for apparatus & circuits",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Coordinate and manage commissioning processes",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Plan for electrical installation requirements",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Interpret and carry out electrical design",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform testing on complex electrical installation",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Develop risk management strategy",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Electrical Installation — Level 4 — Final Assessment",
+            "type": "quiz",
+            "questions": 26,
+            "duration": "26 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Provide leadership",
+      "Develop critical thinking in others",
+      "Implement customer service standards",
+      "Design and deliver a presentation",
+      "Develop a business proposal",
+      "Build client relationship and business network"
+    ],
+    "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-mechatronics-level-3",
+  "title": "Mechatronics — Level 3",
+  "category": "Electrical & HVAC",
+  "subject": "Electrical & HVAC",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🤖",
+  "description": "This course is an emerging field that blends mechanical engineering, electrical engineering and computer science to design, build and operate smart machines. This programme gives the trainees a broad range of knowledge and skills in manufacturing processes, industrial control principles, including instruments, circuits, components and control techniques. Statistics that include mechatronic control systems and programmable logic controllers, practical physics, including dynamics and fluid power. The physical and chemical properties of materials used in industry, machine design elements and kinematics, process control in plant automation and computer-integrated manufacturing.",
+  "learningOutcomes": [
+    "Apply principles and practices in electrical installation",
+    "Use electrical/electronic measuring devices",
+    "Use and maintain graduated measuring devices",
+    "Exercise professionalism and ethical behaviour",
+    "Prepare quotations",
+    "Comply with occupational safety and health requirements"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Mechatronics — Level 3",
+  "unitCount": 54,
+  "totalHours": 3705,
+  "moduleCount": 10,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Mechatronics — Level 3",
+    "cat": "Electrical & HVAC",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🤖",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Mechatronics — Level 3",
+    "desc": "This course is an emerging field that blends mechanical engineering, electrical engineering and computer science to design, build and operate smart machines. This programme gives the trainees a broad range of knowledge and skills in manufacturing processes, industrial control principles, including instruments, circuits, components and control techniques. Statistics that include mechatronic control systems and programmable logic controllers, practical physics, including dynamics and fluid power. The physical and chemical properties of materials used in industry, machine design elements and kinematics, process control in plant automation and computer-integrated manufacturing.",
+    "unitCount": 54,
+    "totalHours": 3705,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply principles and practices in electrical installation",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Use electrical/electronic measuring devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use and maintain graduated measuring devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Exercise professionalism and ethical behaviour",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare quotations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Comply with occupational safety and health requirements",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop and apply basic knowledge of digital circuits",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Operate computer aided design (cad) to produce basic drawing elements",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Interpret and use instrumentation and control drawings, specifications, standards and manuals",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Design and implement basic process and electrical control circuits",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Install software applications for mechatronics",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply introductory programming techniques",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Apply the basic rules and laws of physics in relation to manufacturing technologies",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform advanced computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install instrumentation equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install instrumentation wiring systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Order materials",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain flow and pressure instruments",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain and service pneumatic system components and system",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain and service hydraulic system components and system",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Maintain electro-pneumatic system",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Calibrate standard instrumentation equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and implement work unit plans",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Coordinate work processes",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Apply advance language and communication skills",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Enhance the customer service experiences",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Identify risk and apply risk management processes",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Apply problem solving and decision-making skills",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply fundamentals of programmable logic controller",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Connect input/output (i/o) devices to programmable logic controller (plc) hardware",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Design and implement programs for programmable logic controllers using ladder instruction set",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply basic robotics fundamentals to automation",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Apply fundamentals of human-machine-interface (hmi) systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Implement and maintain industrial networks",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply quality control processing technology using vision system",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Configure and commission human-machine-interface (hmi) systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Build and connect electrical control circuits",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply information technology to support work role",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Document operational procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Assist with the analysis of emerging technologies",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform advanced technical computations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Write complex technical reports",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Coordinate team activities",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Diagnose and repair faults in electronic equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install and maintain mechanical and instrumentation systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Install and maintain pneumatic and hydraulic systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Diagnose and rectify faults in ac/dc motors and drive systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop and apply supervisory skills",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Plan and manage meetings",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Support individual and team performance",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Contribute to teams and individual effectiveness",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Mechatronics — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Apply principles and practices in electrical installation",
+      "Use electrical/electronic measuring devices",
+      "Use and maintain graduated measuring devices",
+      "Exercise professionalism and ethical behaviour",
+      "Prepare quotations",
+      "Comply with occupational safety and health requirements"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

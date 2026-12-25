@@ -1,0 +1,332 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-greenhouse-technology-level-2",
+  "title": "Greenhouse Technology — Level 2",
+  "category": "Agriculture",
+  "subject": "Agriculture",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🚜",
+  "description": "The Greenhouse Technology programme equips candidates with the necessary competencies to grow plants and integrate pest management techniques to control pests and diseases in greenhouses.",
+  "learningOutcomes": [
+    "Operate small machinery and equipment",
+    "Use and maintain equipment and machines",
+    "Observe environmental workplace practices",
+    "Communicate in the workplace",
+    "Prepare and use agricultural chemicals",
+    "Calibrate pesticide application equipment"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Greenhouse Technology — Level 2",
+  "unitCount": 35,
+  "totalHours": 1045,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Greenhouse Technology — Level 2",
+    "cat": "Agriculture",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🚜",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Greenhouse Technology — Level 2",
+    "desc": "The Greenhouse Technology programme equips candidates with the necessary competencies to grow plants and integrate pest management techniques to control pests and diseases in greenhouses.",
+    "unitCount": 35,
+    "totalHours": 1045,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate small machinery and equipment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use and maintain equipment and machines",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Observe environmental workplace practices",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Communicate in the workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare and use agricultural chemicals",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Calibrate pesticide application equipment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply first aid for agricultural pesticide poisoning",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Implement food security plan",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Implement climate smart technologies within the work environment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply quality management systems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply basic science in agriculture",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Perform post-harvest operations",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage weeds",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Implement food safety procedures in crop production system",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Perform crop harvesting",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct pest control programme",
+            "type": "lesson",
+            "duration": "35 hrs"
+          },
+          {
+            "title": "Install drainage systems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain drainage systems",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Install and maintain hydroponic systems",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Install ferti-irrigation systems",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Establish and maintain greenhouse crops",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Management of vegetable seedling production",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Implement crop nutrition programme",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Maintain tropical greenhouse environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain greenhouse structures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Sell products and services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Operate point of sale systems",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety policies and procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Market products and services",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain daily business records",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use advanced features of computer applications",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform technical computations (general)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Apply language and communication skills (intermediate)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Provide quality customer service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Greenhouse Technology — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 35,
+            "duration": "35 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Operate small machinery and equipment",
+      "Use and maintain equipment and machines",
+      "Observe environmental workplace practices",
+      "Communicate in the workplace",
+      "Prepare and use agricultural chemicals",
+      "Calibrate pesticide application equipment"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

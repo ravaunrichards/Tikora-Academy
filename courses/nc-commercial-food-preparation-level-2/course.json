@@ -1,0 +1,419 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-commercial-food-preparation-level-2",
+  "title": "Commercial Food Preparation — Level 2",
+  "category": "Hospitality",
+  "subject": "Hospitality",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🍳",
+  "description": "Trainees will be expected to prepare food according to recipes. They will be able to operate kitchen equipment, prepare platters and showpieces, and bake desserts and pastries. They will also be required to estimate food requirements, administer menu planning, maintain an inventory of kitchen supplies, and prepare and follow budgets.",
+  "learningOutcomes": [
+    "Operate in a culturally diverse work environment",
+    "Apply safe food handling practices and regulations",
+    "Apply environmentally sustainable work practices",
+    "Apply the principles of customer service",
+    "Transport and store food in a safe and hygienic manner",
+    "Clean kitchen premises and equipment"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Commercial Food Preparation — Level 2",
+  "unitCount": 48,
+  "totalHours": 3045,
+  "moduleCount": 9,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Commercial Food Preparation — Level 2",
+    "cat": "Hospitality",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🍳",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Commercial Food Preparation — Level 2",
+    "desc": "Trainees will be expected to prepare food according to recipes. They will be able to operate kitchen equipment, prepare platters and showpieces, and bake desserts and pastries. They will also be required to estimate food requirements, administer menu planning, maintain an inventory of kitchen supplies, and prepare and follow budgets.",
+    "unitCount": 48,
+    "totalHours": 3045,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate in a culturally diverse work environment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply safe food handling practices and regulations",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Apply environmentally sustainable work practices",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply the principles of customer service",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Transport and store food in a safe and hygienic manner",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Clean kitchen premises and equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare dishes using basic methods of cookery",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare and present appetizers and salads",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare and present sandwiches",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare vegetables, fruits, eggs and farinaceous dishes",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Use knives for basic task in the kitchen environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Work with colleagues and customers",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and update hospitality industry/job knowledge",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Receive and store stock",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop and apply principles of professional codes of conduct and ethics",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of team jamaica requirements in the workplace",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Manage personal stress in the workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan and apply time management strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety, security and hygiene practices",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Provide advance first aid",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use digital technology for routine and simple workplace task",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Use strategies to identify job opportunities",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Enhance self-management skills for work",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Respond to familiar workplace problems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Read and respond to simple workplace information",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use short and simple strategies for work-related learning",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform advanced computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare foods according to specific dietary and cultural needs",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare and cost meal plans",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Identify and prepare meat/poultry",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare pastry, cakes and breads",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Plan and prepare food for buffet",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Implement and maintain food safety in a kitchen environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare portion controlled meat cuts and products",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Produce chocolate confectionery",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Select, prepare and serve specialised food items",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Perform carving techniques and arrange cold platter",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Contribute to sustainable practices in the kitchen",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and apply the principles of knife cutting techniques",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Cook and finish stocks, soups and sauces",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare seafood dishes",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Identify hazards, assess and control safety risks",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare and present desserts",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Produce petits fours",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Commercial Food Preparation — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Operate in a culturally diverse work environment",
+      "Apply safe food handling practices and regulations",
+      "Apply environmentally sustainable work practices",
+      "Apply the principles of customer service",
+      "Transport and store food in a safe and hygienic manner",
+      "Clean kitchen premises and equipment"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

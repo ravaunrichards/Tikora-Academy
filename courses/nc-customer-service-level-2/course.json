@@ -1,0 +1,399 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-customer-service-level-2",
+  "title": "Customer Service — Level 2",
+  "category": "Business & Management",
+  "subject": "Business & Management",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🎧",
+  "description": "The programme is designed to facilitate trainees who have the desire to be trained and certified in Customer Service Level 2.",
+  "learningOutcomes": [
+    "Use business equipment",
+    "Type and copy routine documents",
+    "Prepare for work",
+    "Work effectively in a business environment",
+    "Handle telephone calls",
+    "Apply point of sale handling procedures"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Customer Service — Level 2",
+  "unitCount": 44,
+  "totalHours": 952,
+  "moduleCount": 9,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Customer Service — Level 2",
+    "cat": "Business & Management",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🎧",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Customer Service — Level 2",
+    "desc": "The programme is designed to facilitate trainees who have the desire to be trained and certified in Customer Service Level 2.",
+    "unitCount": 44,
+    "totalHours": 952,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Use business equipment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Type and copy routine documents",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Prepare for work",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Work effectively in a business environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Handle telephone calls",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Apply point of sale handling procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Follow occupational health and safety (oh&s) policy and procedures",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Contribute to productive relationship with customers",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Conduct outbound contact operation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Process basic customer account enquiries",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Process sales",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Sell products and services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide quality customer service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct data collection",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Fulfil customer requests",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use telecommunication technology in receiving and making calls",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Organize work priorities and development",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Communicate in the workplace",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Use an enterprise information system",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use basic computer technology to process data",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a personal computer",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Operate a word processing application (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Send and retrieve information via the internet",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Access the internet",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate a spreadsheet application (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Process mail",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare and process financial/business documents",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Perform cashiering",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain and issue stock items",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Merchandise products",
+            "type": "lesson",
+            "duration": "36 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage customer relationship",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Respond to inbound customer contact",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Process general inquiries and provide assistance to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Process customer accounts",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Administer card services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Organise the copying and collating of documents",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare and bank financial receipts",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Set up customer account",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Balance register/terminal",
+            "type": "lesson",
+            "duration": "18 hrs"
+          },
+          {
+            "title": "Resolve customer complaints",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain business records",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain stock control",
+            "type": "lesson",
+            "duration": "18 hrs"
+          },
+          {
+            "title": "Resolve complex customer complaints",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Customer Service — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Use business equipment",
+      "Type and copy routine documents",
+      "Prepare for work",
+      "Work effectively in a business environment",
+      "Handle telephone calls",
+      "Apply point of sale handling procedures"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

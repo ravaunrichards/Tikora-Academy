@@ -1,0 +1,373 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-industrial-electrical-maintenance-level-3",
+  "title": "Industrial Electrical Maintenance — Level 3",
+  "category": "Electrical & HVAC",
+  "subject": "Electrical & HVAC",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🔋",
+  "description": "Industrial Electrical Maintenance Programme provides hands-on training in the installation, troubleshooting, and repair of electrical systems in industrial settings. Participants will gain expertise in electrical safety, motor controls, programmable logic controllers (PLCs), power distribution, and preventive maintenance. The programme is designed to equip trainees with the technical skills required to maintain and service electrical equipment in manufacturing plants, commercial facilities, and other industrial environments, ensuring compliance with safety and industry standards.",
+  "learningOutcomes": [
+    "Perform related computations-basic",
+    "Use electrical/electronic measuring devices",
+    "Mark off/out (general engineering)",
+    "Undertake interactive workplace communication",
+    "Follow principles of (oh&s) in work environment",
+    "Plan to undertake a routine task"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Industrial Electrical Maintenance — Level 3",
+  "unitCount": 41,
+  "totalHours": 910,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Industrial Electrical Maintenance — Level 3",
+    "cat": "Electrical & HVAC",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🔋",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Industrial Electrical Maintenance — Level 3",
+    "desc": "Industrial Electrical Maintenance Programme provides hands-on training in the installation, troubleshooting, and repair of electrical systems in industrial settings. Participants will gain expertise in electrical safety, motor controls, programmable logic controllers (PLCs), power distribution, and preventive maintenance. The programme is designed to equip trainees with the technical skills required to maintain and service electrical equipment in manufacturing plants, commercial facilities, and other industrial environments, ensuring compliance with safety and industry standards.",
+    "unitCount": 41,
+    "totalHours": 910,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform related computations-basic",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use electrical/electronic measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Mark off/out (general engineering)",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Undertake interactive workplace communication",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Follow principles of (oh&s) in work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan to undertake a routine task",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Use graduated measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use hand tools",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform manual soldering/de-soldering- electrical/electronic components",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install, terminate and connect electrical wiring",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare for electrical conduits/wiring installation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform manual handling and lifting",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform housekeeping duties",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Remove, dismantle assemble and replace basic engineering components",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Disconnect and reconnect fixed wired electrical machinery appliance and fixtures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Attach flexible cables & plugs to electrical machinery, appliances and fixtures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan a complete activity",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform related computations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Interpret standard specifications and manuals",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Operate in an autonomous team environment",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Attend to breakdown",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Write technical reports (basic)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Use graphical techniques and perform simple statistical computations (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Terminate and connect specialist cables",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Install electrical/electronic machinery appliances, fixtures and secondary wiring",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Check/identify/isolate/rectify malfunctioning electrical machinery appliance and fixtures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Install and maintain electrical equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install and maintain electronic electrical equipment and distribution circuits",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform inspection (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Write technical reports (advanced)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Maintain quality ststems within a team",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Diagnose and repair faults in electrical and electronic systems",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Diagnose & repair faults in electrical equipment",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Cut, bend and install electrical conduits",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Cut, fit and install trunking system",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Order materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Service and maintain electrical motor starting systems",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Attend to breakdown in hazardous area",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Purchase materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate and manage basic installation projects",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Industrial Electrical Maintenance — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Perform related computations-basic",
+      "Use electrical/electronic measuring devices",
+      "Mark off/out (general engineering)",
+      "Undertake interactive workplace communication",
+      "Follow principles of (oh&s) in work environment",
+      "Plan to undertake a routine task"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-electric-hybrid-vehicle-hazard-management-level-1",
+  "title": "Electric / Hybrid Vehicle Hazard Management — Level 1",
+  "category": "Automotive",
+  "subject": "Automotive",
+  "level": 1,
+  "levelLabel": "Beginner",
+  "icon": "🔋",
+  "description": "This qualification is designed to provide the candidate with a good understanding of the hazards involved when operating and working around Hybrid Electric Vehicles. It provides learners with an introduction to the knowledge of safe working practices, the dangers surrounding, and the precautions required to avoid potential injury when near Electric/Hybrid vehicles",
+  "learningOutcomes": [
+    "Comply with safe working practices in an automotive workplace",
+    "Prepare basic reports",
+    "Comply with environmental and sustainability best practices in an automotive workplace",
+    "Apply basic electrical safety to electric/hybrid vehicles",
+    "Apply basic electrical principles and practices to electric/hybrid vehicles",
+    "Conduct risk assessment for electric/hybrid vehicle accidents/incidents"
+  ],
+  "prerequisites": "No formal prerequisite. This is a foundation-level competency programme.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 1",
+  "certificateFull": "Certificate of Competence — Electric / Hybrid Vehicle Hazard Management — Level 1",
+  "unitCount": 16,
+  "totalHours": 840,
+  "moduleCount": 4,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Electric / Hybrid Vehicle Hazard Management — Level 1",
+    "cat": "Automotive",
+    "level": 1,
+    "lvlLabel": "Beginner",
+    "icon": "🔋",
+    "price": "Free",
+    "cert": "Tikora Academy Level 1",
+    "certFull": "Certificate of Competence — Electric / Hybrid Vehicle Hazard Management — Level 1",
+    "desc": "This qualification is designed to provide the candidate with a good understanding of the hazards involved when operating and working around Hybrid Electric Vehicles. It provides learners with an introduction to the knowledge of safe working practices, the dangers surrounding, and the precautions required to avoid potential injury when near Electric/Hybrid vehicles",
+    "unitCount": 16,
+    "totalHours": 840,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Comply with safe working practices in an automotive workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare basic reports",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Comply with environmental and sustainability best practices in an automotive workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply basic electrical safety to electric/hybrid vehicles",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply basic electrical principles and practices to electric/hybrid vehicles",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Conduct risk assessment for electric/hybrid vehicle accidents/incidents",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Demonstrate fundamental knowledge of electric/hybrid vehicles",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Apply initial response to electric/hybrid vehicle accidents",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Deliver quality customer service",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop basic entrepreneurial skills",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply language and interactive communication skills",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Provide basic first aid",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Use mobile it devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Participate in online networks and social media",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform basic computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Electric / Hybrid Vehicle Hazard Management — Level 1 — Final Assessment",
+            "type": "quiz",
+            "questions": 20,
+            "duration": "20 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Comply with safe working practices in an automotive workplace",
+      "Prepare basic reports",
+      "Comply with environmental and sustainability best practices in an automotive workplace",
+      "Apply basic electrical safety to electric/hybrid vehicles",
+      "Apply basic electrical principles and practices to electric/hybrid vehicles",
+      "Conduct risk assessment for electric/hybrid vehicle accidents/incidents"
+    ],
+    "prerequisites": "No formal prerequisite. This is a foundation-level competency programme.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

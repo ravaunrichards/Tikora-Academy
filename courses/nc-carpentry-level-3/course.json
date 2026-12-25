@@ -1,0 +1,532 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-carpentry-level-3",
+  "title": "Carpentry — Level 3",
+  "category": "Construction & Trades",
+  "subject": "Construction & Trades",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🪵",
+  "description": "This course is designed to develop advanced carpentry knowledge and practical skills required for employment and supervisory responsibilities in the construction industry. Learners build on Level 2 competencies by applying industry standards, interpreting complex construction drawings, and executing advanced carpentry tasks with accuracy and efficiency.",
+  "learningOutcomes": [
+    "Prepare for carpentry construction",
+    "Draw and interpret simple drawings",
+    "Use hand and power tools",
+    "Use simple levelling devices",
+    "Work effectively in general construction industry",
+    "Handle construction materials and safely dispose of waste"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Carpentry — Level 3",
+  "unitCount": 64,
+  "totalHours": 4985,
+  "moduleCount": 12,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Carpentry — Level 3",
+    "cat": "Construction & Trades",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🪵",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Carpentry — Level 3",
+    "desc": "This course is designed to develop advanced carpentry knowledge and practical skills required for employment and supervisory responsibilities in the construction industry. Learners build on Level 2 competencies by applying industry standards, interpreting complex construction drawings, and executing advanced carpentry tasks with accuracy and efficiency.",
+    "unitCount": 64,
+    "totalHours": 4985,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare for carpentry construction",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Draw and interpret simple drawings",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Carry out measurements and calculations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use hand and power tools",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Use simple levelling devices",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Work effectively in general construction industry",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Handle construction materials and safely dispose of waste",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Work safely around power sources, services and assets",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use construction plants and equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare for dry wall plastering",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Carry out general demolition to wooden structures",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Construct, erect and strip formwork for stairs and ramps",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Assemble simple partition frames",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Use explosive power tools (ept)",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Remove/replace door and window hardware",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Construct and erect timber wall framing",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Install sub floor framing",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Finish eaves",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Install exterior cladding",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Erect and dismantle formwork",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Prepare surfaces",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Apply mathematics for construction and the built environment (advanced)",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply paint by brush/roller",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply clear timer finish",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Erect and dismantle tube and clip scaffold",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Exercise professionalism and ethical behaviour",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety, security and hygiene practices",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Estimate and cost job",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Use advanced features of computer applications",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Apply mathematics to construction applications",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Construct bulkheads",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Erect timber roof trusses",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Construct timber roof structures",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Fix timber mouldings",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Erect and dismantle types of formwork",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Erect ceiling framing",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Fix linings and panelling",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Erect/dismantle slip formwork",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Set out buildings and associate structures",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Carry out basic setting out",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Read and interpret building plans and specifications",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Carry out general demolition",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Tile a roof",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Fix shingle to roofs and facades",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Install sheeting and roof cladding materials",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Repair sheeting and cladding roofing materials",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Lead work teams and individuals",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Develop and use emotional intelligence",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Support innovation and change",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Develop and use critical thinking skills",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Identify risk and apply risk management processes",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply advance language and communication skills",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Enhance the customer service experiences",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform advance mathematical computations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Apply problem solving and decision-making skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop and apply supervisory skills",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Train colleagues in the workplace",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 11: Competency Units",
+        "lessons": [
+          {
+            "title": "Monitor work operations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Roster staff",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Monitor staff performance",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Implement and monitor occupational health and safety procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 11 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Carpentry — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Prepare for carpentry construction",
+      "Draw and interpret simple drawings",
+      "Use hand and power tools",
+      "Use simple levelling devices",
+      "Work effectively in general construction industry",
+      "Handle construction materials and safely dispose of waste"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}

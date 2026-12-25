@@ -1,0 +1,317 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-allied-health-health-care-assistance-patient-care-level-2",
+  "title": "Allied Health — Health Care Assistance (Patient Care) — Level 2",
+  "category": "Allied Health",
+  "subject": "Allied Health",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🩺",
+  "description": "This course provides students with the knowledge and skills to deliver nutritional care for patients, measure vital signs, collect capillary blood specimens, care for children, manage personal risks related to HIV and AIDS in the workplace, prepare medical equipment and supplies, use medical terminology, apply basic first aid, support persons with disabilities, and assist care recipients with medication.",
+  "learningOutcomes": [
+    "Participate in workplace safety procedures",
+    "Maintain a safe, clean and efficient work environment",
+    "Prepare bed for occupancy",
+    "Apply basic first aid",
+    "Contribute to a harmonious and efficient work environment",
+    "Manage self against risks related to hiv and aids in the work place"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Allied Health — Health Care Assistance (Patient Care) — Level 2",
+  "unitCount": 32,
+  "totalHours": 970,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Allied Health — Health Care Assistance (Patient Care) — Level 2",
+    "cat": "Allied Health",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🩺",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Allied Health — Health Care Assistance (Patient Care) — Level 2",
+    "desc": "This course provides students with the knowledge and skills to deliver nutritional care for patients, measure vital signs, collect capillary blood specimens, care for children, manage personal risks related to HIV and AIDS in the workplace, prepare medical equipment and supplies, use medical terminology, apply basic first aid, support persons with disabilities, and assist care recipients with medication.",
+    "unitCount": 32,
+    "totalHours": 970,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Carry out measurements and calculations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Participate in workplace safety procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain a safe, clean and efficient work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare bed for occupancy",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Apply basic first aid",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Contribute to a harmonious and efficient work environment",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Manage self against risks related to hiv and aids in the work place",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Assist with client patient movement",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Support the elderly person to maintain their independence",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Provide nutritional care",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Care for the dying person",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Assist care recipient with medication",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Attend to sanitation and hygiene care",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Assess skin status/condition and implement preventative and corrective measures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Measure vital signs",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Administer nursing procedure under supervision",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide care for persons with hiv/aids",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare medical equipment and supplies",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide support to persons with disabilities",
+            "type": "lesson",
+            "duration": "35 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Care for home environment of clients",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Collect capillary blood specimen",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use basic medical terminology",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Care for children",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Comply with infection control policies and procedures in health work",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of anatomy and physiology health care practice",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Use specific medical terminology to communicate with clients/patients and colleagues",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Equip workers to protect selves against hiv and aids in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Allied Health — Health Care Assistance (Patient Care) — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 32,
+            "duration": "32 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Participate in workplace safety procedures",
+      "Maintain a safe, clean and efficient work environment",
+      "Prepare bed for occupancy",
+      "Apply basic first aid",
+      "Contribute to a harmonious and efficient work environment",
+      "Manage self against risks related to hiv and aids in the work place"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
