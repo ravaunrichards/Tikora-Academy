@@ -1,0 +1,322 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-human-resource-management-level-4",
+  "title": "Human Resource Management — Level 4",
+  "category": "Business & Management",
+  "subject": "Business & Management",
+  "level": 4,
+  "levelLabel": "Advanced",
+  "icon": "💼",
+  "description": "This programme has been developed to provide trainees with the prerequisite skills to function effectively in human resource management, including recruitment and selection, employee relations, training and development, compensation, and compliance with workplace policies and procedures.",
+  "learningOutcomes": [
+    "Produce complex business documents",
+    "Manage workplace industrial relations",
+    "Represent and promote the interest of the organization",
+    "Maintain business ethics",
+    "Develop and manage small teams and individuals",
+    "Implement customer service standards"
+  ],
+  "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 4",
+  "certificateFull": "Certificate of Competence — Human Resource Management — Level 4",
+  "unitCount": 33,
+  "totalHours": 1845,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Human Resource Management — Level 4",
+    "cat": "Business & Management",
+    "level": 4,
+    "lvlLabel": "Advanced",
+    "icon": "💼",
+    "price": "Free",
+    "cert": "Tikora Academy Level 4",
+    "certFull": "Certificate of Competence — Human Resource Management — Level 4",
+    "desc": "This programme has been developed to provide trainees with the prerequisite skills to function effectively in human resource management, including recruitment and selection, employee relations, training and development, compensation, and compliance with workplace policies and procedures.",
+    "unitCount": 33,
+    "totalHours": 1845,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Produce complex business documents",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Manage workplace industrial relations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Represent and promote the interest of the organization",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Maintain business ethics",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop and manage small teams and individuals",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Implement customer service standards",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Implement effective workplace relationships",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Promote and lead team effectiveness",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Conduct employee satisfaction survey",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Facilitate workplace assessment with stakeholders for personal injury cases",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Manage remuneration and employee benefits",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply conflict resolution strategies",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Promote union values, principles and policies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Participate in the bargaining process",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Undertake negotiations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare for and participate in dispute resolution",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Support employees and industrial relations procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Manage industrial relations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply the principles of contract law",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Design and deliver a presentation",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Develop a business proposal",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Create a professional development plan",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Coach others for success",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Provide work skill instruction",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Implement and monitor the organization’s occupational health and safety policies, procedures and programs",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Administer human resource processes",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Manage performance",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Oversee recruitment and induction/orientation of staff",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Foster leadership and innovation",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop and maintain internal and external networks",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Exercise delegations",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Contribute to and manage the change processes",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Use complex workplace communication strategies",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Human Resource Management — Level 4 — Final Assessment",
+            "type": "quiz",
+            "questions": 33,
+            "duration": "33 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Produce complex business documents",
+      "Manage workplace industrial relations",
+      "Represent and promote the interest of the organization",
+      "Maintain business ethics",
+      "Develop and manage small teams and individuals",
+      "Implement customer service standards"
+    ],
+    "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
