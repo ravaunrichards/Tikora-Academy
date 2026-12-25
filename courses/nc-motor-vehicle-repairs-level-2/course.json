@@ -1,0 +1,337 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-motor-vehicle-repairs-level-2",
+  "title": "Motor Vehicle Repairs — Level 2",
+  "category": "Automotive",
+  "subject": "Automotive",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🔋",
+  "description": "This Level 2 programme develops the practical skills and knowledge needed to service and repair motor vehicles in an automotive workplace. Trainees learn safe working practices and the use of tools and equipment; inspect and service braking, steering, suspension, cooling, transmission and electrical systems; disassemble and reassemble engines, cylinder heads and sub-assemblies; and apply manufacturer repair procedures and basic troubleshooting. The programme also builds supporting workplace competencies in communication, customer service, computer applications and record keeping.",
+  "learningOutcomes": [
+    "Inspect and service braking systems",
+    "Use and maintain tools and equipment in an automotive workplace",
+    "Comply with safe working practices in an automotive workplace",
+    "Apply original equipment manufacturer repair procedures during vehicle repairs",
+    "Prepare for general servicing/repairing of motor vehicle",
+    "Service engines and associated engine components"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Motor Vehicle Repairs — Level 2",
+  "unitCount": 36,
+  "totalHours": 2625,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Motor Vehicle Repairs — Level 2",
+    "cat": "Automotive",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🔋",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Motor Vehicle Repairs — Level 2",
+    "desc": "This Level 2 programme develops the practical skills and knowledge needed to service and repair motor vehicles in an automotive workplace. Trainees learn safe working practices and the use of tools and equipment; inspect and service braking, steering, suspension, cooling, transmission and electrical systems; disassemble and reassemble engines, cylinder heads and sub-assemblies; and apply manufacturer repair procedures and basic troubleshooting. The programme also builds supporting workplace competencies in communication, customer service, computer applications and record keeping.",
+    "unitCount": 36,
+    "totalHours": 2625,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Inspect and service braking systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use and maintain tools and equipment in an automotive workplace",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Comply with safe working practices in an automotive workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply original equipment manufacturer repair procedures during vehicle repairs",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare for general servicing/repairing of motor vehicle",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Service engines and associated engine components",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Disassemble and reassemble a cylinder head",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Disassemble and reassemble an engine block and sub-assemblies",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Comply with environmental and sustainability best practices in an automotive workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare for wheel alignment operations",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Inspect and service tyres and steering systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Inspect and service suspension systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Inspect and service transmission and final drive systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Follow principles of occupational health and safety (oh&s) in work environment",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Interpret and apply automotive repair instructions",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Remove and replace braking system components",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Apply basic motor vehicle troubleshooting processes",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Remove, repair and replace auxiliary electrical system components",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Remove and replace charging and starting system components",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Inspect and service diesel engine components and assemblies",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Remove and replace petrol engine components and assemblies",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Disassemble and reassemble an engine block and sub-assemblies and evaluate components",
+            "type": "lesson",
+            "duration": "135 hrs"
+          },
+          {
+            "title": "Disassemble and reassemble a cylinder head and evaluate components",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Inspect and service cooling systems",
+            "type": "lesson",
+            "duration": "90 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Remove and replace steering and suspension system components",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Remove and replace manual transmission system components",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Remove and replace automatic transmission system components",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Exercise professionalism and ethical behaviour",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare quotations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide quality customer/client service",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain daily business records",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform advanced computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Motor Vehicle Repairs — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 36,
+            "duration": "36 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Inspect and service braking systems",
+      "Use and maintain tools and equipment in an automotive workplace",
+      "Comply with safe working practices in an automotive workplace",
+      "Apply original equipment manufacturer repair procedures during vehicle repairs",
+      "Prepare for general servicing/repairing of motor vehicle",
+      "Service engines and associated engine components"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
