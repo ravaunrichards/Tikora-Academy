@@ -1406,7 +1406,7 @@ function loadTVETCourseContent() {
   } else if (!canEnroll) {
     html += '<button class="btn btn-outline" disabled>Enrolment closed</button>';
   } else {
-    html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\\'' + currentTVETSlug + '\\')">Enroll Now — Free</button>';
+    html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\'' + currentTVETSlug + '\')">Enroll Now — Free</button>';
   }
   html += '<button class="btn btn-outline btn-sm" onclick="navigate(\'courses\')">← Back to Courses</button>';
   html += '</div>';
