@@ -25,6 +25,9 @@ node scripts/build-registry.js || FAILED=1
 echo "== 5. Premium settings, privacy, floating controls and classroom contracts =="
 node tests/experience.test.js || FAILED=1
 
+echo "== 6. HTML and service-worker asset integrity =="
+node tests/service-worker-assets.test.js || FAILED=1
+
 echo ""
 if [ "$FAILED" -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $FAILED
