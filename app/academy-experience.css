@@ -42,3 +42,17 @@
 .ta-class-actions button.active{background:#b98a32;color:#171923;}
 .ta-class-actions button.danger{background:#a72e38;}
 @media(max-width:720px){.ta-classrooms-hero{grid-template-columns:1fr}.ta-classrooms-art{display:none}.ta-class-card{grid-template-columns:1fr}.ta-classrooms{padding:16px 12px;}}
+
+.ta-class-interaction{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:14px;margin-top:16px}
+.ta-class-interaction>section{min-width:0;padding:14px;border:1px solid rgba(130,135,150,.2);border-radius:14px}
+.ta-class-interaction h3{font-size:14px;margin:0 0 10px}
+.ta-class-participants{display:grid;gap:8px;max-height:250px;overflow:auto}
+.ta-class-participant{display:flex;align-items:center;gap:8px;padding:8px;border-radius:9px;background:rgba(130,135,150,.08);font-size:12px}
+.ta-class-participant-dot{width:8px;height:8px;border-radius:50%;background:#25a56a}
+.ta-class-chat-messages{display:grid;align-content:start;gap:8px;min-height:130px;max-height:220px;overflow:auto;padding:8px;background:rgba(130,135,150,.06);border-radius:10px}
+.ta-class-chat-message{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ta-class-chat-message strong{margin-right:6px;color:#b98a32}
+.ta-class-chat-compose{display:flex;gap:8px;margin-top:10px}
+.ta-class-chat-compose input{min-width:0;flex:1;padding:10px;border:1px solid var(--border,#e7e8ec);border-radius:9px;background:var(--surface,#fff);color:inherit}
+.ta-class-chat-compose button{border:0;border-radius:9px;padding:9px 14px;background:#171923;color:#fff;font-weight:750}
+@media(max-width:720px){.ta-class-interaction{grid-template-columns:1fr}}
