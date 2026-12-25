@@ -34,8 +34,8 @@ test('Render config generation emits only the validated public TIKORA Academy se
     assert.match(output, /https:\\/\\/tikora-api-gateway-v2-qec5\\.onrender\\.com/);
     assert.match(output, /wqakxkumflxptmhwktoz\\.supabase\\.co/);
     assert.match(output, /sb_publishable_/);
-    assert.match(output, /requirePlatformAuth": true/);
-    assert.match(output, /featureKey": "academy"/);
+    assert.ok(output.includes('"requirePlatformAuth": true'));
+    assert.ok(output.includes('"featureKey": "academy"'));
     assert.doesNotMatch(output, /SERVICE_ROLE|LIVEKIT_API_SECRET|SUPABASE_DB_URL/);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
