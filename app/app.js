@@ -1365,6 +1365,8 @@ function buildTopicLesson(title, topic) {
 
 // ===== TVET COURSE RENDERING =====
 function openTVETCourse(slug) {
+  const controls = window.academyCourseControls || {};
+  if (controls[slug] && controls[slug].is_published === false) { showToast('This course is temporarily unavailable.', true); return; }
   currentTVETSlug = slug;
   navigate('course-view');
 }
@@ -1385,7 +1387,7 @@ function loadTVETCourseContent() {
   // Course overview
   html += '<div class="course-overview">';
   html += '<div class="course-badge-row">';
-  html += '<span class="badge badge-new">' + course.icon + ' ' + escapeHtml(course.cat) + '</span>';
+  html += '<span class="badge badge-new">' + (window.TikoraAcademyIcons ? window.TikoraAcademyIcons.markup('book',22) : '') + ' ' + escapeHtml(course.cat) + '</span>';
   html += '<span class="level-' + (course.lvlLabel || 'beginner').toLowerCase() + '">' + escapeHtml(course.lvlLabel || 'Beginner') + '</span>';
   html += '<span class="course-price ' + (course.price === 'Free' ? 'free' : '') + '">' + escapeHtml(course.price || 'Free') + '</span>';
   html += '</div>';
@@ -2749,8 +2751,8 @@ function populateTVETGrid() {
     var c = window.NEW_COURSES[slug];
     var levelClass = (c.lvlLabel || 'Beginner').toLowerCase();
     var priceClass = c.price === 'Free' ? 'free' : '';
-    html += '<div class="course-card" data-category="' + escapeHtml(c.cat) + '" data-level="' + escapeHtml(c.lvlLabel || 'Beginner') + '" data-price="' + (priceClass || 'free') + '" data-views="0" onclick="openTVETCourse(\'' + slug + '\')">';
-    html += '<div class="card-header"><span class="badge badge-new">' + c.icon + '</span>' + escapeHtml(c.cat) + '</div>';
+    html += '<div class="course-card" data-course-id="' + escapeHtml(slug) + '" data-category="' + escapeHtml(c.cat) + '" data-level="' + escapeHtml(c.lvlLabel || 'Beginner') + '" data-price="' + (priceClass || 'free') + '" data-views="0" onclick="openTVETCourse(\'' + slug + '\')">';
+    html += '<div class="card-header"><span class="badge badge-new"><span data-ta-icon="book" data-ta-icon-size="22"></span></span>' + escapeHtml(c.cat) + '</div>';
     html += '<div class="card-body"><h3>' + escapeHtml(c.name) + '</h3>';
     html += '<p>' + escapeHtml(c.desc).substring(0, 140) + '...</p>';
     html += '<div class="course-meta"><span class="level-' + levelClass + '">' + escapeHtml(c.lvlLabel || 'Beginner') + '</span><span>' + c.unitCount + ' Units</span><span>' + c.totalHours + ' Hrs</span></div>';
@@ -2758,6 +2760,8 @@ function populateTVETGrid() {
     html += '<button class="btn btn-primary btn-sm">Preview</button></div></div></div>';
   });
   grid.innerHTML = html;
+  if (window.TikoraAcademyIcons && window.TikoraAcademyIcons.enhance) window.TikoraAcademyIcons.enhance(grid);
+  if (typeof window.refreshAcademyCourseControls === 'function') window.refreshAcademyCourseControls();
 }
 
 // Initialize TVET grid on page load
