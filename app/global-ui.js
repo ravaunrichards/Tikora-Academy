@@ -89,7 +89,7 @@
     var bridge = global.TikoraAcademyBridge || null;
     var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
     var isTikoraSession = Boolean(bridge && bridge.isAuthenticated && bridge.isAuthenticated());
-    var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
+    var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true, showNameInClass: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
       return '<option value="' + id + '"' + (String(S.get('selectedVoiceId')) === String(id) ? ' selected' : '') + '>' + (v.name || 'Voice ' + i) + ' \u2014 ' + (v.lang || '') + '</option>';
@@ -113,6 +113,7 @@
       row('Show my profile to other learners', toggle('set_privacy_profile_public', privacy.public !== false, !isSignedIn)),
       row('Show my course progress on my profile', toggle('set_privacy_show_progress', privacy.showProgress === true, !isSignedIn)),
       row('Allow other learners to message me', toggle('set_privacy_allow_messages', privacy.allowMessages !== false, !isSignedIn)),
+      row('Show my name in live class roster', toggle('set_privacy_show_name_in_class', privacy.showNameInClass !== false, !isSignedIn)),
       '<div id="taPrivacyStatus" class="ta-privacy-status">' + (isSignedIn ? 'Profile privacy preferences are ready.' : 'Sign in to manage learner-profile privacy.') + '</div>',
       '</section>',
       '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('settings',22) : '') + ' Floating Controls</h3>',
@@ -149,7 +150,7 @@
     if (!bridge || !bridge.isAuthenticated || !bridge.isAuthenticated() || !bridge.classroom) return;
     bridge.classroom('preferences-get').then(function (result) {
       var p = result.preferences || {};
-      var mapping = { profile_public: 'set_privacy_profile_public', show_progress: 'set_privacy_show_progress', allow_messages: 'set_privacy_allow_messages' };
+      var mapping = { profile_public: 'set_privacy_profile_public', show_progress: 'set_privacy_show_progress', allow_messages: 'set_privacy_allow_messages', show_name_in_class: 'set_privacy_show_name_in_class' };
       Object.keys(mapping).forEach(function (key) {
         var control = el(mapping[key]);
         if (control && typeof p[key] === 'boolean') control.checked = p[key];
@@ -194,9 +195,9 @@
       var bridge = global.TikoraAcademyBridge;
       var remoteReady = bridge && bridge.isAuthenticated && bridge.isAuthenticated() && bridge.classroom;
       if (!user && !remoteReady) { toast('Sign in to change learner privacy settings', true); return; }
-      var map = { public: 'profile_public', showProgress: 'show_progress', allowMessages: 'allow_messages' };
+      var map = { public: 'profile_public', showProgress: 'show_progress', allowMessages: 'allow_messages', showNameInClass: 'show_name_in_class' };
       if (user) {
-        user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true }, user.privacy || {});
+        user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true, showNameInClass: true }, user.privacy || {});
         user.privacy[key] = value;
         if (typeof global.setUser === 'function') global.setUser(user);
         if (!remoteReady && typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
@@ -211,7 +212,7 @@
         });
       } else if (status) status.textContent = 'Saved on this device. Sign in through TIKORA to sync across devices.';
     }
-    [['set_privacy_profile_public','public'],['set_privacy_show_progress','showProgress'],['set_privacy_allow_messages','allowMessages']].forEach(function (pair) {
+    [['set_privacy_profile_public','public'],['set_privacy_show_progress','showProgress'],['set_privacy_allow_messages','allowMessages'],['set_privacy_show_name_in_class','showNameInClass']].forEach(function (pair) {
       var control = el(pair[0]); if (control) control.addEventListener('change', function () { savePrivacy(pair[1], control.checked); });
     });
     var closeAll = el('set_close_all');
