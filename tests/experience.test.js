@@ -36,10 +36,10 @@ assert.match(classroom, /refreshAcademyCourseControls/);
 assert.match(app, /data-course-id=/);
 assert.match(app, /TikoraAcademyBridge/);
 assert.match(classroom, /LivekitClient/);
-assert.match(bridge, /functions\/v1\/academy-classroom/);
+assert.match(bridge, /invokeFunction\('academy-classroom'/);
 console.log('PASS Academy premium settings, privacy, floating controls, close navigation and LiveKit classroom contracts.');
 
-assert.ok(bridge.includes('functions/v1/academy-learning'));
+assert.match(bridge, /invokeFunction\('academy-learning'/);
 assert.ok(bridge.includes('setStandaloneSession'));
 assert.ok(learning.includes('assessment-start'));
 assert.ok(learning.includes('assessment-submit'));
