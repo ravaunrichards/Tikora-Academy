@@ -30,11 +30,17 @@
     }
     list.innerHTML = sessions.map(function (item) {
       var joinable = item.can_join === true && (item.status === 'live' || item.status === 'scheduled');
-      var action = joinable
-        ? '<button type="button" data-class-action="join" data-session="' + safe(item.id) + '">' + (item.status === 'live' ? 'Join live class' : 'Enter classroom') + '</button>'
-        : item.can_enroll === true
-          ? '<button type="button" data-class-action="enroll" data-course="' + safe(item.course_id) + '">Enrol to attend</button>'
-          : (item.is_enrolled ? '<button type="button" disabled>Waiting for instructor</button>' : '<button type="button" disabled>Not available</button>');
+      var action = item.live_classes_enabled === false
+        ? '<button type="button" disabled>Classes paused</button>'
+        : joinable
+          ? '<button type="button" data-class-action="join" data-session="' + safe(item.id) + '">' + (item.status === 'live' ? 'Join live class' : 'Enter classroom') + '</button>'
+          : item.can_enroll === true
+            ? '<button type="button" data-class-action="enroll" data-course="' + safe(item.course_id) + '">Enrol to attend</button>'
+            : item.is_enrolled
+              ? '<button type="button" disabled>Waiting for instructor</button>'
+              : item.enrollment_open === false
+                ? '<button type="button" disabled>Enrolment closed</button>'
+                : '<button type="button" disabled>Not available</button>';
       return '<article class="ta-class-card"><div><h3>' + safe(item.title) + '</h3><p>' + safe(item.course_title || item.course_id) + ' · Instructor: ' + safe(item.instructor_name || 'Academy instructor') + '</p><p>' + dateLabel(item.starts_at) + (item.ends_at ? ' · Ends ' + dateLabel(item.ends_at) : '') + '</p><span class="ta-class-status">' + safe(item.status) + '</span></div><div>' + action + '</div></article>';
     }).join('');
   }
