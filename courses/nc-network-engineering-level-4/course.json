@@ -1,0 +1,435 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-network-engineering-level-4",
+  "title": "Network Engineering — Level 4",
+  "category": "ICT",
+  "subject": "ICT",
+  "level": 4,
+  "levelLabel": "Advanced",
+  "icon": "💻",
+  "description": "Network Engineering Level 4 is an intermediate–advanced qualification designed to equip learners with the knowledge and practical skills to design, install, configure, secure, and troubleshoot modern computer networks. The course builds on foundational IT and networking skills and prepares learners for industry roles as junior network engineers, support technicians, and infrastructure specialists.",
+  "learningOutcomes": [
+    "Lead and supervise team",
+    "Manage quality customer service",
+    "Manage procurement",
+    "Develop a business plan",
+    "Supervise staff performance",
+    "Develop integration blueprint for ict systems"
+  ],
+  "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 4",
+  "certificateFull": "Certificate of Competence — Network Engineering — Level 4",
+  "unitCount": 49,
+  "totalHours": 1160,
+  "moduleCount": 10,
+  "quizBankQuestionCount": 21,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Network Engineering — Level 4",
+    "cat": "ICT",
+    "level": 4,
+    "lvlLabel": "Advanced",
+    "icon": "💻",
+    "price": "Free",
+    "cert": "Tikora Academy Level 4",
+    "certFull": "Certificate of Competence — Network Engineering — Level 4",
+    "desc": "Network Engineering Level 4 is an intermediate–advanced qualification designed to equip learners with the knowledge and practical skills to design, install, configure, secure, and troubleshoot modern computer networks. The course builds on foundational IT and networking skills and prepares learners for industry roles as junior network engineers, support technicians, and infrastructure specialists.",
+    "unitCount": 49,
+    "totalHours": 1160,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Lead and supervise team",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage quality customer service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage procurement",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop a business plan",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Supervise staff performance",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop integration blueprint for ict systems",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Install, test and evaluate pilot version of ict system",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Model preferred system solutions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop configuration management protocols",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Manage project integration",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Build a security shield for a network",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Build and configure a server",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Design and configure an ip-mpls network with virtual private network tunnelling",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Scope implementation requirements",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Identify and evaluate it industry vendor technologies",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement and handover system components",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct pre-installation audit for software installation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct post implementation it system reviews",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Install and manage complex ict networks",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Implement change management processes",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Review and develop ict maintenance strategy",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prioritize ict change request",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Action change requests",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement system software changes",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Review and manage delivery of maintenance services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Optimise it system performance",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Undertake ict system capacity planning",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Troubleshoot and resolve network problems",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage network security",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop system infrastructure design plan",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop detailed component specifications from project",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Design an ict security framework",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Design system security and control",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare disaster recovery/contingency plans",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Determine best fit topology for a local network",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Identify best fit topology for wide area network",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Design a server",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop detailed test plans",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop security risk management plans",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Monitor and improve knowledge management system",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement secure encryption technologies",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install and maintain valid authentication processes",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and conduct client acceptance test",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Develop and present feasibility reports",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install, configure and test a payment gateway",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement risk management processes",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Communicate workplace information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage projects",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage contracts",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Network Engineering — Level 4 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Lead and supervise team",
+      "Manage quality customer service",
+      "Manage procurement",
+      "Develop a business plan",
+      "Supervise staff performance",
+      "Develop integration blueprint for ict systems"
+    ],
+    "prerequisites": "Prior industry experience and completion of the relevant lower-level competencies are recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
