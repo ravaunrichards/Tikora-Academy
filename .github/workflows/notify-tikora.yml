@@ -1,0 +1,29 @@
+name: Notify TIKORA when Academy source changes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "courses/**"
+      - ".github/workflows/notify-tikora.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  notify-tikora:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Academy source update to TIKORA
+        env:
+          GH_TOKEN: ${{ secrets.ACADEMY_SYNC_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add ACADEMY_SYNC_TOKEN to Tikora-Academy's Actions secrets. It must have repository dispatch permission for ravaunrichards/Tikora."
+            exit 1
+          fi
+          gh api repos/ravaunrichards/Tikora/dispatches \
+            -f event_type=academy-source-updated \
+            -f 'client_payload[source_repo]=ravaunrichards/Tikora-Academy' \
+            -f 'client_payload[source_sha]=${{ github.sha }}'
