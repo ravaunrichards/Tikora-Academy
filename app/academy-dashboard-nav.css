@@ -1,0 +1,26 @@
+/* Academy-only navigation and dashboard organization */
+.navbar nav .ta-nav-group{position:relative;display:inline-flex;align-items:center}
+.navbar nav .ta-nav-group-trigger{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#ccc;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.navbar nav .ta-nav-group-trigger:hover,.navbar nav .ta-nav-group-trigger[aria-expanded="true"]{color:#fff;background:rgba(255,255,255,.1)}
+.ta-nav-chevron,.ta-account-nav-chevron{font-size:11px;transition:transform .18s ease}
+.ta-nav-group-trigger[aria-expanded="true"] .ta-nav-chevron{transform:rotate(180deg)}
+.ta-nav-group-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:1200;min-width:210px;padding:7px;background:#20243a;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.24)}
+.ta-nav-group-menu[hidden]{display:none!important}
+.navbar nav .ta-nav-group-menu .nav-link{display:block;width:100%;padding:11px 12px;color:#e8eaf2;border-radius:7px}
+.navbar nav .ta-nav-group-menu .nav-link:hover,.navbar nav .ta-nav-group-menu .nav-link.active{background:rgba(255,255,255,.12);color:#fff}
+.ta-account-nav-group{margin:7px 0;border:1px solid rgba(255,255,255,.09);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.025)}
+.ta-account-nav-group>summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:12px 13px;color:#f3f4f8;font-size:12px;font-weight:800;letter-spacing:.35px}
+.ta-account-nav-group>summary::-webkit-details-marker{display:none}
+.ta-account-nav-group>summary::marker{content:""}
+.ta-account-nav-icon{font-size:16px}
+.ta-account-nav-chevron{margin-left:auto;color:#aeb4c4}
+.ta-account-nav-group[open]>summary .ta-account-nav-chevron{transform:rotate(180deg)}
+.ta-account-nav-items{padding:0 7px 7px}
+.ta-account-nav-item{width:100%;border:0;text-align:left;font:inherit}
+.ta-account-nav-item .link-icon{min-width:22px}
+.ta-account-nav-item:focus-visible,.ta-account-nav-group>summary:focus-visible,.ta-nav-group-trigger:focus-visible{outline:2px solid var(--primary,#e94560);outline-offset:2px}
+@media(max-width:768px){
+ .navbar nav .ta-nav-group{display:block;width:100%}
+ .navbar nav .ta-nav-group-trigger{width:100%;justify-content:space-between;padding:12px 16px;text-align:left}
+ .ta-nav-group-menu{position:static;min-width:0;margin:0 10px 8px;background:rgba(0,0,0,.2);box-shadow:none}
+}
