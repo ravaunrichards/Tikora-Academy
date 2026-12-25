@@ -10,6 +10,16 @@
     book: '<path d="M5 8c6-2 11-1 15 3v23c-4-4-9-5-15-3z" fill="var(--ta-front)"/><path d="M35 8c-6-2-11-1-15 3v23c4-4 9-5 15-3z" fill="var(--ta-gold)"/><path d="M9 13c3-.6 6 0 8 1.5M9 18c3-.6 6 0 8 1.5M31 13c-3-.6-6 0-8 1.5M31 18c-3-.6-6 0-8 1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
     live: '<rect x="4" y="8" width="28" height="24" rx="6" fill="var(--ta-front)"/><path d="m32 15 6-4v18l-6-4z" fill="var(--ta-gold)"/><path d="m14 14 11 6-11 6z" fill="#fff"/><circle cx="31" cy="8" r="4" fill="#e34d59"/>',
     admin: '<path d="m20 4 14 7v10c0 8-5.7 13-14 15C11.7 34 6 29 6 21V11z" fill="var(--ta-front)"/><path d="m20 9 9 4.5v7c0 5-3.4 8.2-9 10.2-5.6-2-9-5.2-9-10.2v-7z" fill="#111"/><path d="m20 13 2 4 4.5.7-3.2 3.1.8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.2-3.1 4.5-.7z" fill="var(--ta-gold)"/>',
+    book: '<path d="M5 8c6-2 11-1 15 3v23c-4-4-9-5-15-3z" fill="var(--ta-front)"/><path d="M35 8c-6-2-11-1-15 3v23c4-4 9-5 15-3z" fill="var(--ta-gold)"/><path d="M9 14h7m-7 5h7m7-5h7m-7 5h7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
+    resources: '<path d="M6 9h28v22H6z" fill="var(--ta-front)"/><path d="M10 5h20v7H10z" fill="var(--ta-gold)"/><path d="M12 17h16M12 22h12M12 27h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    map: '<path d="m5 10 10-5 10 5 10-5v25l-10 5-10-5-10 5z" fill="var(--ta-front)"/><path d="m15 5 10 5v25l-10-5z" fill="var(--ta-gold)"/><path d="M20 13c-4 0-6 3-6 6 0 4 6 11 6 11s6-7 6-11c0-3-2-6-6-6z" fill="#fff0b5"/><circle cx="20" cy="19" r="2" fill="#171717"/>',
+    messages: '<path d="M5 8c0-3 2-5 5-5h20c3 0 5 2 5 5v16c0 3-2 5-5 5H17l-9 7v-8c-2-1-3-3-3-5z" fill="var(--ta-front)"/><circle cx="14" cy="17" r="2" fill="#fff"/><circle cx="20" cy="17" r="2" fill="var(--ta-gold)"/><circle cx="26" cy="17" r="2" fill="#fff"/>',
+    progress: '<path d="M6 33V20h7v13zm11 0V12h7v21zm11 0V5h7v28z" fill="var(--ta-front)"/><path d="m7 16 9-7 8 3 10-8" fill="none" stroke="var(--ta-gold)" stroke-width="3" stroke-linecap="round"/>',
+    certificate: '<path d="M9 5h22v25H9z" fill="var(--ta-front)"/><path d="M13 9h14v3H13zm0 6h14v2H13zm0 5h9v2h-9z" fill="#fff"/><circle cx="26" cy="29" r="7" fill="var(--ta-gold)"/><path d="m23 34-1 5 4-2 4 2-1-5" fill="#d18c2e"/>',
+    career: '<path d="M5 13h30v22H5z" fill="var(--ta-front)"/><path d="M14 13V8h12v5" fill="none" stroke="var(--ta-gold)" stroke-width="3"/><path d="M5 20h30v5H5z" fill="var(--ta-gold)"/><path d="M18 21h4v7h-4z" fill="#fff"/>',
+    wishlist: '<path d="M20 35S4 25 4 14C4 6 14 3 20 12 26 3 36 6 36 14c0 11-16 21-16 21z" fill="var(--ta-front)"/><path d="M12 13c2-3 5-3 7-1" fill="none" stroke="var(--ta-gold)" stroke-width="2.5" stroke-linecap="round"/>',
+    profile: '<circle cx="20" cy="13" r="7" fill="var(--ta-gold)"/><path d="M6 35c1-9 5-13 14-13s13 4 14 13z" fill="var(--ta-front)"/>',
+    institution: '<path d="m3 15 17-10 17 10-17 10z" fill="var(--ta-gold)"/><path d="M8 19v12l12 6 12-6V19l-12 7z" fill="var(--ta-front)"/><path d="M13 21v8m7-5v8m7-11v8" stroke="#fff" stroke-width="2"/>',
     close: '<path d="m11 11 18 18M29 11 11 29" stroke="var(--ta-gold)" stroke-width="4" stroke-linecap="round"/>'
   };
   function markup(name, size, label) {
