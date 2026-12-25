@@ -198,7 +198,7 @@
         user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true }, user.privacy || {});
         user.privacy[key] = value;
         if (typeof global.setUser === 'function') global.setUser(user);
-        if (typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
+        if (!remoteReady && typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
       }
       var status = el('taPrivacyStatus');
       if (remoteReady) {
