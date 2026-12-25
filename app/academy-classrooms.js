@@ -46,6 +46,7 @@
       var controls = {};
       (result.courses || []).forEach(function (course) { controls[course.course_id] = course; });
       global.academyCourseControls = controls;
+      global.academyEnrollmentOpen = result.enrollmentOpen !== false;
       document.querySelectorAll('[data-course-id]').forEach(function (card) {
         var course = controls[card.getAttribute('data-course-id')];
         if (!course || course.is_published === false) {
