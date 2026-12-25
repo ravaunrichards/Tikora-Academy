@@ -31,7 +31,10 @@ node tests/academy-navigation.test.js || FAILED=1
 echo "== 6. Render public runtime configuration =="
 node tests/render-runtime-config.test.js || FAILED=1
 
-echo "== 7. HTML and service-worker asset integrity =="
+echo "== 7. TIKORA canonical profile bridge =="
+node tests/tikora-profile-sync.test.js || FAILED=1
+
+echo "== 8. HTML and service-worker asset integrity =="
 node tests/service-worker-assets.test.js || FAILED=1
 
 echo ""

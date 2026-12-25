@@ -82,6 +82,10 @@ function getUser() {
       id: id || (saved && saved.id) || '',
       name: identity.name || (saved && saved.name) || 'Tikora learner',
       email: identity.email || (saved && saved.email) || '',
+      username: identity.username || '',
+      avatarUrl: identity.avatarUrl || '',
+      coverUrl: identity.coverUrl || '',
+      bio: identity.bio || '',
       source: 'tikora'
     });
   }
@@ -394,7 +398,7 @@ function saveProfile() {
   const u = getUser();
   if (!u) { showToast('Please sign in first', true); return; }
   const name = document.getElementById('profileName').value;
-  if (name) u.name = name;
+  if (!(u.source === 'tikora') && name) u.name = name;
   // Save address and phone fields
   const phoneEl = document.getElementById('profilePhone');
   const addr1El = document.getElementById('profileAddr1');
@@ -418,7 +422,7 @@ function saveProfile() {
   const msgEl = document.getElementById('privacyAllowMessages');
   if (statusEl) u.status = statusEl.value;
   if (bgEl) u.headline = bgEl.value;
-  if (bioEl) u.bio = bioEl.value;
+  if (bioEl && u.source !== 'tikora') u.bio = bioEl.value;
   const existingPrivacy = u.privacy || { public: true, showProgress: false, allowMessages: true };
   u.privacy = {
     public: pubEl ? pubEl.checked : existingPrivacy.public !== false,
@@ -583,7 +587,8 @@ function loadAccountData() {
 
 // ===== PROFILE PICTURE =====
 function renderAvatar(u) {
-  const pic = localStorage.getItem('chcn_avatar');
+  const identity = u || getUser();
+  const pic = identity && identity.source === 'tikora' ? (identity.avatarUrl || '') : localStorage.getItem('chcn_avatar');
   const letter = (u && u.name ? u.name[0] : 'U').toUpperCase();
   ['accountAvatar', 'accountAvatarLarge'].forEach(id => {
     const av = document.getElementById(id);
@@ -599,6 +604,8 @@ function renderAvatar(u) {
 }
 
 function uploadProfilePic(e) {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your profile photo in TIKORA. Academy uses your synchronized TIKORA photo.', true); e.target.value = ''; return; }
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   if (!file.type.startsWith('image/')) { showToast('Please choose an image file', true); return; }
@@ -613,6 +620,8 @@ function uploadProfilePic(e) {
 }
 
 function removeProfilePic() {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your profile photo in TIKORA. Academy uses your synchronized TIKORA photo.', true); return; }
   localStorage.removeItem('chcn_avatar');
   renderAvatar(getUser());
   showToast('Profile picture removed');
@@ -623,7 +632,9 @@ function renderCover() {
   const el = document.getElementById('accountCover');
   if (!el) return;
   let cov = null;
-  try { cov = localStorage.getItem('chcn_cover'); } catch (e) { cov = null; }
+  const identity = getUser();
+  if (identity && identity.source === 'tikora') cov = identity.coverUrl || '';
+  else { try { cov = localStorage.getItem('chcn_cover'); } catch (e) { cov = null; } }
   if (cov) {
     el.style.backgroundImage = 'url("' + cov + '")';
     el.classList.add('has-cover');
@@ -634,6 +645,8 @@ function renderCover() {
 }
 
 function uploadCoverPhoto(e) {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your cover photo in TIKORA. Academy uses your synchronized TIKORA cover.', true); e.target.value = ''; return; }
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   if (!file.type.startsWith('image/')) { showToast('Please choose an image file', true); e.target.value = ''; return; }
@@ -650,6 +663,8 @@ function uploadCoverPhoto(e) {
 }
 
 function removeCoverPhoto() {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your cover photo in TIKORA. Academy uses your synchronized TIKORA cover.', true); return; }
   let has = null;
   try { has = localStorage.getItem('chcn_cover'); } catch (e) { has = null; }
   if (!has) { showToast('No cover photo to remove', true); return; }
