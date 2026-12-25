@@ -32,3 +32,8 @@
  #page-account .account-profile-summary{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){.navbar nav .ta-nav-trigger{transition:none}}
+
+/* Embedded Academy inherits TIKORA identity; never show a second login surface. */
+.ta-embedded [onclick*="loginModal"],.ta-embedded [onclick*="signupModal"],
+.ta-embedded .nav-btn-signin,.ta-embedded .nav-btn-signup,
+.ta-embedded #loginModal,.ta-embedded #signupModal,.ta-embedded #forgotModal{display:none!important}
