@@ -1,0 +1,332 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-forklifting-operations-level-2",
+  "title": "Forklifting Operations — Level 2",
+  "category": "Logistics & Operations",
+  "subject": "Logistics & Operations",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🚜",
+  "description": "Forklifting Operations Level 2 is designed to provide students with intermediate skills and knowledge required to safely operate forklifts in industrial, warehouse, and logistics environments. The course emphasizes safe handling practices, equipment maintenance, load management, and workplace efficiency.",
+  "learningOutcomes": [
+    "Perform manual handling and lifting",
+    "Operate basic load shifting and lifting equipment",
+    "Present routine workplace information",
+    "Plan and undertake a routine task",
+    "Perform routine housekeeping duties",
+    "Receive goods"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Forklifting Operations — Level 2",
+  "unitCount": 35,
+  "totalHours": 1665,
+  "moduleCount": 7,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Forklifting Operations — Level 2",
+    "cat": "Logistics & Operations",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🚜",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Forklifting Operations — Level 2",
+    "desc": "Forklifting Operations Level 2 is designed to provide students with intermediate skills and knowledge required to safely operate forklifts in industrial, warehouse, and logistics environments. The course emphasizes safe handling practices, equipment maintenance, load management, and workplace efficiency.",
+    "unitCount": 35,
+    "totalHours": 1665,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform manual handling and lifting",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Operate basic load shifting and lifting equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Present routine workplace information",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Plan and undertake a routine task",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform routine housekeeping duties",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Receive goods",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Package goods",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Replenish stock",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Participate in stock takes",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform basic first aid duties",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use manual handling equipment",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Shift materials safely",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply entrepreneurial skills",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide quality customer/client service",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety, security and hygiene practices",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Reflect on and improve own professional practice",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform advanced features of computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Identify hazards, assess and control safety risks",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Check and assess operational capabilities of equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use and maintain minor mechanical equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Follow security procedures when working with goods and cargo",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply human factor management strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work in a socially diverse environment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Fit and remove forklift attachments",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Operate a forklift",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Operate a forklift to perform basic operations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform basic troubleshooting and repairs on forklift",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Load and unload cargo or load",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Handle dangerous goods /hazardous substances",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain quality of stock",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Transfer and position loads",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare and transfer cargo with slings",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Forklifting Operations — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 35,
+            "duration": "35 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Perform manual handling and lifting",
+      "Operate basic load shifting and lifting equipment",
+      "Present routine workplace information",
+      "Plan and undertake a routine task",
+      "Perform routine housekeeping duties",
+      "Receive goods"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
