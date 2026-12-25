@@ -1,0 +1,440 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-supervisory-management-level-3",
+  "title": "Supervisory Management — Level 3",
+  "category": "Business & Management",
+  "subject": "Business & Management",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "💼",
+  "description": "Supervisory Management Skills provides you with the necessary knowledge and insights to become successful in any supervisory position by focusing on and improving important managerial skills. As manager or supervisor, you often have to manage various operational aspects as well as the people side of business simultaneously, which can lead to situations of great stress or anxiety. During the course, you will acquire the requisite skills to make sound (yet creative) decisions, develop techniques to communicate better, manage and organise your time optimally, manage staff and conflict situations, improve productivity and implement total quality control measures",
+  "learningOutcomes": [
+    "Ensure the confidentiality, privacy and security of customer information",
+    "Process customer complaints/disputes",
+    "Produce business documents",
+    "Prepare and process financial/business documents",
+    "Promote product and services",
+    "Process financial information"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Supervisory Management — Level 3",
+  "unitCount": 50,
+  "totalHours": 3855,
+  "moduleCount": 10,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Supervisory Management — Level 3",
+    "cat": "Business & Management",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "💼",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Supervisory Management — Level 3",
+    "desc": "Supervisory Management Skills provides you with the necessary knowledge and insights to become successful in any supervisory position by focusing on and improving important managerial skills. As manager or supervisor, you often have to manage various operational aspects as well as the people side of business simultaneously, which can lead to situations of great stress or anxiety. During the course, you will acquire the requisite skills to make sound (yet creative) decisions, develop techniques to communicate better, manage and organise your time optimally, manage staff and conflict situations, improve productivity and implement total quality control measures",
+    "unitCount": 50,
+    "totalHours": 3855,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Ensure the confidentiality, privacy and security of customer information",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Process customer complaints/disputes",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Produce business documents",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare and process financial/business documents",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Manage time",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Promote product and services",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Process financial information",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Display human relations skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Communicate electronically",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform advanced features of computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Apply human resources management approaches",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply and amend roster",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Supervise the team to ensure goals are achieved",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply knowledge of the legal system to complete tasks",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Apply the principles of confidentiality and security",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Research, prepare and present information",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Coordinate business resources",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Lead and manage people",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Organise personal work priorities and development",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Communicate effectively as a workplace leader",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Deliver and monitor a service to customers",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Support innovation and change",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Implement staff training",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply conflict/grievance resolution strategies",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Lead and influence ethical practice",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Support a workplace learning environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Support leadership in the workplace",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Support operational plan",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Support continuous improvement systems and processes",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Coordinate implementation of policies and procedures",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply digital solutions to work processes",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain operational quality and productivity",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Identify risk and apply risk management processes",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Develop and implement a business plan",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Apply stress management strategies",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform on-the-job coaching",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Co-ordinate work teams",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Apply advance language and communication skills",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Perform advance mathematical computations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Comply with the occupational hygiene principles to manage workplace health and safety risks",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Manage budgets and forecasts",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Coordinate, evaluate and improve customer service",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Prepare reports for management",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Contribute to the development of self and others",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Develop and implement work unit plans",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Monitor performance and provide feedback",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Establish and conduct business relationships",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Monitor staff performance",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Conduct induction process",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Supervisory Management — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Ensure the confidentiality, privacy and security of customer information",
+      "Process customer complaints/disputes",
+      "Produce business documents",
+      "Prepare and process financial/business documents",
+      "Promote product and services",
+      "Process financial information"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
