@@ -132,9 +132,9 @@
       }
       const { error } = await client.auth.updateUser({ password });
       if (error) return notify(error.message, true);
-      document.getElementById('currentPass')?.value = '';
-      document.getElementById('newPass')?.value = '';
-      document.getElementById('confirmPass')?.value = '';
+      const currentField = document.getElementById('currentPass'); if (currentField) currentField.value = '';
+      const newField = document.getElementById('newPass'); if (newField) newField.value = '';
+      const confirmField = document.getElementById('confirmPass'); if (confirmField) confirmField.value = '';
       notify('Your TIKORA password has been updated.');
     };
 
