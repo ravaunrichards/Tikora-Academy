@@ -29,6 +29,7 @@
     },
     on: function (fn) { if (typeof fn !== 'function') return function () {}; listeners.add(fn); return function () { listeners.delete(fn); }; },
     isAuthenticated: function () { return !!session && session.expiresAt > Date.now(); },
+    isEmbedded: function () { return global.parent !== global; },
     getUser: function () { return api.isAuthenticated() ? session.user : null; },
     clearSession: function () { session = null; notify('logout'); },
     request: async function (path, options) {
