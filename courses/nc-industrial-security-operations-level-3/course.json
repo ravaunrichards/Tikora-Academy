@@ -1,0 +1,532 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-industrial-security-operations-level-3",
+  "title": "Industrial Security Operations — Level 3",
+  "category": "Security",
+  "subject": "Security",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🛡️",
+  "description": "This Level 3 programme prepares trainees to work effectively in the industrial security industry and to supervise security operations. It covers access and crowd control, legal and procedural requirements, occupational health and safety, conflict management, the use of batons and handcuffs, searches, surveillance and control-room monitoring, incident and emergency response, report writing, first aid, and the planning, coordination and supervision of security teams and operations.",
+  "learningOutcomes": [
+    "Handle telephone calls",
+    "Apply basic defensive techniques",
+    "Apprehend and arrest offenders",
+    "Communicate in the workplace",
+    "Control access to and exit from premises",
+    "Control and direct crowds"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Industrial Security Operations — Level 3",
+  "unitCount": 64,
+  "totalHours": 1148,
+  "moduleCount": 12,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Industrial Security Operations — Level 3",
+    "cat": "Security",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🛡️",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Industrial Security Operations — Level 3",
+    "desc": "This Level 3 programme prepares trainees to work effectively in the industrial security industry and to supervise security operations. It covers access and crowd control, legal and procedural requirements, occupational health and safety, conflict management, the use of batons and handcuffs, searches, surveillance and control-room monitoring, incident and emergency response, report writing, first aid, and the planning, coordination and supervision of security teams and operations.",
+    "unitCount": 64,
+    "totalHours": 1148,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Handle telephone calls",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Apply basic defensive techniques",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Apprehend and arrest offenders",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Communicate in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Control access to and exit from premises",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Control and direct crowds",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Employ batons and handcuffs",
+            "type": "lesson",
+            "duration": "16 hrs"
+          },
+          {
+            "title": "Understand and apply legal and procedural requirements",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Follow occupational health and safety procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide personal protection (basic)",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Maintain the security of premises and property",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage conflict in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage intoxicated persons",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Observe and monitor people",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Operate basic security equipment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Maintain an effective relationship with clients/customers",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Work as part of a team",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform vehicle inspection",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Respond to security risk situation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Execute evacuation procedures",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Screen baggage and people",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare activity report",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Assess security threat",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Handle incidents",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Conduct searches of individuals and property",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Utilise and maintain security equipment",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Provide personal protection (advance)",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Carry out security post operations",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Provide quality security services to clients",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Respond to emergency situations",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan and organise daily work activities",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Work effectively in the security industry",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Provide first aid",
+            "type": "lesson",
+            "duration": "24 hrs"
+          },
+          {
+            "title": "Apply investigative procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate quality security service to client",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Lead small security team",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare and present security documentation and reports",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Determine response to security risk situation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate evacuation of premises",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Maintain security of environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Monitor and control work activities",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate security operations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform basic administrative functions",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement strategies to maintain safety of facility and individuals",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate security teams",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage conflict through negotiation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Monitor team performance",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate resources",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Assess and advise on security needs",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain clients and public liaison",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Handle security breaches",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Implement operational plans",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Monitor compliance with legal and professional requirements",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide advice and training to team",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Undertake operational planning",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain own work performance and development",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Provide motivation and mentorship to team",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain lost and found facility",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Handle canine for security patrol",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Operate a security vehicle",
+            "type": "lesson",
+            "duration": "8 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 11: Competency Units",
+        "lessons": [
+          {
+            "title": "Monitor security from control room",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Conduct surveillance",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Manage implementation of security strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Manage responses to security threat",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 11 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Industrial Security Operations — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Handle telephone calls",
+      "Apply basic defensive techniques",
+      "Apprehend and arrest offenders",
+      "Communicate in the workplace",
+      "Control access to and exit from premises",
+      "Control and direct crowds"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
