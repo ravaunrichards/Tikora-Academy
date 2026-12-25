@@ -5,6 +5,7 @@ const nav=fs.readFileSync('app/academy-dashboard-nav.js','utf8');
 const css=fs.readFileSync('app/academy-dashboard-nav.css','utf8');
 const icons=fs.readFileSync('app/academy-icons.js','utf8');
 const app=fs.readFileSync('app/app.js','utf8');
+const auth=fs.readFileSync('app/academy-auth.js','utf8');
 const sw=fs.readFileSync('app/service-worker.js','utf8');
 const runner=fs.readFileSync('scripts/run-tests.sh','utf8');
 assert.match(html,/account-profile-summary/);
