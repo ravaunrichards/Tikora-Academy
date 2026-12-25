@@ -263,7 +263,7 @@
     if (el('academyClassChatSend')) el('academyClassChatSend').addEventListener('click', sendClassChat);
     if (el('academyClassChatInput')) el('academyClassChatInput').addEventListener('keydown', function (event) { if (event.key === 'Enter') sendClassChat(); });
     var api = bridge();
-    if (api && api.on) api.on(function (event) { if (event.type === 'session') { refreshCourseControls(); refresh(); } if (event.type === 'logout' && currentRoom) leave(); });
+    if (api && api.on) api.on(function (event) { if (event.type === 'session') { if (typeof global.updateAuthUI === 'function') global.updateAuthUI(); refreshCourseControls(); refresh(); } if (event.type === 'logout' && currentRoom) leave(); });
     if (api && api.isAuthenticated && api.isAuthenticated()) refreshCourseControls();
   });
   global.refreshAcademyClasses = refresh;
