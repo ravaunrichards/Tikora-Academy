@@ -58,6 +58,7 @@
     document.addEventListener('click',function(e){if(nav.contains(e.target))return;nav.querySelectorAll('.ta-nav-group.is-open').forEach(function(g){g.classList.remove('is-open');g.querySelector('.ta-nav-trigger').setAttribute('aria-expanded','false');});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')nav.querySelectorAll('.ta-nav-group.is-open').forEach(function(g){g.classList.remove('is-open');g.querySelector('.ta-nav-trigger').setAttribute('aria-expanded','false');});});
     if(global.TikoraAcademyIcons)global.TikoraAcademyIcons.enhance(nav);
+    if(typeof global.updateAuthUI==='function')global.updateAuthUI();
   }
   function ready(){build();if(global.TikoraAcademyIcons)global.TikoraAcademyIcons.enhance(document);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
