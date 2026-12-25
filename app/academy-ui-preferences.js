@@ -43,6 +43,7 @@
       '#ta-ui-panel{display:none;position:absolute;right:0;bottom:56px;width:min(340px,calc(100vw - 28px));max-height:min(72vh,620px);overflow:auto;padding:16px;border:1px solid #d5b56b;border-radius:16px;background:#fff;color:#171923;box-shadow:0 18px 55px #0005}',
       '#ta-ui-panel.open{display:block}#ta-ui-panel h2{font-size:17px;margin:0 0 12px}',
       '#ta-ui-panel h3{font-size:13px;margin:16px 0 8px}#ta-ui-panel .ta-ui-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e8e8ec}',
+      '#chcn-hb-launch[hidden],#tikoraViewButton[hidden],#chcnVCBtn[hidden],#cc-fab[hidden],#cc-panel[hidden]{display:none!important}',
       '#ta-ui-panel label{font-weight:650}#ta-ui-panel button{border:1px solid #d1d5db;border-radius:8px;padding:6px 9px;background:#f8fafc;color:#171923;cursor:pointer}',
       '#ta-ui-panel .ta-ui-lock[aria-pressed=true]{background:#171923;color:#fff;border-color:#171923}',
       '.ta-ui-locked{touch-action:auto!important}#ta-ui-manager button:focus-visible{outline:3px solid #e2bd69;outline-offset:2px}',
@@ -86,6 +87,7 @@
     if (node.__taUiMovable) return;
     node.__taUiMovable = true;
     applyPosition(node, id);
+    if (node.__chcnDrag || node.__taExistingDrag) { node.classList.add('ta-ui-movable'); return; }
     node.addEventListener('pointerdown', function (event) {
       if (floaterLocked(id) || event.button !== 0 || event.target.closest('input,select,textarea,a,[data-no-drag]')) return;
       var startX = event.clientX, startY = event.clientY, rect = node.getBoundingClientRect();
@@ -163,6 +165,15 @@
     renderPanel(panel);
     open.addEventListener('click', function () { renderPanel(panel); panel.classList.toggle('open'); });
     applyTools(); refreshFloaters();
+    ['pointerdown','mousedown','touchstart'].forEach(function (type) {
+      D.addEventListener(type, function (event) {
+        var target = event.target && event.target.closest ? event.target.closest('[data-ta-float-id]') : null;
+        if (target && floaterLocked(target.dataset.taFloatId)) {
+          event.preventDefault(); event.stopPropagation();
+          if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+        }
+      }, true);
+    });
     var observer = new MutationObserver(function () { applyTools(); refreshFloaters(); });
     observer.observe(D.body, { childList: true, subtree: true });
     W.addEventListener('resize', function () { refreshFloaters(); });
