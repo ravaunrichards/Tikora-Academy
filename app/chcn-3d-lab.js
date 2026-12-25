@@ -228,11 +228,60 @@
     document.head.appendChild(s);
   }
 
+  function ensurePageContainer() {
+    var page = document.getElementById('page-lab3d');
+    if (page) return page;
+    page = document.createElement('div');
+    page.id = 'page-lab3d';
+    page.style.display = 'none';
+    var footer = document.querySelector('.footer-sidebar') || document.querySelector('footer');
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(page, footer);
+    else document.body.appendChild(page);
+    return page;
+  }
+
+  function ensureNavLink() {
+    var nav = document.querySelector('.navbar nav');
+    if (!nav || nav.querySelector('.nav-link[data-page="lab3d"]')) return;
+    var link = document.createElement('a');
+    link.className = 'nav-link';
+    link.setAttribute('data-page', 'lab3d');
+    link.textContent = '3D Lab';
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      if (typeof window.navigate === 'function') window.navigate('lab3d');
+    });
+    var studioMenu = nav.querySelector('.ta-nav-group-tools-studio .ta-nav-menu');
+    if (studioMenu) studioMenu.appendChild(link);
+    else {
+      var signIn = nav.querySelector('.nav-btn-signin');
+      if (signIn) nav.insertBefore(link, signIn);
+      else nav.appendChild(link);
+    }
+  }
+
+  function hookNavigateFallback() {
+    if (window.__chcn3dLabNavigateWrapped) return;
+    var original = window.navigate;
+    if (typeof original !== 'function') return;
+    window.navigate = function (page) {
+      var result = original.apply(this, arguments);
+      if (page === 'lab3d') render();
+      return result;
+    };
+    window.__chcn3dLabNavigateWrapped = true;
+  }
+
   function boot() {
     if (R.registerPages) R.registerPages(['lab3d']);
     if (R.ensureContainers) R.ensureContainers(['lab3d']);
+    ensurePageContainer();
+    if (window.NavigationService && typeof window.NavigationService.registerRoute === 'function') {
+      window.NavigationService.registerRoute('lab3d', { title: '3D Lab', parent: 'index' });
+    }
     if (R.hookNavigate) R.hookNavigate({ 'lab3d': render });
-    if (R.addNavLink) R.addNavLink('games', 'lab3d', '\uD83E\uDDEF 3D Lab');
+    else hookNavigateFallback();
+    ensureNavLink();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
