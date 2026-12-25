@@ -1,21 +1,34 @@
-/* No Academy sidebar: account identity and section tabs stay in normal page flow. */
+/* Academy navigation: grouped browser-level menu; no internal sidebar. */
+.navbar nav{gap:8px;align-items:center}
+.navbar nav .ta-nav-group{position:relative;display:inline-flex;align-items:center}
+.navbar nav .ta-nav-trigger{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:linear-gradient(145deg,#303047,#151522);color:#f7f4eb;font:600 14px/1.2 var(--font);cursor:pointer;box-shadow:0 3px 0 #090911,0 6px 12px rgba(0,0,0,.2)}
+.ta-nav-trigger-label{display:inline-flex;align-items:center;gap:8px}.ta-nav-chevron{font-size:18px;color:#f2d28a}
+.navbar nav .ta-nav-menu{position:absolute;z-index:1200;top:calc(100% + 9px);left:0;display:none;min-width:230px;max-width:min(320px,90vw);padding:8px;border:1px solid rgba(214,177,91,.28);border-radius:14px;background:linear-gradient(155deg,#242436,#101018);box-shadow:0 16px 38px rgba(0,0,0,.36)}
+.navbar nav .ta-nav-group.is-open .ta-nav-menu{display:grid;gap:4px}
+.navbar nav .ta-nav-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:#eee;text-align:left;font:500 14px/1.3 var(--font);text-decoration:none;cursor:pointer}
+.navbar nav .ta-nav-item:hover,.navbar nav .ta-nav-item:focus-visible{background:rgba(226,184,91,.13);color:#fff;outline:none}
+.navbar nav .ta-nav-item.active{background:rgba(226,184,91,.2);color:#fff}
+.ta-3d-icon{display:inline-block;flex:0 0 auto;vertical-align:middle;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.navbar nav .ta-settings-entry{display:inline-flex;align-items:center;gap:8px}.navbar nav .nav-btn{min-height:44px}
 #page-account .account-layout{display:block;min-width:0}
-#page-account .account-navigation-shell{display:block;width:100%;min-width:0;margin:0 0 22px;padding:0;background:transparent;color:inherit}
-#page-account .ta-account-profile-summary{margin:0 0 14px;padding:16px 18px;border:1px solid rgba(127,127,127,.2);border-radius:14px;background:var(--dark,#1a1a2e);color:#fff}
-#page-account .ta-account-profile-summary .account-sidebar-header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;align-items:center;column-gap:12px;text-align:left;margin:0;padding:0;border:0}
-#page-account .ta-account-profile-summary .account-avatar{grid-row:1/4}
-#page-account .ta-account-profile-summary .account-sidebar-header h3{margin:0}
-#page-account .ta-account-profile-summary .account-sidebar-header p{margin:2px 0}
-#page-account .ta-account-profile-summary .avatar-upload-btn,#page-account .ta-account-profile-summary .avatar-remove{justify-self:start}
-#page-account .ta-account-tab-strip{display:flex;align-items:stretch;gap:8px;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;scrollbar-width:thin}
-#page-account .ta-account-tab{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 15px;border:1px solid rgba(127,127,127,.25);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;touch-action:pan-x}
-#page-account .ta-account-tab:hover{background:rgba(127,127,127,.1)}
-#page-account .ta-account-tab.active{background:var(--primary,#e94560);border-color:var(--primary,#e94560);color:#fff;font-weight:700}
-#page-account .ta-account-tab:focus-visible{outline:2px solid var(--primary,#e94560);outline-offset:3px}
+#page-account .account-profile-summary{display:block;width:100%;margin:0 0 22px;padding:16px 18px;border:1px solid rgba(127,127,127,.2);border-radius:16px;background:linear-gradient(145deg,#222238,#11111b);color:#fff}
+#page-account .account-profile-header{display:flex;align-items:center;gap:14px;min-width:0}
+#page-account .account-profile-identity{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#page-account .account-profile-header h3{font-size:16px;font-weight:800;color:#fff}
+#page-account .account-profile-header p{font-size:13px;color:#c5c5cf;overflow-wrap:anywhere}
+#page-account .account-profile-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+#page-account .account-profile-actions .avatar-upload-btn{color:#f4d58d;font-size:13px;font-weight:700;cursor:pointer}
+#page-account .account-profile-actions .avatar-remove{color:#ddd;font-size:12px}
 #page-account .account-main{width:100%;min-width:0;min-height:400px}
+#page-account .account-sidebar,#page-account .account-sidebar-category,#page-account .account-sidebar-link{display:none!important}
 @media(max-width:768px){
- #page-account .account-navigation-shell{margin-bottom:16px}
- #page-account .ta-account-profile-summary{padding:13px}
- #page-account .ta-account-tab-strip{margin-right:-12px;width:calc(100% + 12px);padding-right:12px}
- #page-account .ta-account-tab{min-height:48px;padding:12px 14px}
+ .navbar .container{flex-wrap:wrap}.navbar .mobile-toggle{display:block}
+ .navbar nav{display:none;flex:1 0 100%;width:100%;margin:12px 0 0;padding:10px;align-items:stretch;flex-direction:column;gap:7px;background:#11111b;border:1px solid rgba(255,255,255,.1);border-radius:14px}
+ .navbar nav.open{display:flex}.navbar nav .ta-nav-group{display:flex;flex-direction:column;align-items:stretch;width:100%}
+ .navbar nav .ta-nav-trigger{width:100%;justify-content:space-between;min-height:48px}
+ .navbar nav .ta-nav-menu{position:static;max-width:none;width:100%;min-width:0;margin-top:5px;box-shadow:none}
+ .navbar nav .ta-nav-group.is-open .ta-nav-menu{display:grid}
+ .navbar nav .ta-settings-entry,.navbar nav .nav-btn{width:100%;justify-content:center}
+ #page-account .account-profile-summary{padding:13px}
 }
+@media(prefers-reduced-motion:reduce){.navbar nav .ta-nav-trigger{transition:none}}
