@@ -82,6 +82,10 @@ function getUser() {
       id: id || (saved && saved.id) || '',
       name: identity.name || (saved && saved.name) || 'Tikora learner',
       email: identity.email || (saved && saved.email) || '',
+      username: identity.username || '',
+      avatarUrl: identity.avatarUrl || '',
+      coverUrl: identity.coverUrl || '',
+      bio: identity.bio || '',
       source: 'tikora'
     });
   }
@@ -394,7 +398,7 @@ function saveProfile() {
   const u = getUser();
   if (!u) { showToast('Please sign in first', true); return; }
   const name = document.getElementById('profileName').value;
-  if (name) u.name = name;
+  if (!(u.source === 'tikora') && name) u.name = name;
   // Save address and phone fields
   const phoneEl = document.getElementById('profilePhone');
   const addr1El = document.getElementById('profileAddr1');
@@ -583,7 +587,8 @@ function loadAccountData() {
 
 // ===== PROFILE PICTURE =====
 function renderAvatar(u) {
-  const pic = localStorage.getItem('chcn_avatar');
+  const identity = u || getUser();
+  const pic = identity && identity.source === 'tikora' ? (identity.avatarUrl || '') : localStorage.getItem('chcn_avatar');
   const letter = (u && u.name ? u.name[0] : 'U').toUpperCase();
   ['accountAvatar', 'accountAvatarLarge'].forEach(id => {
     const av = document.getElementById(id);
@@ -599,6 +604,8 @@ function renderAvatar(u) {
 }
 
 function uploadProfilePic(e) {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your profile photo in TIKORA. Academy uses your synchronized TIKORA photo.', true); e.target.value = ''; return; }
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   if (!file.type.startsWith('image/')) { showToast('Please choose an image file', true); return; }
@@ -613,6 +620,8 @@ function uploadProfilePic(e) {
 }
 
 function removeProfilePic() {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your profile photo in TIKORA. Academy uses your synchronized TIKORA photo.', true); return; }
   localStorage.removeItem('chcn_avatar');
   renderAvatar(getUser());
   showToast('Profile picture removed');
