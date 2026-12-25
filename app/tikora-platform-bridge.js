@@ -34,11 +34,21 @@
       session = {
         accessToken: data.accessToken,
         expiresAt: Number(data.expiresAt),
-        user: data.user || null,
+        user: data.user && typeof data.user === 'object' ? {
+          id: String(data.user.id || '').slice(0, 80),
+          email: String(data.user.email || '').slice(0, 254),
+          name: String(data.user.name || data.user.displayName || 'Tikora learner').slice(0, 100),
+          username: String(data.user.username || '').slice(0, 40),
+          avatarUrl: String(data.user.avatarUrl || '').slice(0, 2048),
+          coverUrl: String(data.user.coverUrl || '').slice(0, 2048),
+          bio: String(data.user.bio || '').slice(0, 500),
+          profileRevision: String(data.user.profileRevision || '').slice(0, 512)
+        } : null,
         supabaseUrl: data.supabaseUrl || config.supabaseUrl || '',
         supabaseAnonKey: data.supabaseAnonKey || config.supabasePublishableKey || ''
       };
       notify('session', { user: session.user, expiresAt: session.expiresAt, source: 'host' });
+      global.parent.postMessage({ type: 'TIKORA_ACADEMY_PROFILE_SYNC_ACK', protocolVersion: 1, userId: session.user && session.user.id, profileRevision: session.user && session.user.profileRevision }, origin);
     } else if (data.type === 'TIKORA_ACADEMY_LOGOUT') {
       clearSession();
     }
