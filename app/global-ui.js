@@ -89,7 +89,6 @@
     var bridge = global.TikoraAcademyBridge || null;
     var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
     var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
-    var notificationPrefs = S.get('notifications') || { courses: true, system: true, navigation: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
       return '<option value="' + id + '"' + (String(S.get('selectedVoiceId')) === String(id) ? ' selected' : '') + '>' + (v.name || 'Voice ' + i) + ' \u2014 ' + (v.lang || '') + '</option>';
