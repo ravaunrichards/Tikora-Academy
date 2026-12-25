@@ -16,7 +16,7 @@ assert.match(icons, /settings:/);
 assert.match(settings, /Privacy & Learner Profile/);
 assert.match(settings, /Floating Controls/);
 assert.match(settings, /set_float_master/);
-assert.match(settings, /set_privacy_profile_public/);
+assert.match(settings, /set_privacy_show_name_in_class/);
 assert.match(overlay, /lsGet\(LS_ITEM \+ id, '0'\)/);
 assert.doesNotMatch(overlay, /function buildHub|buildHub\(\);/);
 assert.match(app, /function closeAllOverlays/);
