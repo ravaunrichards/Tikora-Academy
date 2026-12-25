@@ -56,3 +56,10 @@
 .ta-class-chat-compose input{min-width:0;flex:1;padding:10px;border:1px solid var(--border,#e7e8ec);border-radius:9px;background:var(--surface,#fff);color:inherit}
 .ta-class-chat-compose button{border:0;border-radius:9px;padding:9px 14px;background:#171923;color:#fff;font-weight:750}
 @media(max-width:720px){.ta-class-interaction{grid-template-columns:1fr}}
+
+/* Prevent a flash of optional floating controls before the overlay manager applies preferences. */
+html:not(.chcn-floating-enabled) .chcn-dock,
+html:not(.chcn-floating-enabled) #chcnVCBtn,
+html:not(.chcn-floating-enabled) #chcnOrientFab,
+html:not(.chcn-floating-enabled) .chcn-orient-fab,
+html:not(.chcn-floating-enabled) #assistantMicBtn{display:none!important;}
