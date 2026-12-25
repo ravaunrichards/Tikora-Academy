@@ -78,10 +78,15 @@
   }
 
   function row(label, control) { return '<label class="chcn-set-row"><span>' + label + '</span>' + control + '</label>'; }
-  function toggle(id, on) { return '<input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '>'; }
+  function toggle(id, on, disabled) { return '<input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '>'; }
 
   function renderSettings() {
     var b = el('chcnSettingsBody'); if (!b) return;
+    var overlay = CHCN.Overlay || null;
+    var floatItems = overlay && overlay.getFloatItems ? overlay.getFloatItems() : [];
+    var floatingMaster = overlay && overlay.isFloatingEnabled ? overlay.isFloatingEnabled() : false;
+    var account = typeof global.getUser === 'function' ? global.getUser() : null;
+    var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
       return '<option value="' + id + '"' + (String(S.get('selectedVoiceId')) === String(id) ? ' selected' : '') + '>' + (v.name || 'Voice ' + i) + ' \u2014 ' + (v.lang || '') + '</option>';
@@ -99,6 +104,19 @@
       row('Speech pitch', '<input type="range" id="set_speechPitch" min="0.6" max="1.6" step="0.05" value="' + S.get('speechPitch') + '"> <b id="set_speechPitch_v">' + S.get('speechPitch') + '</b>'),
       row('Font size', '<input type="range" id="set_fontScale" min="0.9" max="1.5" step="0.05" value="' + S.get('fontScale') + '"> <b id="set_fontScale_v">' + S.get('fontScale') + '</b>'),
       '<div class="chcn-set-actions"><button id="set_testVoice">\uD83D\uDD0A Test voice</button><button id="set_resetVoice">Reset voice settings</button></div>',
+      '</section>',
+      '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('privacy',22) : '') + ' Privacy & Learner Profile</h3>',
+      '<p class="ta-settings-description">Choose what other learners can see. Preferences are saved with the local learner profile in standalone mode; when signed in through TIKORA they can sync through the Academy service.</p>',
+      row('Show my profile to other learners', toggle('set_privacy_profile_public', privacy.public !== false, !account)),
+      row('Show my course progress on my profile', toggle('set_privacy_show_progress', privacy.showProgress === true, !account)),
+      row('Allow other learners to message me', toggle('set_privacy_allow_messages', privacy.allowMessages !== false, !account)),
+      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (account ? 'Profile privacy preferences are ready.' : 'Sign in to manage learner-profile privacy.') + '</div>',
+      '</section>',
+      '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('settings',22) : '') + ' Floating Controls</h3>',
+      '<p class="ta-settings-description">Keep the learning screen clean. Turn all floating controls off at once, or enable only the tools you use. Your choices are remembered.</p>',
+      row('Enable floating controls', toggle('set_float_master', floatingMaster)),
+      floatItems.map(function (it) { return row(it.label, toggle('set_float_' + it.id, it.enabled, !floatingMaster)); }).join(''),
+      '<div class="ta-settings-actions"><button type="button" id="set_close_all">Close all open panels</button></div>',
       '</section>',
       '<section><h3>Language & Translation</h3>',
       row('Full app translation', toggle('set_fullAppTranslation', S.get('fullAppTranslation'))),
@@ -132,6 +150,29 @@
     bindToggle('set_fullAppTranslation', 'fullAppTranslation');
     bindToggle('set_autoDetectLanguage', 'autoDetectLanguage');
     bindToggle('set_dataSaver', 'dataSaver');
+    var floatMaster = el('set_float_master');
+    if (floatMaster && CHCN.Overlay) floatMaster.addEventListener('change', function () { CHCN.Overlay.setFloatingEnabled(floatMaster.checked); renderSettings(); });
+    if (CHCN.Overlay && CHCN.Overlay.getFloatItems) CHCN.Overlay.getFloatItems().forEach(function (item) {
+      var control = el('set_float_' + item.id);
+      if (control) control.addEventListener('change', function () { CHCN.Overlay.setFloatItemEnabled(item.id, control.checked); renderSettings(); });
+    });
+    function savePrivacy(key, value) {
+      var user = typeof global.getUser === 'function' ? global.getUser() : null;
+      if (!user) { toast('Sign in to change learner privacy settings', true); return; }
+      user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true }, user.privacy || {});
+      user.privacy[key] = value;
+      if (typeof global.setUser === 'function') global.setUser(user);
+      if (typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
+      var status = el('taPrivacyStatus'), bridge = global.TikoraAcademyBridge;
+      if (bridge && bridge.isAuthenticated && bridge.isAuthenticated() && bridge.classroom) {
+        bridge.classroom('preferences-save', { preferences: user.privacy }).then(function () { if (status) status.textContent = 'Privacy preferences synced to TIKORA.'; }).catch(function () { if (status) status.textContent = 'Saved on this device. Account sync is temporarily unavailable.'; });
+      } else if (status) status.textContent = 'Saved on this device. Sign in through TIKORA to sync across devices.';
+    }
+    [['set_privacy_profile_public','public'],['set_privacy_show_progress','showProgress'],['set_privacy_allow_messages','allowMessages']].forEach(function (pair) {
+      var control = el(pair[0]); if (control) control.addEventListener('change', function () { savePrivacy(pair[1], control.checked); });
+    });
+    var closeAll = el('set_close_all');
+    if (closeAll) closeAll.addEventListener('click', function () { if (typeof global.closeAllOverlays === 'function') global.closeAllOverlays(); else global.closeSettings(); });
     var themeEl = el('set_theme');
     if (themeEl) themeEl.addEventListener('change', function () { S.set('theme', themeEl.checked ? 'dark' : 'light'); applyAppearance(); });
     var bindRange = function (id, key, after) {
@@ -159,6 +200,7 @@
 
   global.openSettings = function () { buildSettings(); renderSettings(); var m = el('chcnSettingsModal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); };
   global.closeSettings = function () { var m = el('chcnSettingsModal'); if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); } };
+  global.addEventListener('keydown', function (event) { if (event.key === 'Escape') { if (typeof global.closeAllOverlays === 'function') global.closeAllOverlays(); else global.closeSettings(); } }, true);
 
   document.addEventListener('DOMContentLoaded', function () {
     buildDock();
