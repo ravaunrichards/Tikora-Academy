@@ -1,0 +1,373 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-housekeeping-operations-level-2",
+  "title": "Housekeeping Operations — Level 2",
+  "category": "Hospitality",
+  "subject": "Hospitality",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🏨",
+  "description": "This programme provides learners with the foundational skills and knowledge required to perform housekeeping duties in hospitality and institutional settings. It focuses on cleaning procedures, sanitation standards, room preparation, inventory management, and the use of cleaning equipment and chemicals.",
+  "learningOutcomes": [
+    "Apply the principles of customer service",
+    "Work with colleagues and customers",
+    "Develop and update hospitality industry/job knowledge",
+    "Operate in a culturally diverse work environment",
+    "Clean floors, walls, furniture and furnishings",
+    "Prepare guests rooms"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Housekeeping Operations — Level 2",
+  "unitCount": 41,
+  "totalHours": 2370,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Housekeeping Operations — Level 2",
+    "cat": "Hospitality",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🏨",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Housekeeping Operations — Level 2",
+    "desc": "This programme provides learners with the foundational skills and knowledge required to perform housekeeping duties in hospitality and institutional settings. It focuses on cleaning procedures, sanitation standards, room preparation, inventory management, and the use of cleaning equipment and chemicals.",
+    "unitCount": 41,
+    "totalHours": 2370,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply the principles of customer service",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work with colleagues and customers",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop and update hospitality industry/job knowledge",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Operate in a culturally diverse work environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Clean floors, walls, furniture and furnishings",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare guests rooms",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide laundry service",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide valet services",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Provide housekeeping services to guests",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare offices",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Clean and maintain soft floors and furnishings",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Clean public areas",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare service and clear function areas",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Develop and apply principles of professional codes of conduct and ethics",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of team jamaica requirements in the workplace",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Manage personal stress in the workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Plan and apply time management strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety, security and hygiene practices",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Provide advance first aid",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use digital technology for routine and simple workplace task",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use strategies to identify job opportunities",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Enhance self-management skills for work",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Respond to familiar workplace problems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Read and respond to simple workplace information",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use short and simple strategies for work-related learning",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform advanced computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Repair and recycle linen",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Provide linen room services",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Maintain customer service through an effective handover",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Work independently in housekeeping cleaning environment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain housekeeping supplies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Administer the current records systems",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain store security and cleanliness",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Press and finish simple garments and items",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Organize the receipt and storage of goods",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Coordinate periodic room servicing and deep cleaning",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Identify hazards, assess and control safety risks",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Housekeeping Operations — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Apply the principles of customer service",
+      "Work with colleagues and customers",
+      "Develop and update hospitality industry/job knowledge",
+      "Operate in a culturally diverse work environment",
+      "Clean floors, walls, furniture and furnishings",
+      "Prepare guests rooms"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
