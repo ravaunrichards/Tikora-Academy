@@ -1,0 +1,3 @@
+# Tikora Academy Course Directory Standard
+
+Every catalogue entry has a dedicated folder at `courses/<courseId>/`. Each folder contains `README.md` and `course.json`; `course.json` includes the course metadata and full curriculum object sourced from `app/courses-data.js`. Keep course-specific lessons, assessments, instructor notes, rubrics and teaching resources inside that course folder. Store learner submissions and private media in Academy-scoped private storage, not Git. `courses/course-registry.json` remains the searchable index. Course updates must regenerate the registry and the affected course folder files. Never claim accreditation until a qualified reviewer verifies the awarding body and status.
