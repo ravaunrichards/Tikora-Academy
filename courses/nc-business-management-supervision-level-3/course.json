@@ -1,0 +1,532 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-business-management-supervision-level-3",
+  "title": "Business Management — (Supervision) — Level 3",
+  "category": "Business & Management",
+  "subject": "Business & Management",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "💼",
+  "description": "This programme is designed to comprehensively cover the major aspects of business, management and supervision necessary to advance and succeed in business and industry. The course work covers basic business management skills, with emphasis on human relations, leadership, and written and oral communication specifically related to managerial and supervisory positions. It is designed to meet the needs of those who plan to (1) prepare for supervisory positions, (2) advance from existing supervisory or management roles to more responsible positions, and (3) own and operate their own business.",
+  "learningOutcomes": [
+    "Prepare and process financial/business documents",
+    "Design and develop documents, reports and worksheets",
+    "Supervise the team to ensure goals are achieved",
+    "Lead work team",
+    "Plan and manage meetings",
+    "Coordinate the recruitment, selection and induction of staff"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Business Management — (Supervision) — Level 3",
+  "unitCount": 64,
+  "totalHours": 1562,
+  "moduleCount": 12,
+  "quizBankQuestionCount": 30,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Business Management — (Supervision) — Level 3",
+    "cat": "Business & Management",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "💼",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Business Management — (Supervision) — Level 3",
+    "desc": "This programme is designed to comprehensively cover the major aspects of business, management and supervision necessary to advance and succeed in business and industry. The course work covers basic business management skills, with emphasis on human relations, leadership, and written and oral communication specifically related to managerial and supervisory positions. It is designed to meet the needs of those who plan to (1) prepare for supervisory positions, (2) advance from existing supervisory or management roles to more responsible positions, and (3) own and operate their own business.",
+    "unitCount": 64,
+    "totalHours": 1562,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare and process financial/business documents",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Design and develop documents, reports and worksheets",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Supervise the team to ensure goals are achieved",
+            "type": "lesson",
+            "duration": "35 hrs"
+          },
+          {
+            "title": "Lead work team",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan and manage meetings",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Coordinate the recruitment, selection and induction of staff",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Organise schedules",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Coordinate implementation of customer service strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Promote the business",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Coordinate business resources",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Organise personal work priorities and development",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Communicate effectively in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Deliver and monitor a service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain workplace safety",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Support leadership in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Contribute to effective workplace relationships",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Participate in work teams",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Support continuous improvement systems and processes",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Coordinate work processes",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate implementation of policies and procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage conflict",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Manage budgets and forecasts",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Produce job costing information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate, evaluate and improve customer service",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare reports for management",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Monitor performance and provide feedback",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Manage time",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Display human relation skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Research, prepare and present information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide workplace information and resourcing plans",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Profile the market",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan and administer human resources policy",
+            "type": "lesson",
+            "duration": "36 hrs"
+          },
+          {
+            "title": "Prepare and process financial/business documents",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Design and develop documents, reports and worksheets",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Supervise the team to ensure goals are achieved",
+            "type": "lesson",
+            "duration": "35 hrs"
+          },
+          {
+            "title": "Lead work team",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan and manage meetings",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Coordinate the recruitment, selection and induction of staff",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Organise schedules",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Coordinate implementation of customer service strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Promote the business",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Coordinate business resources",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Organise personal work priorities and development",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Communicate effectively in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Deliver and monitor a service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain workplace safety",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Support leadership in the workplace",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Contribute to effective workplace relationships",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Participate in work teams",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Support continuous improvement systems and processes",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Coordinate work processes",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate implementation of policies and procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Manage conflict",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Manage budgets and forecasts",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Produce job costing information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Coordinate, evaluate and improve customer service",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Prepare reports for management",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Monitor performance and provide feedback",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Manage time",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Display human relation skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 11: Competency Units",
+        "lessons": [
+          {
+            "title": "Research, prepare and present information",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide workplace information and resourcing plans",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Profile the market",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan and administer human resources policy",
+            "type": "lesson",
+            "duration": "36 hrs"
+          },
+          {
+            "title": "Module 11 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Business Management — (Supervision) — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Prepare and process financial/business documents",
+      "Design and develop documents, reports and worksheets",
+      "Supervise the team to ensure goals are achieved",
+      "Lead work team",
+      "Plan and manage meetings",
+      "Coordinate the recruitment, selection and induction of staff"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
