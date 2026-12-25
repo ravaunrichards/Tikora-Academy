@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.6-gamewave-migration';
+const CACHE_NAME = 'tikora-academy-v59.7-academy-ui-preferences';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,7 @@ const ASSETS = [
   './academy-classrooms.js',
   './academy-auth.js',
   './academy-learning-sync.js',
+  './academy-ui-preferences.js',
   './tikora-platform-bridge.js',
   './tikora-academy-config.js',
 
