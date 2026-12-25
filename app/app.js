@@ -422,7 +422,7 @@ function saveProfile() {
   const msgEl = document.getElementById('privacyAllowMessages');
   if (statusEl) u.status = statusEl.value;
   if (bgEl) u.headline = bgEl.value;
-  if (bioEl) u.bio = bioEl.value;
+  if (bioEl && u.source !== 'tikora') u.bio = bioEl.value;
   const existingPrivacy = u.privacy || { public: true, showProgress: false, allowMessages: true };
   u.privacy = {
     public: pubEl ? pubEl.checked : existingPrivacy.public !== false,
@@ -632,7 +632,9 @@ function renderCover() {
   const el = document.getElementById('accountCover');
   if (!el) return;
   let cov = null;
-  try { cov = localStorage.getItem('chcn_cover'); } catch (e) { cov = null; }
+  const identity = getUser();
+  if (identity && identity.source === 'tikora') cov = identity.coverUrl || '';
+  else { try { cov = localStorage.getItem('chcn_cover'); } catch (e) { cov = null; } }
   if (cov) {
     el.style.backgroundImage = 'url("' + cov + '")';
     el.classList.add('has-cover');
@@ -643,6 +645,8 @@ function renderCover() {
 }
 
 function uploadCoverPhoto(e) {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your cover photo in TIKORA. Academy uses your synchronized TIKORA cover.', true); e.target.value = ''; return; }
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   if (!file.type.startsWith('image/')) { showToast('Please choose an image file', true); e.target.value = ''; return; }
@@ -659,6 +663,8 @@ function uploadCoverPhoto(e) {
 }
 
 function removeCoverPhoto() {
+  const current = getUser();
+  if (current && current.source === 'tikora') { showToast('Change your cover photo in TIKORA. Academy uses your synchronized TIKORA cover.', true); return; }
   let has = null;
   try { has = localStorage.getItem('chcn_cover'); } catch (e) { has = null; }
   if (!has) { showToast('No cover photo to remove', true); return; }
