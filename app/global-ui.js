@@ -111,7 +111,7 @@
       '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('privacy',22) : '') + ' Classroom Privacy</h3>',
       '<p class="ta-settings-description">Control the identity details shared in live classrooms. Your display-name preference is enforced when the secure classroom token is issued.</p>',
       row('Show my name in live class roster', toggle('set_privacy_show_name_in_class', privacy.showNameInClass !== false, !isSignedIn)),
-      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (isSignedIn ? 'Profile privacy preferences are ready.' : 'Sign in to manage learner-profile privacy.') + '</div>',
+      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (isSignedIn ? 'Classroom privacy preferences are ready.' : 'Sign in through TIKORA to manage classroom privacy.') + '</div>',
       '</section>',
       '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('settings',22) : '') + ' Floating Controls</h3>',
       '<p class="ta-settings-description">Keep the learning screen clean. Turn all floating controls off at once, or enable only the tools you use. Your choices are remembered.</p>',
