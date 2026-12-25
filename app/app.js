@@ -190,11 +190,13 @@ function updateAuthUI() {
   const signinBtn = document.querySelector('.nav-btn-signin');
   const signoutBtn = document.querySelector('.nav-btn-signout');
   const accountLink = document.querySelector('.nav-link-account');
+  const accountGroup = document.querySelector('.ta-nav-group-account');
   document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
   if (u) {
     if (signinBtn) signinBtn.style.display = 'none';
     if (signoutBtn) signoutBtn.style.display = usingTikoraSession ? 'none' : 'inline-block';
-    if (accountLink) accountLink.style.display = 'inline-block';
+    if (accountLink) accountLink.style.display = 'inline-flex';
+    if (accountGroup) accountGroup.style.display = '';
     if (document.getElementById('accountAvatar')) document.getElementById('accountAvatar').textContent = (u.name || 'U')[0].toUpperCase();
     if (document.getElementById('accountName')) document.getElementById('accountName').textContent = u.name || 'User';
     if (document.getElementById('accountEmail')) document.getElementById('accountEmail').textContent = u.email || '';
@@ -203,6 +205,7 @@ function updateAuthUI() {
     document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
     if (signoutBtn) signoutBtn.style.display = 'none';
     if (accountLink) accountLink.style.display = 'none';
+    if (accountGroup) accountGroup.style.display = 'none';
   }
 }
 
@@ -521,10 +524,11 @@ function switchCourseTab(e, tabId, courseId) {
 }
 
 function switchAccountTab(panelId, link) {
-  document.querySelectorAll('.account-sidebar-link').forEach(l => l.classList.remove('active'));
-  link.classList.add('active');
-  document.querySelectorAll('.account-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById(panelId).classList.add('active');
+  document.querySelectorAll('.account-sidebar-link, .ta-account-menu-item').forEach(function (item) { item.classList.remove('active'); });
+  if (link && link.classList) link.classList.add('active');
+  document.querySelectorAll('.account-panel').forEach(function (panel) { panel.classList.remove('active'); });
+  var selected = document.getElementById(panelId);
+  if (selected) selected.classList.add('active');
   if (panelId === 'panel-certificates') loadCertificates();
   if (panelId === 'panel-enrolled') loadEnrolledList();
   if (panelId === 'panel-progress') loadProgressList();
