@@ -4,6 +4,9 @@
 
 ```
 tikora-academy/
+├── .github/
+│   └── workflows/
+│       └── tikora-academy-ci.yml         Pull-request and main-branch checks
 ├── app/                                  Deployable static PWA
 │   ├── assets/
 │   │   └── brand/
@@ -89,7 +92,7 @@ Edit the canonical data, then regenerate the derived files. Avoid manual edits t
 
 | Path | Purpose |
 |---|---|
-| `package.json` | Test, build, and local serve commands |
+| `.github/workflows/tikora-academy-ci.yml` | CI syntax, tests, and generated-data build |\n| `package.json` | Test, build, and local serve commands |
 | `.env.example` | Safe placeholder configuration |
 | `app/manifest.json` | PWA installation metadata |
 | `app/service-worker.js` | Offline asset list and cache version |

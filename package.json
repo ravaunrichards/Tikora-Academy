@@ -1,6 +1,6 @@
 {
   "name": "tikora-academy",
-  "version": "58.0.0",
+  "version": "59.0.0",
   "private": true,
   "description": "Tikora Academy — client-side TVET education PWA, served from app/, with Node build/test tooling and a designed (not-deployed) Supabase backend under database/.",
   "license": "UNLICENSED",
