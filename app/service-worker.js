@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.5-render-runtime-config';
+const CACHE_NAME = 'tikora-academy-v59.6-gamewave-migration';
 const ASSETS = [
   './',
   './index.html',
@@ -61,7 +61,7 @@ const ASSETS = [
   './quality-patch.js',
   './master-enhancements.js',
   './voice-accessibility.js','./tiktok-course.js','./instrument-courses.js','./music-studio.js',
-  './tiktok-services.js','./quizzes-data.js','./creator-tools.js','./media-studio.js','./game-center.js','./game-center-plus.js','./game-center-expansion.js','./chcn-content-manager.js','./chcn-office-viewer.js','./chcn-office-viewer.css',
+  './tiktok-services.js','./quizzes-data.js','./creator-tools.js','./media-studio.js','./chcn-content-manager.js','./chcn-office-viewer.js','./chcn-office-viewer.css',
   './chcn-assistant.js',
   './screen-orientation.js',
   './app-view-controls.js',
