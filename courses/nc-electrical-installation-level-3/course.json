@@ -1,0 +1,527 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-electrical-installation-level-3",
+  "title": "Electrical Installation — Level 3",
+  "category": "Electrical & HVAC",
+  "subject": "Electrical & HVAC",
+  "level": 3,
+  "levelLabel": "Advanced",
+  "icon": "🔋",
+  "description": "This Level 3 Diploma in Electrical Installation aims to provide learners with more complex competencies to expand their skillset and to supervise and operate a business venture effectively. Learners will cover cluster/modules that will expose them to the coordination and installation of detailed residential, commercial and industrial wiring; industrial machines, components and systems to include motor controls. Emphasis is placed on wiring in accordance with the provisions contained in the Jamaica Standards 316 and other relevant codes. ",
+  "learningOutcomes": [
+    "Interpret and draw standard electrical drawings",
+    "Use and maintain hand and power tools for electrical work",
+    "Apply principles and practices in electrical installation",
+    "Use electrical/electronic measuring devices",
+    "Use marking out tools",
+    "Draw and interpret sketches and simple drawings"
+  ],
+  "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 3",
+  "certificateFull": "Certificate of Competence — Electrical Installation — Level 3",
+  "unitCount": 63,
+  "totalHours": 4340,
+  "moduleCount": 12,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Electrical Installation — Level 3",
+    "cat": "Electrical & HVAC",
+    "level": 3,
+    "lvlLabel": "Advanced",
+    "icon": "🔋",
+    "price": "Free",
+    "cert": "Tikora Academy Level 3",
+    "certFull": "Certificate of Competence — Electrical Installation — Level 3",
+    "desc": "This Level 3 Diploma in Electrical Installation aims to provide learners with more complex competencies to expand their skillset and to supervise and operate a business venture effectively. Learners will cover cluster/modules that will expose them to the coordination and installation of detailed residential, commercial and industrial wiring; industrial machines, components and systems to include motor controls. Emphasis is placed on wiring in accordance with the provisions contained in the Jamaica Standards 316 and other relevant codes. ",
+    "unitCount": 63,
+    "totalHours": 4340,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Interpret and draw standard electrical drawings",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use and maintain hand and power tools for electrical work",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Apply principles and practices in electrical installation",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Use electrical/electronic measuring devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use marking out tools",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Draw and interpret sketches and simple drawings",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Plan to undertake a routine task",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use and maintain graduated measuring devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform manual soldering/de-soldering of electrical/electronic components",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install, terminate and connect electrical wiring systems",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Cut, bend and install electrical conduits",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare for electrical conduits/wiring installation",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Terminate basic signal and data cables",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Exercise professionalism and ethical behaviour",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Estimate and cost job",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use electrical software to draw simple circuits",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Interpret electrical standard, specifications and manuals",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform basic testing and inspection on electrical installations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Troubleshoot and repair basic electrical/electronic apparatus",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Dismantle and reassemble electromechanical components",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use advanced features of computer applications",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use social media tools for collaboration and engagement",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Plan a complete work activity",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Use industrial instrumentation measuring devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Terminate and connect specialist cables",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install electrical and electronic apparatus, machinery, fixtures and secondary wiring",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Cut, fit and install trunking system",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Prepare and install basic cable trays",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install distribution panels, metering sockets, terminal mains and meter earthing systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Shut down/isolate machines/equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Locate and repair/rectify electrical circuits",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Employ report writing skills",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Lead work teams and individuals",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Develop and use emotional intelligence",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Support innovation and change",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and use critical thinking skills",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply advance language and communication skills",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Enhance the customer service experiences",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform advance mathematical computations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Comply with occupational hygiene principles to manage whs risks",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Apply problem solving and decision-making skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Install and maintain emergency safety systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Apply safe work practices and standards to electrical installations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Assemble and set up basic security systems",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Assemble, connect control gear for general electrical installations",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Develop and connect electrical control circuits",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Maintain cells and battery banks",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Install electrical equipment and distribution circuits",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Prepare engineering drawings using manual drafting and cad for electro technology utilities applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Estimate electro technology projects",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Perform advanced technical computations",
+            "type": "lesson",
+            "duration": "75 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform testing and inspection of electrical installations",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Coordinate the installation of electrical wiring support system infrastructure",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Coordinate the installation of electrical cable and fixture",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Coordinate the installation of electrical equipment, ancillary apparatus and secondary wiring",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Coordinate and manage basic installation projects",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Plan for wiring and installation of electrical/electronics machinery appliances and fixtures",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Develop and apply supervisory skills",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 11: Competency Units",
+        "lessons": [
+          {
+            "title": "Train colleagues in the workplace",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Roster staff",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Monitor staff performance",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Module 11 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Electrical Installation — Level 3 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Interpret and draw standard electrical drawings",
+      "Use and maintain hand and power tools for electrical work",
+      "Apply principles and practices in electrical installation",
+      "Use electrical/electronic measuring devices",
+      "Use marking out tools",
+      "Draw and interpret sketches and simple drawings"
+    ],
+    "prerequisites": "Prior experience in the field or completion of the Level 2 competencies is recommended; no formal platform prerequisite is enforced.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
