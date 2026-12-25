@@ -28,7 +28,27 @@ Verification YOU must do in a real browser (cannot be done here):
 - App loads, sign-up/sign-in works, a course enrols, a quiz grades at the 80%
   gate, a certificate issues, the 3D lab renders, PWA installs & works offline.
 
-## 3. Optional real backend (Supabase) — recommended for production
+## 3. Render configuration for the embedded TIKORA Academy service
+
+For the Render static site `tikora-academy`:
+- Repository: `ravaunrichards/Tikora-Academy`
+- Root Directory: `app`
+- Build Command: `node generate-render-config.js`
+- Publish Directory: `.`
+- Auto-deploy: enabled after checks pass
+
+Set these seven service environment variables in Render:
+`TIKORA_PLATFORM_ORIGIN`, `TIKORA_API_BASE_URL`, `TIKORA_SUPABASE_URL`,
+`TIKORA_SUPABASE_PUBLISHABLE_KEY`, `TIKORA_ACADEMY_REQUIRE_PLATFORM_AUTH`,
+`TIKORA_ACADEMY_FEATURE_KEY`, and `TIKORA_ACADEMY_PROTOCOL_VERSION`.
+The build script validates them and generates `tikora-academy-config.js`.
+A missing or unsafe value fails the build rather than publishing a broken or
+privileged configuration. The Supabase publishable key is public by design.
+Do not add `SUPABASE_SERVICE_ROLE_KEY`, database passwords, `LIVEKIT_API_KEY`,
+or `LIVEKIT_API_SECRET` to this static-site service; TIKORA's Edge Functions
+and backend services own those server-side secrets.
+
+## 4. Optional real backend (Supabase) — recommended for production
 > DESIGNED, NOT DEPLOYED. No credentials exist in this archive.
 
 1. Create a Supabase project (YOU). Copy its URL + anon key + service role key.
@@ -49,7 +69,7 @@ Verification YOU must do in a real browser (cannot be done here):
    payment status must be decided by the server / RLS, never trusted from the
    client. Client-side `isFounder` / hidden buttons are **not** security.
 
-## 4. Founder bootstrap (first privileged account)
+## 5. Founder bootstrap (first privileged account)
 > Must be a **server-side, one-time** action — never a client flag.
 
 1. Sign up normally through the app with the Founder email.
@@ -62,12 +82,12 @@ Verification YOU must do in a real browser (cannot be done here):
    writes an `audit_events` row, so every role change is logged.
 3. Do **not** hardcode the Founder email in client JS as an authority check.
 
-## 5. Password security
+## 6. Password security
 Do **not** rely on the client `hashPassword()` (weak djb2, not SHA-256). With
 Supabase, authentication and password hashing are handled by Supabase Auth
 (bcrypt/scrypt server-side). Remove client-side password handling when the
 backend is wired.
 
-## 6. Authorization gate before any production use
+## 7. Authorization gate before any production use
 Per the Founder's standing rule: **no production deploy without explicit
 authorization.** This runbook does not deploy anything; it only documents how.
