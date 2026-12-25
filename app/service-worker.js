@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.7-academy-ui-preferences';
+const CACHE_NAME = 'tikora-academy-v59.8-education-navigation';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './chcn-global.css',
   './chcn-lifetools.css',
   './chcn-nav.css',
+  './academy-dashboard-nav.css',
+  './academy-dashboard-nav.js',
   './chcn-resume-photo.css',
   './chcn-completeness.css',
   './chcn-docstudio.css',
