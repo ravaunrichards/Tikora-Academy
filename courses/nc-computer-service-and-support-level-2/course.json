@@ -1,0 +1,281 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-computer-service-and-support-level-2",
+  "title": "Computer Service and Support — Level 2",
+  "category": "ICT",
+  "subject": "ICT",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "💻",
+  "description": "This course will equip participants with the requisite knowledge and skill to install, maintain and service computers.",
+  "learningOutcomes": [
+    "Comply with the occupational health and safety policies and procedures",
+    "Communicate and interact effectively in the workplace",
+    "Assemble, configure and test a desktop computer",
+    "Comply with environmentally sustainable practices in the workplace",
+    "Comply with copyright, professional ethics and privacy in an ict environment",
+    "Install, configure and support multimedia peripherals"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Computer Service and Support — Level 2",
+  "unitCount": 27,
+  "totalHours": 640,
+  "moduleCount": 6,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Computer Service and Support — Level 2",
+    "cat": "ICT",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "💻",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Computer Service and Support — Level 2",
+    "desc": "This course will equip participants with the requisite knowledge and skill to install, maintain and service computers.",
+    "unitCount": 27,
+    "totalHours": 640,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Comply with the occupational health and safety policies and procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Communicate and interact effectively in the workplace",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Perform mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Assemble, configure and test a desktop computer",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Comply with environmentally sustainable practices in the workplace",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Comply with copyright, professional ethics and privacy in an ict environment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install, configure and support multimedia peripherals",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install desktop operating systems and applications on networked computers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Troubleshoot and resolve internet connection problems",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Troubleshoot and rectify network connection problems",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Update knowledge of cloud computing solutions and services",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Protect and secure information asset in an ict environment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Maintain systems security",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Protect information asset from malicious software",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install, configure and support desktop operating system",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Install and configure virtualize computing environment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain inventories for equipment, software and documentation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Connect hardware peripherals",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install, configure and support desktop software applications",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Connect internal hardware components",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Identify and resolve network problems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide remote helpdesk support",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Connect devices to the internet",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install and terminate cables and connectors",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide quality customer service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Computer Service and Support — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 27,
+            "duration": "27 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Comply with the occupational health and safety policies and procedures",
+      "Communicate and interact effectively in the workplace",
+      "Assemble, configure and test a desktop computer",
+      "Comply with environmentally sustainable practices in the workplace",
+      "Comply with copyright, professional ethics and privacy in an ict environment",
+      "Install, configure and support multimedia peripherals"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
