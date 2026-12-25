@@ -15,6 +15,7 @@
   <style>
     /* iOS safe-area support so content never hides under the notch / home bar */
     body{padding-bottom:env(safe-area-inset-bottom);}
+    .account-sidebar-category{padding:16px 14px 6px;color:#9297a8;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;}
   </style>
   <title>Tikora Academy — Learn. Create. Grow.</title>
   <link rel="stylesheet" href="style.css">
@@ -194,12 +195,15 @@
     <section class="account-section"><div class="container"><div class="account-cover" id="accountCover"><div class="account-cover-empty" id="coverEmptyHint">Add a cover photo to personalize your account</div><div class="account-cover-actions"><label class="cover-upload-btn">🖼️ Upload cover<input type="file" accept="image/*" onchange="uploadCoverPhoto(event)" style="display:none;"></label><button type="button" class="cover-remove-btn" onclick="removeCoverPhoto()">Remove cover</button></div></div><div class="account-layout">
       <div class="account-sidebar">
         <div class="account-sidebar-header"><div class="account-avatar" id="accountAvatar">U</div><h3 id="accountName">User</h3><p id="accountEmail">Not signed in</p><label class="avatar-upload-btn">📷 Change Photo<input type="file" accept="image/*" onchange="uploadProfilePic(event)" style="display:none;"></label><a class="avatar-remove" onclick="removeProfilePic()">Remove photo</a></div>
+        <div class="account-sidebar-category">ACCOUNT</div>
         <div class="account-sidebar-link active" onclick="switchAccountTab('panel-profile',this)"><span class="link-icon">👤</span> Profile</div>
+        <div class="account-sidebar-link" onclick="switchAccountTab('panel-chat',this)"><span class="link-icon">💬</span> Messages</div>
+        <div class="account-sidebar-category">MY LEARNING</div>
         <div class="account-sidebar-link" onclick="switchAccountTab('panel-enrolled',this)"><span class="link-icon">📚</span> Enrolled Courses</div>
         <div class="account-sidebar-link" onclick="switchAccountTab('panel-progress',this)"><span class="link-icon">📊</span> My Progress</div>
         <div class="account-sidebar-link" onclick="switchAccountTab('panel-certificates',this)"><span class="link-icon">🎓</span> Certificates</div>
+        <div class="account-sidebar-category">CAREER &amp; SAVED ITEMS</div>
         <div class="account-sidebar-link" onclick="switchAccountTab('panel-career',this)"><span class="link-icon">🗂️</span> Career Studio</div>
-        <div class="account-sidebar-link" onclick="switchAccountTab('panel-chat',this)"><span class="link-icon">💬</span> Messages</div>
         <div class="account-sidebar-link" onclick="switchAccountTab('panel-wishlist',this)"><span class="link-icon">♡</span> Wishlist</div>
         
       </div>
@@ -437,10 +441,6 @@
   <script src="tiktok-services.js"></script>
   <script src="creator-tools.js"></script>
   <script src="media-studio.js"></script>
-  <script src="game-center.js"></script>
-  <script src="game-center-plus.js"></script>
-  <script src="game-center-expansion.js"></script>
-  <script src="chcn-game-upgrade.js"></script>
   <script src="tiktok-course.js"></script>
   <script src="enhance.js"></script>
   <script src="course-integrity.js"></script>
