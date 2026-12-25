@@ -21,5 +21,15 @@
       '<filter id="' + id + '-shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
       '<ellipse cx="20" cy="37" rx="12" ry="2" fill="#030713" opacity=".35"/><g filter="url(#' + id + '-shadow)" style="--ta-front:url(#' + id + '-front);--ta-gold:url(#' + id + '-gold)">' + (paths[name] || paths.academy) + '</g></svg>';
   }
-  global.TikoraAcademyIcons = Object.freeze({ markup: markup, names: Object.keys(paths) });
+  function enhance(root) {
+    (root || document).querySelectorAll('[data-ta-icon]').forEach(function (node) {
+      if (node.__taIconReady) return;
+      node.innerHTML = markup(node.getAttribute('data-ta-icon'), Number(node.getAttribute('data-ta-icon-size')) || 26);
+      node.__taIconReady = true;
+    });
+  }
+  global.TikoraAcademyIcons = Object.freeze({ markup: markup, names: Object.keys(paths), enhance: enhance });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { enhance(document); });
+  else enhance(document);
+
 })(window);
