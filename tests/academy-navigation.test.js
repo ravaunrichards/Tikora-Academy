@@ -13,7 +13,7 @@ assert.match(html,/academy-dashboard-nav\.css/);
 assert.match(html,/academy-dashboard-nav\.js/);
 assert.match(nav,/ta-nav-group-learning/);
 assert.match(nav,/ta-nav-group-account/);
-assert.match(nav,/buildAccountItems/);
+assert.match(nav,/accountItems/);
 assert.match(nav,/TikoraAcademyIcons\.enhance/);
 assert.match(css,/\.ta-nav-menu/);
 assert.match(css,/@media\(max-width:768px\)/);
