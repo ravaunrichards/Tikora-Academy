@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('app/index.html', 'utf8');
+const nav = fs.readFileSync('app/academy-dashboard-nav.js', 'utf8');
+const css = fs.readFileSync('app/academy-dashboard-nav.css', 'utf8');
+const runner = fs.readFileSync('scripts/run-tests.sh', 'utf8');
+
+assert.match(html, /account-navigation-shell/);
+assert.doesNotMatch(html, /class="account-sidebar"/);
+assert.match(nav, /convertAccountNavigation/);
+assert.match(nav, /ta-account-tab-strip/);
+assert.match(nav, /role', 'tablist'/);
+assert.match(css, /display:block;width:100%/);
+assert.match(css, /overflow-x:auto/);
+assert.match(css, /touch-action:pan-x/);
+assert.doesNotMatch(css, /grid-template-columns:\s*250px/);
+assert.match(runner, /academy-navigation\.test\.js/);
+assert.doesNotMatch(html, /data-page=["']games?["']/i);
+assert.doesNotMatch(html, /navigate\(["']games?["']\)/i);
+console.log('PASS: no Academy sidebar; account sections use a full-width, touch-scrollable tab strip.');

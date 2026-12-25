@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="chcn-global.css">
   <link rel="stylesheet" href="chcn-lifetools.css">
   <link rel="stylesheet" href="chcn-nav.css">
+  <link rel="stylesheet" href="academy-dashboard-nav.css">
   <link rel="stylesheet" href="chcn-resume-photo.css">
   <link rel="stylesheet" href="chcn-docstudio.css">
   <link rel="stylesheet" href="chcn-completeness.css">
@@ -193,7 +194,7 @@
   <div id="page-account" style="display:none">
     <section class="page-header"><h1>My Account</h1><p>Manage your learning journey</p></section>
     <section class="account-section"><div class="container"><div class="account-cover" id="accountCover"><div class="account-cover-empty" id="coverEmptyHint">Add a cover photo to personalize your account</div><div class="account-cover-actions"><label class="cover-upload-btn">🖼️ Upload cover<input type="file" accept="image/*" onchange="uploadCoverPhoto(event)" style="display:none;"></label><button type="button" class="cover-remove-btn" onclick="removeCoverPhoto()">Remove cover</button></div></div><div class="account-layout">
-      <div class="account-sidebar">
+      <div class="account-navigation-shell">
         <div class="account-sidebar-header"><div class="account-avatar" id="accountAvatar">U</div><h3 id="accountName">User</h3><p id="accountEmail">Not signed in</p><label class="avatar-upload-btn">📷 Change Photo<input type="file" accept="image/*" onchange="uploadProfilePic(event)" style="display:none;"></label><a class="avatar-remove" onclick="removeProfilePic()">Remove photo</a></div>
         <div class="account-sidebar-category">ACCOUNT</div>
         <div class="account-sidebar-link active" onclick="switchAccountTab('panel-profile',this)"><span class="link-icon">👤</span> Profile</div>
@@ -480,6 +481,7 @@
   <script src="chcn-period.js"></script>
   <script src="chcn-period-logic.js"></script>
   <script src="chcn-nav.js"></script>
+  <script src="academy-dashboard-nav.js"></script>
   <script src="chcn-platform.js"></script>
   <script src="chcn-resume-photo.js"></script>
   <script src="chcn-idprofile.js"></script>
