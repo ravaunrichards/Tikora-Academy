@@ -46,6 +46,20 @@ document.addEventListener('click', e => {
   }
 });
 
+
+function closeAllOverlays() {
+  document.querySelectorAll('.modal-overlay.active').forEach(function (modal) {
+    modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.chcn-settings-overlay.open, .chcn-dock-panel.open, #chcnHubMenu.open, .dropdown-menu.open').forEach(function (panel) {
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.navbar nav.open').forEach(function (nav) { nav.classList.remove('open'); });
+  document.body.style.overflow = '';
+}
+window.closeAllOverlays = closeAllOverlays;
+document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeAllOverlays(); }, true);
+
 // ===== TOAST =====
 function showToast(msg, isError) {
   const t = document.getElementById('toast');
@@ -368,10 +382,11 @@ function saveProfile() {
   if (statusEl) u.status = statusEl.value;
   if (bgEl) u.headline = bgEl.value;
   if (bioEl) u.bio = bioEl.value;
+  const existingPrivacy = u.privacy || { public: true, showProgress: false, allowMessages: true };
   u.privacy = {
-    public: pubEl ? pubEl.checked : true,
-    showProgress: progEl ? progEl.checked : false,
-    allowMessages: msgEl ? msgEl.checked : true
+    public: pubEl ? pubEl.checked : existingPrivacy.public !== false,
+    showProgress: progEl ? progEl.checked : existingPrivacy.showProgress === true,
+    allowMessages: msgEl ? msgEl.checked : existingPrivacy.allowMessages !== false
   };
   setUser(u);
   saveAccountToRegistry(u); // Keep the registry in sync with profile changes
