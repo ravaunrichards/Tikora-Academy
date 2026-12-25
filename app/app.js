@@ -2,7 +2,7 @@ window.CHCN_BRAND = 'Tikora Academy';
 /* Tikora Academy — core application logic */
 
 // ===== NAVIGATION =====
-const pages = ['index','courses','classrooms','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
+const pages = ['index','courses','classrooms','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok','lab3d','lifetools','bloodtype','family','cycle','calc','datecalc','bmi','convert','tools','officetools','spreadsheet','presentation-viewer'];
 window.pages = pages;
 
 function navigate(page) {
