@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub — Download Failed fix (chcn-download-fix.js)
+ * Tikora Academy — Download Failed fix (chcn-download-fix.js)
  * -----------------------------------------------------------------------------
  * In the Android app (WebView) a client-generated file download done with
  * `a.download = name; a.click()` on a blob: URL often shows “Download Failed”

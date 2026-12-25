@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — completeness patch (v25) =====
+/* ===== Tikora Academy — completeness patch (v25) =====
    Loaded LAST, after every other course script.
    - Reviews: REAL learner submissions only (no seeded/fake reviews).
    - Certificate: in-app modal (view / print / download), auto-awarded on
@@ -6,7 +6,7 @@
      and every course has a viewable sample certificate.
    - Profile: editable email, phone (any country), full home address,
      gender, marital status, relationship type, deactivate / reactivate.
-   - Single-open guard so external links (TikTok / donate) open ONE window.
+   - Single-open guard so external links (external learning resources) open ONE window.
    - Location: only auto-locate when permission was already granted.
    Purely additive — does not replace core app logic destructively. */
 (function () {
@@ -132,7 +132,7 @@
     var note = specimen
       ? '<div class="note">This is a preview specimen. Your personalised certificate is issued after you complete the programme and pass the final assessment.</div>'
       : '';
-    var idLine = specimen ? '' : '<div class="cert-id">Certificate ID: CHCN-' + esc(data.cert) + '-' + Date.now().toString(36).toUpperCase() + '</div>';
+    var idLine = specimen ? '' : '<div class="cert-id">Certificate ID: TIKA-' + esc(data.cert) + '-' + Date.now().toString(36).toUpperCase() + '</div>';
     return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate — ' + esc(data.cert) + '</title>' +
       '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Georgia,"Times New Roman",serif;background:#f5f5f5;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}' +
       '.cert{background:#fff;border:8px double #c9a84c;padding:44px 54px;max-width:820px;width:100%;text-align:center;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.15);}' +
@@ -147,13 +147,13 @@
       '.date{font-size:13px;color:#888;margin-top:18px;}.cert-id{font-size:11px;color:#aaa;margin-top:8px;}.note{font-size:12px;color:#b8860b;margin-top:10px;}' +
       '.print-btn{margin-top:24px;background:#1a1a2e;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;cursor:pointer;}' +
       '@media print{.print-btn{display:none;}body{background:#fff;padding:0;}.cert{box-shadow:none;}}</style></head>' +
-      '<body><div class="cert">' + wm + '<div class="logo"><img src="icon.png" alt="CHCN"></div>' +
-      '<div class="title">Creator Hub Creator Network</div><div class="heading">Certificate of Completion</div>' +
+      '<body><div class="cert">' + wm + '<div class="logo"><img src="assets/brand/tikora-academy-mark.svg" alt="Tikora Academy"></div>' +
+      '<div class="title">Tikora Academy</div><div class="heading">Certificate of Completion</div>' +
       '<div class="cert-type">' + esc(data.cert) + '</div><div class="recipient">This is to certify that</div>' +
       '<div class="name">' + esc(name) + '</div>' +
       '<div class="body-text">has successfully completed the <strong>' + esc(data.name) + '</strong> programme and is hereby awarded the designation of<br><strong>' + esc(data.certFull || data.cert) + '</strong></div>' +
-      '<div class="signatures"><div><div class="sig-line"></div><div class="sig-name">Ravaun Richards</div><div class="sig-title">Founder &amp; Lead Instructor</div></div>' +
-      '<div><div class="sig-line"></div><div class="sig-name">Creator Hub Creator Network</div><div class="sig-title">Training Academy</div></div></div>' +
+      '<div class="signatures"><div><div class="sig-line"></div><div class="sig-name">Tikora Academy</div><div class="sig-title">Academy Representative</div></div>' +
+      '<div><div class="sig-line"></div><div class="sig-name">Tikora Academy</div><div class="sig-title">Training Academy</div></div></div>' +
       '<div class="date">Issued: ' + esc(dateStr) + '</div>' + idLine + note +
       '<button class="print-btn" onclick="window.print()">\uD83D\uDDA8 Print Certificate</button></div></body></html>';
   }
@@ -253,7 +253,7 @@
     var h = '<div class="chcn-cert-panel">';
     h += '<div class="chcn-cert-badge"><div class="chcn-cert-seal">\uD83C\uDF93</div>';
     h += '<div class="chcn-cert-title"><span class="chcn-cert-code">' + esc(c.code) + '</span>';
-    h += '<h3>' + esc(c.cert) + '</h3><p>Awarded by Creator Hub Creator Network</p></div></div>';
+    h += '<h3>' + esc(c.cert) + '</h3><p>Awarded by Tikora Academy</p></div></div>';
     h += '<h4>What this certificate confirms</h4>';
     h += '<p>On completing <strong>' + esc(c.name) + '</strong> you earn the <strong>' + esc(c.cert) + '</strong>, confirming you have covered the full curriculum and passed the required knowledge checks.</p>';
     h += '<h4>How to earn it</h4><ul class="chcn-cert-req">';
@@ -261,7 +261,7 @@
     h += '<li>Complete every lesson and unit in the Curriculum tab.</li>';
     h += '<li>Pass each quiz (80% or higher).</li>';
     h += '<li>Pass the final assessment to unlock your certificate.</li></ul>';
-    h += '<p class="chcn-cert-note">Certificates are issued in your name and signed by the founder, Ravaun Richards. On completion your certificate is saved automatically to your account under Certificates.</p>';
+    h += '<p class="chcn-cert-note">Certificates are issued in your name and issued by Tikora Academy. On completion your certificate is saved automatically to your account under Certificates.</p>';
     h += '<div class="chcn-cert-actions">';
     h += '<button class="btn btn-outline" onclick="chcnShowCertificate(\'' + c.page + '\',{specimen:true})">\uD83D\uDC41 View sample certificate</button>';
     h += '<button class="btn btn-primary" onclick="chcnViewMyCerts()">View My Certificates</button>';

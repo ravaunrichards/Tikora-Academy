@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — Office Document Viewer + Spreadsheet + Presentation (v1)
+/* ===== Tikora Academy — Office Document Viewer + Spreadsheet + Presentation (v1)
    - Properly parse and render .docx, .xlsx, .pptx files in the WebView
    - Full spreadsheet editor with formulas, multi-sheet, formatting
    - Presentation viewer with slide navigation

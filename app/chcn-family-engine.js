@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — Family relationship engine (spec: Family center)
+ * Tikora Academy — Family relationship engine (spec: Family center)
  * -----------------------------------------------------------------------------
  * Pure & deterministic; no DOM. Node-testable.
  * Model: people connected by parent→child edges + partner edges.

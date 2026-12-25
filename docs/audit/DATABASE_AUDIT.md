@@ -1,4 +1,4 @@
-# CHCN — Database Audit
+# Tikora Academy — Database Audit
 
 ## Current state
 

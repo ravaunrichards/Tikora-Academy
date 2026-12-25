@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — profile identity add-ons (v26) =====
+/* ===== Tikora Academy — profile identity add-ons (v26) =====
    - Date of birth (month / day / year) selectors + automatic age.
    - Nationality + blood type persist via the profile save/load wrapper.
    - Identification documents: upload / view / replace / remove / delete,

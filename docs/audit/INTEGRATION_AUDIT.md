@@ -1,4 +1,4 @@
-# CHCN — Integration Audit
+# Tikora Academy — Integration Audit
 
 Identified by scanning the source for external references. No integration was
 modified; none was assumed to "work" without evidence.

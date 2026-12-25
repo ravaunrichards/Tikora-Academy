@@ -1,5 +1,5 @@
-/* Creator Hub Creator Network — Service Worker */
-const CACHE_NAME = 'chcn-v58-academy';
+/* Tikora Academy — Service Worker */
+const CACHE_NAME = 'tikora-academy-v59-rebrand';
 const ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ const ASSETS = [
   './global-voice.js',
   './global-commands.js',
   './global-ui.js',
-  './global-payment.js',
+
   './app.js',
   './courses-data.js',
   './chcn-3d-lab.js',
@@ -80,16 +80,15 @@ const ASSETS = [
   './course-uniform.jpg',
   './instructor-dress-code.jpg',
   './training-academy-dress-code.jpg',
-  './founder.png',
-  './creator-hub-logo-original.jpg',
+
   './course-audit-report.json',
   './COURSE_AUDIT_REPORT.md',
   './CURRICULUM-SOURCES.md',
   './UPDATE-README.md',
   './career-hub.css',
-  './icon.png',
-  './icon-192.png',
-  './logo.png',
+
+
+
   './manifest.json',
   './leaflet.js',
   './leaflet.css',
@@ -97,7 +96,8 @@ const ASSETS = [
   './images/marker-icon-2x.png',
   './images/marker-shadow.png',
   './images/layers.png',
-  './images/layers-2x.png'
+  './images/layers-2x.png',
+  './assets/brand/tikora-academy-mark.svg'
 ];
 
 // Resilient install: cache assets individually so a single missing file

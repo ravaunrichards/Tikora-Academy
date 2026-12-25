@@ -11,9 +11,9 @@ const amp = String.fromCharCode(38); // avoid literal ampersand in source
 const reg = {
   schema: 'chcn.course-registry/v1',
   generatedAt: new Date().toISOString().slice(0, 10),
-  organization: 'Creator Hub Creator Network (CHCN)',
+  organization: 'Tikora Academy',
   division: 'Technical ' + amp + ' Vocational Education and Training',
-  product: 'CHCN Education ' + amp + ' Training Academy',
+  product: 'Tikora Academy Learning Platform',
   note: 'Auto-derived from the existing courses-data.js. Awarding-body and accreditation fields are UNVERIFIED and must be confirmed by a qualified SME before being presented as official.',
   courseCount: Object.keys(C).length,
   courses: []
@@ -44,7 +44,7 @@ for (const id of Object.keys(C)) {
     sources: c.sources || [],
     version: '1.0',
     reviewDate: null,
-    owner: 'CHCN Founder',
+    owner: 'Tikora Academy Academic Team',
     assignedInstructors: [],
     publicationStatus: qb.length > 0 ? 'published' : 'draft',
     contentVerificationStatus: 'PENDING_SME_REVIEW'

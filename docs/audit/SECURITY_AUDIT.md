@@ -1,4 +1,4 @@
-# CHCN — Security Audit
+# Tikora Academy — Security Audit
 
 ## Headline finding
 

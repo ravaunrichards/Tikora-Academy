@@ -36,7 +36,6 @@
     'about':    { title: 'About Us', parent: 'index' },
     'contact':  { title: 'Contact Us', parent: 'index' },
     'account':  { title: 'My Account', parent: 'index' },
-    'payment':  { title: 'Payment', parent: 'index' },
     'map':      { title: 'Map & GPS', parent: 'index' },
     'music':    { title: 'Music', parent: 'index' },
     'lesson':   { title: 'Lesson', parent: 'courses' },
@@ -283,7 +282,7 @@
     renderCrumbs(page);
     // document title reflects location for accessibility / browser history
     try {
-      var base = 'Creator Hub Creator Network';
+      var base = 'Tikora Academy';
       doc.title = (page === 'index') ? base : (titleOf(page) + ' \u2014 ' + base);
     } catch (e) {}
     // announce to screen readers if the app's voice layer is present

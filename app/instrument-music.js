@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Instrument course quizzes + registration.
+/* Tikora Academy — Instrument course quizzes + registration.
    Adds real, curriculum-grounded knowledge-check and final-assessment quizzes to
    every instrument course and registers those courses in the standard course
    engine (COURSE_DATA + NEW_QUIZBANK) so the existing lesson / quiz / progress /
@@ -163,7 +163,7 @@
     COURSES[id]={
       name:name+' (Music Course)', cat:'Music & Instruments', level:1, lvlLabel:'Foundational',
       icon:icon, price:'Free', cert:'CHCN Certificate',
-      certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:'A structured, self-paced foundation course in '+name+'. You will build safe setup and posture, sound and technique, music notation and rhythm, scales and intervals, chords and harmony, ear training, repertoire and practice planning, and performance and recording skills \u2014 each unit ending with a knowledge check and a final assessment.',
       unitCount:8, totalHours:'Self-paced',
       prerequisites:'No prior experience required; access to the instrument (or voice) is recommended.',

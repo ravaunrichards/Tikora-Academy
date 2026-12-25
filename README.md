@@ -1,72 +1,86 @@
-# Creator Hub Creator Network (CHCN) \u2014 TVET Education Platform
+# Tikora Academy
 
-A client-side Progressive Web App (PWA) delivering technical & vocational
-education (TVET): a 35-course catalogue, quiz-gated progression, certificates,
-arts academies, life/creator tools, a game center, maps, and a 3D learning lab.
+A client-side Progressive Web App (PWA) for technical, vocational, academic, and creative learning. Tikora Academy brings structured courses, lessons, knowledge checks, assessments, completion records, career resources, creative academies, maps, and learner tools into one installable experience.
 
-## Quick facts (data-verified)
+## Platform overview
 
-- **35 courses**, **12 categories**, **1,506 units**, **1,064 quiz questions**
-- Pass gate: **80%**, with an attempt registry
-- Architecture: static PWA \u2014 `app/index.html` loads ~72 JS modules in a fixed
-  order; offline via `app/service-worker.js`; persistence via `localStorage`
-- No runtime build step. A backend is **designed** under `database/`
-  (Supabase/PostgreSQL + RLS), **not deployed**.
+- **35 courses**, **12 categories**, **1,506 learning units**, and **1,064 quiz questions** in the current catalogue.
+- **80% assessment pass threshold** with an attempt registry.
+- Self-paced learning with course-specific lesson and assessment flows.
+- Creative and specialist learning areas, including music, dance, drama, visual arts, career development, and practical learning tools.
+- Progressive Web App support with a service worker and offline caching.
+- Accessibility features including adjustable typography, display zoom, voice features, and device-native scrolling.
+
+## Architecture and current boundaries
+
+The deployable runtime is the self-contained `app/` directory. `app/index.html` loads the browser modules in a fixed order; `app/service-worker.js` manages offline caching; and current learner state is stored in browser `localStorage`.
+
+A Supabase/PostgreSQL backend is designed under `database/`, but it is **not deployed or connected as the authority for the running application**. Until that backend is implemented, accounts, permissions, progress, and certificates remain client-side and must not be treated as tamper-proof.
+
+**Payments are not available in this release.** Bank-transfer instructions, stored bank account information, donation checkout, receipt collection, and the previous payment page have been removed. PayPal card processing is a possible future integration and is not configured or active.
 
 ## Repository layout
 
 ```
-app/        Self-contained runtime PWA (the deployable web root)
-courses/    course-registry.json (generated)
-database/   migrations/ + seeds/ (designed Supabase backend \u2014 NOT deployed)
-scripts/    build-registry.js, build-sql-seed.js, grading.js, run-tests.sh
-tests/      unit/ + integration/ (grading + data integrity)
-docs/       ARCHITECTURE, REPOSITORY_STRUCTURE, DEVELOPMENT, OPERATIONS,
-            COMPLETENESS_AUDIT + audit/ + deployment/
-package.json  npm scripts (test / build / serve; no runtime deps)
-.env.example  credential placeholders (no real secrets)
+app/                         Deployable PWA runtime and browser modules
+  assets/
+    brand/                   Tikora Academy identity assets
+  images/                    Map-library marker and layer assets
+  index.html                 PWA entry point and page markup
+  manifest.json              Install metadata and app icon
+  service-worker.js          Offline cache and asset lifecycle
+  *.js                       Ordered application and feature modules
+  *.css                      Global and feature styles
+  *.jpg                      Course and learning media
+courses/                     Generated course registry
+database/
+  migrations/                PostgreSQL schema and RLS migrations
+  seeds/                     Catalogue seed data
+docs/
+  audit/                     Audits, inventories, and known limitations
+  deployment/                Hosting and deployment instructions
+  README.md                  Documentation index
+scripts/                     Registry, seed, grading, and test utilities
+tests/
+  unit/                      Focused module tests
+  integration/               Catalogue and data-integrity tests
+.env.example                 Placeholder-only configuration template
+package.json                 Project metadata and npm scripts
 ```
 
-Full annotated tree: `docs/REPOSITORY_STRUCTURE.md`.
+See [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md) for the annotated tree and module responsibilities.
 
-## Run the tests
+The browser modules remain at the root of `app/` intentionally: the PWA currently uses sibling-relative script, asset, and service-worker paths. Moving those files into subfolders before updating every runtime reference would break the application. New brand assets are organized under `app/assets/brand/`.
+
+## Contact
+
+**Academy email:** CreatorHubCreatorNetwork@Gmail.Com
+
+## Development
+
+Use Node.js 16 or newer.
 
 ```bash
-npm test        # or: bash scripts/run-tests.sh
+npm install
+npm test
+npm run build
+npm run serve
 ```
 
-Result in this build environment (Node v16.20.2):
-**JS parse 76/76, unit 12/12, integration 3,438/3,438, registry build OK.**
+- `npm test` runs the syntax, unit, integration, and build checks.
+- `npm run build` regenerates the course registry and SQL seed from the canonical course data.
+- `npm run serve` serves `app/` locally for browser testing.
 
-## Preview locally
+Run tests after any change to course data, module load order, app routing, or the service-worker asset list. Browser rendering, native-device behavior, database application, and deployment must be tested in their actual target environments; Node checks alone do not verify those surfaces.
 
-```bash
-npm run serve   # serves ./app; open the printed localhost URL (HTTPS/localhost)
-```
+## Configuration and secrets
 
-## Regenerate derived data
+`.env.example` contains placeholders and the Academy contact email only. Do not commit a real `.env`, database URL, service-role key, payment credential, or other secret. Private backend keys must never be placed in browser JavaScript.
 
-```bash
-npm run build   # app/courses-data.js -> courses/course-registry.json -> database/seeds/courses.generated.sql
-```
+## Deployment boundary
 
-## Deploy
+Serve **`app/`** as the HTTPS web document root. The Node tools, tests, database design, and documentation remain outside the deployable web root. See [docs/deployment/DEPLOYMENT.md](docs/deployment/DEPLOYMENT.md).
 
-Serve the **`app/`** directory as the web document root over HTTPS. See
-`docs/OPERATIONS.md`. No deployment is performed by this repo; deploy only with
-Founder authorization.
+## Project status
 
-## Honest status
-
-See `docs/audit/KNOWN_ISSUES.md` and `docs/COMPLETENESS_AUDIT.md`. In short:
-security authority is currently client-side and must move server-side for
-production; passwords use a weak client hash; persistence is per-device
-`localStorage` until the `database/` backend is wired. UI render, PWA install,
-3D visuals, voice, map tiles, and all database/deploy steps were **not
-verifiable in this environment** and are marked UNVERIFIED in the audits.
-
-## Preservation
-
-No original files were deleted. The entire runtime was relocated into `app/` as
-a cohesive unit (all relative references preserved); see
-`docs/audit/MOVEMENT_MANIFEST.md`.
+See [docs/audit/KNOWN_ISSUES.md](docs/audit/KNOWN_ISSUES.md), [docs/COMPLETENESS_AUDIT.md](docs/COMPLETENESS_AUDIT.md), and [docs/OPERATIONS.md](docs/OPERATIONS.md) for the current operational boundaries and verification requirements.

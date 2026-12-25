@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — Quiz Progression Gate + Attempt Registry (v50) =====
+/* ===== Tikora Academy — Quiz Progression Gate + Attempt Registry (v50) =====
    Fixes the CRITICAL requirement:
      "A learner MUST NOT unlock the next required quiz simply because they opened
       or attempted the previous quiz. The previous quiz must be PASSED (>=80%)."

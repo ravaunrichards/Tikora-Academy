@@ -176,7 +176,6 @@
       ['Open a course by name','“open the welding course”, “start the plumbing programme”'],
       ['Open my account','“my profile”, “account settings”'],
       ['Open the map','“show the map”, “directions”'],
-      ['Open payments / donate','“make a payment”, “donate”'],
       ['Open the studio','“open the studio”'],
       ['Open the game centre','“open games”'],
       ['About / Contact','“about the network”, “contact page”']

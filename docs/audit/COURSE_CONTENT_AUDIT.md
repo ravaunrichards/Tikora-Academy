@@ -1,4 +1,4 @@
-# CHCN — Course Content Audit
+# Tikora Academy — Course Content Audit
 
 Source of truth: `courses-data.js` (`window.NEW_COURSES` / `window.NEW_QUIZBANK`).
 Machine-readable catalogue regenerated to `courses/course-registry.json`.

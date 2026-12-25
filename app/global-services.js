@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — GLOBAL APPLICATION SERVICES
+ * Tikora Academy — GLOBAL APPLICATION SERVICES
  * -----------------------------------------------------------------------------
  * One centralized services layer shared by every page/section of the SPA and
  * (via platform adapters) by the Android WebView. Nothing here is page-scoped.
@@ -49,10 +49,9 @@
     fontScale: 1,
     fontFamily: 'system',   // app-wide font family (see app-view-controls.js)
     appZoom: 1,             // overall app zoom (0.7 .. 1.6)
-    showScrollBars: true,   // show large on-screen x/y scroll slide bars
     highContrast: false,
     dataSaver: false,
-    notifications: { courses: true, payments: true, donations: true, system: true, navigation: true },
+    notifications: { courses: true, system: true, navigation: true },
     savedLocations: [],
     offlinePacks: []
   };

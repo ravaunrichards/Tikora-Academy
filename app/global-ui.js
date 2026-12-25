@@ -1,7 +1,7 @@
 /* =============================================================================
- * Creator Hub Creator Network — GLOBAL UI GLUE
+ * Tikora Academy — GLOBAL UI GLUE
  * Floating accessibility dock (voice everywhere), Settings center, and the
- * upgraded Payment/Donation + receipt upload. Depends on the CHCN services.
+ * Academy-wide display, accessibility, and voice controls.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -17,7 +17,7 @@
     d.id = 'chcnDock';
     d.className = 'chcn-dock';
     d.setAttribute('role', 'region');
-    d.setAttribute('aria-label', 'Creator Hub voice and accessibility controls');
+    d.setAttribute('aria-label', 'Tikora Academy voice and accessibility controls');
     d.innerHTML = [
       '<button id="chcnDockToggle" class="chcn-dock-fab" aria-label="Open voice controls" title="Voice & accessibility">\uD83C\uDF99\uFE0F</button>',
       '<div id="chcnDockPanel" class="chcn-dock-panel" aria-hidden="true">',

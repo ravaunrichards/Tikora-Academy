@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub — Automated QA / Audit  (chcn-qa-audit.js)
+ * Tikora Academy — Automated QA / Audit  (chcn-qa-audit.js)
  * -----------------------------------------------------------------------------
  * Purely ADDITIVE in-browser audit the command marks as mandatory:
  *   • INVISIBLE BLOCKER TEST — full/near-full viewport fixed|absolute elements

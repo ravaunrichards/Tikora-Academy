@@ -1,4 +1,4 @@
-# CHCN — Deployment & Founder Bootstrap Runbook
+# Tikora Academy — Deployment & Founder Bootstrap Runbook
 
 > Status of this document: **instructions only.** Nothing below was executed in
 > the build environment (no browser, no database, no deploy credentials, no

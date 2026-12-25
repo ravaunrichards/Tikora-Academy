@@ -1,4 +1,4 @@
-/* ===== Creator Hub \u2013 Game Center (original offline games) =====
+/* ===== Tikora Academy \u2013 Game Center (original offline games) =====
    Arcade + educational games, all original, no third-party assets, fully
    offline. Shared framework: difficulty levels (Beginner/Intermediate/
    Advanced), appearance themes, editable background, settings (tips, sound,

@@ -1,5 +1,5 @@
 /* ===========================================================================
- * Creator Hub Creator Network — Incremental Content Manager (CHCN-CM)
+ * Tikora Academy — Incremental Content Manager (CHCN-CM)
  * ---------------------------------------------------------------------------
  * PURPOSE
  *   Turn the bundled catalogue into a PERMANENT, INCREMENTAL content platform.

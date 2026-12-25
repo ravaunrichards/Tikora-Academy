@@ -1,4 +1,4 @@
-/* Creator Hub — Screen orientation + scrolling helper
+/* Tikora Academy — Screen orientation + scrolling helper
  * Offline, no backend. Adds:
  *  1) CSS so pages can scroll BOTH vertically and horizontally when content
  *     is wider than the screen (keeps pinch-zoom working).

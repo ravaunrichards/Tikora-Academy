@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Drama Academy expansion.
+/* Tikora Academy — Drama Academy expansion.
    Adds genuinely-missing Drama-category courses grounded in the EMC School of
    Drama handbook (real programmes: BA Drama-in-Education, BFA Devised Theatre &
    Performance, Certificate/Diploma in Drama) and in established, verifiable
@@ -233,7 +233,7 @@
 
     COURSES[id]={
       name:name, cat:CAT, level:level, lvlLabel:lvlLabel, icon:icon, price:'Free',
-      cert:'CHCN Certificate', certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      cert:'CHCN Certificate', certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:desc, unitCount:units.length+1, totalHours:'Self-paced',
       prerequisites:(level>=3?'Solid grounding in acting/theatre fundamentals is recommended.':(level===2?'Basic theatre knowledge is helpful but not required.':'No prior experience required.')),
       outcomes:outcomes, projects:projects, sources:sources, modules:modules,

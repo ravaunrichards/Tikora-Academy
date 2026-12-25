@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — Life & Tools APP FRAMEWORK (self-injecting)
+ * Tikora Academy — Life & Tools APP FRAMEWORK (self-injecting)
  * -----------------------------------------------------------------------------
  * A tiny module registry that upgrades the existing SPA WITHOUT breaking it.
  * Feature files (hub, blood type, family center, period tracker, calculators)

@@ -1,4 +1,4 @@
-/* Creator Hub — Music Studio: songbook + safe local audio analysis */
+/* Tikora Academy — Music Studio: songbook + safe local audio analysis */
 (function(){
   const songs=[
     {title:'Amazing Grace',artist:'Traditional hymn',country:'United States / traditional',genre:'Hymn / Gospel',key:'G major (common teaching key)',chords:'G–C–G–D–G–C–G–D–G',status:'Public-domain/traditional text in many jurisdictions',lyrics:'Amazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see.'},

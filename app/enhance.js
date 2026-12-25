@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network \u2014 Course catalogue expansion & enhancements ===== */
+/* ===== Tikora Academy \u2014 Course catalogue expansion & enhancements ===== */
 /* Loaded AFTER app.js and courses-data.js. Adds the full TVET catalogue,
    course-matched quizzes, certificate previews and catalogue wiring. */
 (function () {
@@ -109,7 +109,7 @@
     h += '<li><strong>' + (data.totalHours || 0) + '</strong> total estimated study hours of study</li>';
     h += '<li>Level ' + data.level + ' \u2014 ' + esc(data.lvlLabel) + '</li>';
     h += '<li>Self-paced online delivery, available 24/7</li></ul>';
-    h += '<div class="highlight-box"><strong>Accreditation:</strong> This programme is a Creator Hub educational foundation unless an external accrediting body is explicitly named. It does not by itself represent a college degree, government licence or professional licence.</div>';
+    h += '<div class="highlight-box"><strong>Accreditation:</strong> This programme is a Tikora Academy educational foundation unless an external accrediting body is explicitly named. It does not by itself represent a college degree, government licence or professional licence.</div>';
     h += '<h3>Certificate Awarded</h3><p><strong>\uD83C\uDF93 ' + esc(data.certFull) + '</strong></p>';
     h += '<div style="margin-top:25px;display:flex;gap:10px;flex-wrap:wrap;">';
     h += '<button class="btn btn-primary enroll-btn" id="cv-enroll" ' + (isEnrolled ? 'disabled' : '') + ' onclick="cvEnroll()">' + (isEnrolled ? '\u2713 Enrolled' : 'Enroll Now \u2014 Free') + '</button>';
@@ -132,7 +132,7 @@
 
     // sidebar
     h += '<div class="course-sidebar"><div class="sidebar-header"><div class="price" style="color:var(--success);">Free</div><p style="font-size:14px;opacity:.8;margin-top:5px;">' + esc(data.cert) + ' Certificate Included</p></div><div class="sidebar-body">';
-    h += row('Instructor', 'Ravaun Richards');
+    h += row('Instructor', 'Academy Faculty');
     h += row('Category', data.cat);
     h += row('Units', String(data.unitCount || 0));
     h += row('Estimated Study Hours', String(data.totalHours || 0));
@@ -213,13 +213,13 @@
   function certPreviewMarkup(data, specimen) {
     return '<div style="position:relative;border:6px double #c9a84c;padding:26px;text-align:center;background:#fff;max-width:520px;margin:0 auto;font-family:Georgia,serif;">' +
       (specimen ? '<div style="position:absolute;top:10px;right:14px;color:#c9a84c;font-size:11px;letter-spacing:2px;font-weight:bold;">SPECIMEN</div>' : '') +
-      '<div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#888;">Creator Hub Creator Network</div>' +
+      '<div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#888;">Tikora Academy</div>' +
       '<div style="font-size:22px;font-weight:bold;color:#1a1a2e;margin:6px 0;">Certificate of Completion</div>' +
       '<div style="font-size:15px;color:#c9a84c;font-weight:bold;margin-bottom:10px;">' + esc(data.cert) + '</div>' +
       '<div style="font-size:12px;color:#666;">This is to certify that</div>' +
       '<div style="font-size:18px;font-weight:bold;color:#1a1a2e;border-bottom:2px solid #c9a84c;display:inline-block;padding:0 10px 3px;margin:6px 0;">[ Learner Name ]</div>' +
       '<div style="font-size:12px;color:#555;line-height:1.7;margin:8px 0;">has successfully completed the <strong>' + esc(data.name) + '</strong> programme and is awarded<br><strong>' + esc(data.certFull) + '</strong></div>' +
-      '<div style="font-size:11px;color:#888;margin-top:10px;">Ravaun Richards \u00b7 Founder &amp; Lead Instructor</div>' +
+      '<div style="font-size:11px;color:#888;margin-top:10px;">Academy Faculty \u00b7 Academy Representative</div>' +
       '</div>';
   }
   window.certPreviewMarkup = certPreviewMarkup;
@@ -231,13 +231,13 @@
     var date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     var certHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate Specimen \u2014 ' + esc(data.cert) + '</title>' +
       '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Georgia,serif;background:#f5f5f5;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}.cert{background:#fff;border:8px double #c9a84c;padding:50px 60px;max-width:800px;width:100%;text-align:center;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.15);}.cert::before{content:"";position:absolute;top:15px;left:15px;right:15px;bottom:15px;border:2px solid #c9a84c;pointer-events:none;}.wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:90px;color:rgba(201,168,76,.12);font-weight:bold;letter-spacing:8px;pointer-events:none;}.logo{width:80px;height:80px;border-radius:12px;margin:0 auto 15px;overflow:hidden;}.logo img{width:100%;height:100%;object-fit:cover;}.title{font-size:14px;letter-spacing:6px;text-transform:uppercase;color:#888;}.heading{font-size:34px;font-weight:bold;color:#1a1a2e;margin:6px 0;}.cert-type{font-size:19px;color:#c9a84c;font-weight:bold;margin-bottom:20px;}.recipient{font-size:17px;color:#666;}.name{font-size:30px;font-weight:bold;color:#1a1a2e;border-bottom:2px solid #c9a84c;display:inline-block;padding-bottom:5px;margin:8px 0 16px;}.body-text{font-size:15px;color:#555;line-height:1.8;margin:16px 0;}.signatures{display:flex;justify-content:space-around;margin-top:36px;}.sig-line{width:180px;border-top:1px solid #333;margin:0 auto 5px;}.sig-name{font-size:14px;font-weight:bold;color:#1a1a2e;}.sig-title{font-size:12px;color:#888;}.date{font-size:13px;color:#888;margin-top:18px;}.note{font-size:12px;color:#b8860b;margin-top:10px;}.print-btn{margin-top:26px;background:#1a1a2e;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;cursor:pointer;}@media print{.print-btn{display:none;}body{background:#fff;padding:0;}.cert{box-shadow:none;}}</style></head>' +
-      '<body><div class="cert"><div class="wm">SPECIMEN</div><div class="logo"><img src="icon.png" alt="CHCN"></div>' +
-      '<div class="title">Creator Hub Creator Network</div><div class="heading">Certificate of Completion</div>' +
+      '<body><div class="cert"><div class="wm">SPECIMEN</div><div class="logo"><img src="assets/brand/tikora-academy-mark.svg" alt="Tikora Academy"></div>' +
+      '<div class="title">Tikora Academy</div><div class="heading">Certificate of Completion</div>' +
       '<div class="cert-type">' + esc(data.cert) + '</div><div class="recipient">This is to certify that</div>' +
       '<div class="name">' + esc(name) + '</div>' +
       '<div class="body-text">has successfully completed the <strong>' + esc(data.name) + '</strong> programme and is hereby awarded the designation of<br><strong>' + esc(data.certFull) + '</strong></div>' +
-      '<div class="signatures"><div><div class="sig-line"></div><div class="sig-name">Ravaun Richards</div><div class="sig-title">Founder &amp; Lead Instructor</div></div>' +
-      '<div><div class="sig-line"></div><div class="sig-name">Creator Hub Creator Network</div><div class="sig-title">Training Academy</div></div></div>' +
+      '<div class="signatures"><div><div class="sig-line"></div><div class="sig-name">Academy Faculty</div><div class="sig-title">Academy Representative</div></div>' +
+      '<div><div class="sig-line"></div><div class="sig-name">Tikora Academy</div><div class="sig-title">Training Academy</div></div></div>' +
       '<div class="date">Specimen generated: ' + date + '</div>' +
       '<div class="note">This is a preview specimen. Your personalised certificate is issued after you pass the final assessment.</div>' +
       '<button class="print-btn" onclick="window.print()">\uD83D\uDDA8 Print Specimen</button></div></body></html>';

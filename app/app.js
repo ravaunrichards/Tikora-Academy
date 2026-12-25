@@ -1,7 +1,8 @@
-/* ===== Creator Hub Creator Network — Complete Application Logic ===== */
+window.CHCN_BRAND = 'Tikora Academy';
+/* Tikora Academy — core application logic */
 
 // ===== NAVIGATION =====
-const pages = ['index','courses','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','payment','map','music','lesson','quiz','tiktok','tiktok-track','tiktok-admin'];
+const pages = ['index','courses','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
 window.pages = pages;
 
 function navigate(page) {
@@ -27,8 +28,6 @@ function navigate(page) {
   if (page === 'account') loadAccountData();
   if (page === 'map') initMap();
   if (page === 'tiktok' && typeof renderTikTokServices === 'function') renderTikTokServices();
-  if (page === 'tiktok-track' && typeof renderTikTokTrack === 'function') renderTikTokTrack();
-  if (page === 'tiktok-admin' && typeof renderTikTokAdmin === 'function') renderTikTokAdmin();
 }
 
 // ===== MODALS =====
@@ -324,10 +323,10 @@ function handleContact(e) {
   e.preventDefault();
   const name = document.getElementById('contactName')?.value.trim();
   const email = document.getElementById('contactEmail')?.value.trim();
-  const subject = document.getElementById('contactSubject')?.value.trim() || 'Creator Hub website enquiry';
+  const subject = document.getElementById('contactSubject')?.value.trim() || 'Tikora Academy website enquiry';
   const message = document.getElementById('contactMessage')?.value.trim();
   if (!name || !email || !message) { showToast('Please complete your name, email and message.', true); return; }
-  window.location.href = 'mailto:info.creatorhubcreatornetwork@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+  window.location.href = 'mailto:CreatorHubCreatorNetwork@Gmail.Com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
   showToast('Opening your email app to send the enquiry.');
 }
 function submitEnquiry(e) {
@@ -336,7 +335,7 @@ function submitEnquiry(e) {
   showToast('Enquiry sent! We will get back to you soon.');
 }
 function openWhatsApp() {
-  window.open('https://wa.me/18768875573?text=Hello%20Creator%20Hub%20Creator%20Network', '_blank');
+  window.open('https://wa.me/18768875573?text=Hello%20Tikora%20Academy', '_blank');
 }
 
 // ===== SAVE PROFILE =====
@@ -379,7 +378,7 @@ function saveProfile() {
   showToast('Profile saved!');
 }
 
-// ===== MESSAGE THE FOUNDER (delivered via device email app to founder) =====
+// ===== MESSAGE THE ACADEMY (delivered via device email app) =====
 function sendMessage() {
   const input = document.getElementById('chatInput');
   const msg = input.value.trim();
@@ -395,11 +394,11 @@ function sendMessage() {
   const fromName = u && u.name ? u.name : 'App User';
   const fromEmail = u && u.email ? u.email : 'not signed in';
   const subject = 'App Message from ' + fromName;
-  const emailBody = 'Message from: ' + fromName + ' (' + fromEmail + ')\n\n' + msg + '\n\nSent from the Creator Hub Creator Network app.';
-  const mailto = 'mailto:info.creatorhubcreatornetwork@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(emailBody);
+  const emailBody = 'Message from: ' + fromName + ' (' + fromEmail + ')\n\n' + msg + '\n\nSent from the Tikora Academy app.';
+  const mailto = 'mailto:CreatorHubCreatorNetwork@Gmail.Com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(emailBody);
 
   setTimeout(() => {
-    body.innerHTML += '<div class="chat-msg received"><div class="chat-bubble">Opening your email app so this message is delivered directly to the founder, Ravaun Richards. If your email app does not open, WhatsApp us at +1 (876) 887-5573.</div><div class="chat-time">System</div></div>';
+    body.innerHTML += '<div class="chat-msg received"><div class="chat-bubble">Opening your email app so this message is delivered to Tikora Academy support. If your email app does not open, WhatsApp us at +1 (876) 887-5573.</div><div class="chat-time">System</div></div>';
     body.scrollTop = body.scrollHeight;
     try { window.location.href = mailto; } catch(e) {}
   }, 600);
@@ -1463,9 +1462,9 @@ function tvetOverviewHtml(course) {
      + '<li>Self-paced study of each competency unit.</li>'
      + '<li>End-of-unit quizzes to check your understanding.</li>'
      + '<li>A final assessment drawn from the full course.</li>'
-     + '<li>A Creator Hub certificate of completion when you finish.</li></ul>';
+     + '<li>A Tikora Academy certificate of completion when you finish.</li></ul>';
   h += '<div style="background:#FFF8E6;border:1px solid #F2C94C;border-radius:8px;padding:10px 12px;font-size:13px;color:#7A5C00;margin-top:8px;">'
-     + '<strong>Please note:</strong> This is '+escapeHtml(window.CHCN_BRAND||'Creator Hub Creator Network')+' educational content and a certificate of completion. It is not, by itself, an official HEART/NSTA or government qualification. Where a nationally recognised certificate is required, you must complete the relevant accredited assessment.'
+     + '<strong>Please note:</strong> This is '+escapeHtml(window.CHCN_BRAND||'Tikora Academy')+' educational content and a certificate of completion. It is not, by itself, an official HEART/NSTA or government qualification. Where a nationally recognised certificate is required, you must complete the relevant accredited assessment.'
      + '</div></div>';
   return h;
 }
@@ -1510,12 +1509,12 @@ function tvetCertHtml(course, slug) {
   var cid = 'CHCN-' + String(slug).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) + '-' + (user && user.email ? user.email.replace(/[^A-Za-z0-9]/g,'').slice(0,6).toUpperCase() : 'LEARNER');
   h += '<div class="chcn-cert" style="border:3px solid #C9A227;border-radius:12px;padding:20px;text-align:center;background:#FFFDF5;">';
   h += '<div style="font-size:13px;letter-spacing:2px;color:#C9A227;">CERTIFICATE OF COMPLETION</div>';
-  h += '<h2 style="margin:10px 0;">'+escapeHtml(window.CHCN_BRAND||'Creator Hub Creator Network')+'</h2>';
+  h += '<h2 style="margin:10px 0;">'+escapeHtml(window.CHCN_BRAND||'Tikora Academy')+'</h2>';
   h += '<p>This certifies that</p><h3 style="margin:6px 0;">' + escapeHtml(learner || '____________________') + '</h3>';
   h += '<p>has completed the course</p><h4 style="margin:6px 0;">' + escapeHtml(course.name) + '</h4>';
   h += '<p style="font-size:13px;color:#555;">' + escapeHtml(course.certFull || course.cert || '') + '</p>';
   h += '<p style="font-size:12px;color:#888;margin-top:10px;">Certificate ID: ' + cid + ' \u2022 Issued ' + new Date().toLocaleDateString() + '</p>';
-  h += '<p style="font-size:11px;color:#999;">This is a certificate of completion of Creator Hub educational content. It is not, by itself, an official HEART/NSTA or government qualification.</p>';
+  h += '<p style="font-size:11px;color:#999;">This is a certificate of completion of Tikora Academy educational content. It is not, by itself, an official HEART/NSTA or government qualification.</p>';
   h += '</div>';
   h += '<div class="course-actions" style="margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button></div>';
   h += '</div>';
@@ -1936,7 +1935,7 @@ function generateCertificate(courseId) {
   const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   // Create certificate HTML
-  const certHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate - ${data.cert}</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Georgia,'Times New Roman',serif;background:#f5f5f5;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}.cert{background:#fff;border:8px double #c9a84c;padding:50px 60px;max-width:800px;width:100%;text-align:center;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.15);}.cert::before{content:'';position:absolute;top:15px;left:15px;right:15px;bottom:15px;border:2px solid #c9a84c;pointer-events:none;}.logo{width:80px;height:80px;border-radius:12px;margin:0 auto 15px;overflow:hidden;}.logo img{width:100%;height:100%;object-fit:cover;}.title{font-size:14px;letter-spacing:6px;text-transform:uppercase;color:#888;margin-bottom:5px;}.heading{font-size:36px;font-weight:bold;color:#1a1a2e;margin-bottom:5px;}.cert-type{font-size:20px;color:#c9a84c;font-weight:bold;margin-bottom:25px;}.recipient{font-size:18px;color:#666;margin-bottom:5px;}.name{font-size:32px;font-weight:bold;color:#1a1a2e;margin-bottom:20px;border-bottom:2px solid #c9a84c;display:inline-block;padding-bottom:5px;}.body-text{font-size:15px;color:#555;line-height:1.8;margin:20px 0;}.signatures{display:flex;justify-content:space-around;margin-top:40px;}.sig{text-align:center;}.sig-line{width:180px;border-top:1px solid #333;margin:0 auto 5px;}.sig-name{font-size:14px;font-weight:bold;color:#1a1a2e;}.sig-title{font-size:12px;color:#888;}.date{font-size:13px;color:#888;margin-top:20px;}.cert-id{font-size:11px;color:#aaa;margin-top:10px;}.print-btn{margin-top:30px;background:#1a1a2e;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;cursor:pointer;}.print-btn:hover{background:#0f3460;}@media print{.print-btn{display:none;}body{background:#fff;padding:0;}.cert{box-shadow:none;}}</style></head><body><div class="cert"><div class="logo"><img src="icon.png" alt="CHCN"></div><div class="title">Creator Hub Creator Network</div><div class="heading">Certificate of Completion</div><div class="cert-type">${data.cert}</div><div class="recipient">This is to certify that</div><div class="name">${escapeHtml(name)}</div><div class="body-text">has successfully completed the <strong>${escapeHtml(data.name)}</strong> programme and is hereby awarded the designation of<br><strong>${data.certFull}</strong></div><div class="signatures"><div class="sig"><div class="sig-line"></div><div class="sig-name">Ravaun Richards</div><div class="sig-title">Founder & Lead Instructor</div></div><div class="sig"><div class="sig-line"></div><div class="sig-name">Creator Hub Creator Network</div><div class="sig-title">Training Academy</div></div></div><div class="date">Issued: ${date}</div><div class="cert-id">Certificate ID: CHCN-${data.cert}-${Date.now().toString(36).toUpperCase()}</div><button class="print-btn" onclick="window.print()">🖨 Print Certificate</button></div></body></html>`;
+  const certHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate - ${data.cert}</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Georgia,'Times New Roman',serif;background:#f5f5f5;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}.cert{background:#fff;border:8px double #c9a84c;padding:50px 60px;max-width:800px;width:100%;text-align:center;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.15);}.cert::before{content:'';position:absolute;top:15px;left:15px;right:15px;bottom:15px;border:2px solid #c9a84c;pointer-events:none;}.logo{width:80px;height:80px;border-radius:12px;margin:0 auto 15px;overflow:hidden;}.logo img{width:100%;height:100%;object-fit:cover;}.title{font-size:14px;letter-spacing:6px;text-transform:uppercase;color:#888;margin-bottom:5px;}.heading{font-size:36px;font-weight:bold;color:#1a1a2e;margin-bottom:5px;}.cert-type{font-size:20px;color:#c9a84c;font-weight:bold;margin-bottom:25px;}.recipient{font-size:18px;color:#666;margin-bottom:5px;}.name{font-size:32px;font-weight:bold;color:#1a1a2e;margin-bottom:20px;border-bottom:2px solid #c9a84c;display:inline-block;padding-bottom:5px;}.body-text{font-size:15px;color:#555;line-height:1.8;margin:20px 0;}.signatures{display:flex;justify-content:space-around;margin-top:40px;}.sig{text-align:center;}.sig-line{width:180px;border-top:1px solid #333;margin:0 auto 5px;}.sig-name{font-size:14px;font-weight:bold;color:#1a1a2e;}.sig-title{font-size:12px;color:#888;}.date{font-size:13px;color:#888;margin-top:20px;}.cert-id{font-size:11px;color:#aaa;margin-top:10px;}.print-btn{margin-top:30px;background:#1a1a2e;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;cursor:pointer;}.print-btn:hover{background:#0f3460;}@media print{.print-btn{display:none;}body{background:#fff;padding:0;}.cert{box-shadow:none;}}</style></head><body><div class="cert"><div class="logo"><img src="icon.png" alt="CHCN"></div><div class="title">Tikora Academy</div><div class="heading">Certificate of Completion</div><div class="cert-type">${data.cert}</div><div class="recipient">This is to certify that</div><div class="name">${escapeHtml(name)}</div><div class="body-text">has successfully completed the <strong>${escapeHtml(data.name)}</strong> programme and is hereby awarded the designation of<br><strong>${data.certFull}</strong></div><div class="signatures"><div class="sig"><div class="sig-line"></div><div class="sig-name">Tikora Academy</div><div class="sig-title">Founder & Lead Instructor</div></div><div class="sig"><div class="sig-line"></div><div class="sig-name">Tikora Academy</div><div class="sig-title">Training Academy</div></div></div><div class="date">Issued: ${date}</div><div class="cert-id">Certificate ID: CHCN-${data.cert}-${Date.now().toString(36).toUpperCase()}</div><button class="print-btn" onclick="window.print()">🖨 Print Certificate</button></div></body></html>`;
 
   const blob = new Blob([certHtml], { type: 'text/html' });
   const url = URL.createObjectURL(blob);
@@ -2065,8 +2064,7 @@ function startVoiceInput(targetId, btn) {
 }
 
 // ===========================================================
-// ===== PAYMENT PAGE HELPERS =====
-// ===========================================================
+// ===== GENERAL CLIPBOARD HELPERS =====
 function copyText(txt, label) {
   const done = () => showToast((label || 'Copied') + ' copied to clipboard');
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2079,20 +2077,7 @@ function fallbackCopy(txt, done) {
   try { document.execCommand('copy'); done(); } catch(e) {}
   document.body.removeChild(ta);
 }
-function emailPaymentProof() {
-  const u = getUser();
-  const fromName = u && u.name ? u.name : 'App User';
-  const fromEmail = u && u.email ? u.email : '';
-  const subject = 'Payment / Enrollment Confirmation from ' + fromName;
-  const body = 'Hello Ravaun,\n\nI have made a bank transfer for course enrollment.\n\nName: ' + fromName + '\nEmail: ' + fromEmail + '\nBank used: \nAmount: \nDate of transfer: \nReference/Receipt #: \n\n(Please attach a photo or screenshot of your transfer receipt to this email.)\n\nThank you.';
-  window.location.href = 'mailto:info.creatorhubcreatornetwork@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-}
-function whatsappPayment() {
-  const txt = encodeURIComponent('Hello, I would like to confirm my course payment / bank transfer.');
-  window.location.href = 'https://wa.me/18768875573?text=' + txt;
-}
 
-// ===========================================================
 // ===== INTERACTIVE MAP (Leaflet + OpenStreetMap) =====
 // ===== GPS location, live speedometer, search, saved markers =====
 // ===========================================================
