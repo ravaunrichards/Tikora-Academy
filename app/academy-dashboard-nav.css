@@ -13,6 +13,7 @@
 #page-account .account-layout{display:block;min-width:0}
 #page-account .account-profile-summary{display:block;width:100%;margin:0 0 22px;padding:16px 18px;border:1px solid rgba(127,127,127,.2);border-radius:16px;background:linear-gradient(145deg,#222238,#11111b);color:#fff}
 #page-account .account-profile-header{display:flex;align-items:center;gap:14px;min-width:0}
+#page-account .account-profile-header .account-avatar{margin:0;flex:0 0 64px}
 #page-account .account-profile-identity{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 #page-account .account-profile-header h3{font-size:16px;font-weight:800;color:#fff}
 #page-account .account-profile-header p{font-size:13px;color:#c5c5cf;overflow-wrap:anywhere}
