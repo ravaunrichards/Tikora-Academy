@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('app/index.html', 'utf8');
+const nav = fs.readFileSync('app/academy-dashboard-nav.js', 'utf8');
+const css = fs.readFileSync('app/academy-dashboard-nav.css', 'utf8');
+const runner = fs.readFileSync('scripts/run-tests.sh', 'utf8');
+
+assert.match(html, /academy-dashboard-nav\.css/);
+assert.match(html, /academy-dashboard-nav\.js/);
+assert.match(nav, /Learning Centre/);
+assert.match(nav, /Career &amp; Saved Items|Career & Saved Items/);
+assert.match(nav, /Security &amp; Preferences|Security & Preferences/);
+assert.match(nav, /panel-settings/);
+assert.match(nav, /Academy Information/);
+assert.match(nav, /Resources & Tools/);
+assert.match(nav, /organizeTopNavigation/);
+assert.match(nav, /organizeAccountDashboard/);
+assert.match(css, /\.ta-nav-group-menu/);
+assert.match(css, /\.ta-account-nav-group/);
+assert.match(runner, /academy-navigation\.test\.js/);
+assert.doesNotMatch(html, /data-page=["']games?["']/i);
+assert.doesNotMatch(html, /navigate\(["']games?["']\)/i);
+console.log('PASS Academy-only navigation grouping, account dashboard categories, settings access and no Academy game menu entry.');
