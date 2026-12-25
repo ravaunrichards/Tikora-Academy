@@ -299,7 +299,7 @@
   function addLauncher(){
     if(document.getElementById('chcn-hb-launch'))return;
     ensureStyles();
-    var b=document.createElement('button');b.id='chcn-hb-launch';b.className='chcn-hb-launch';b.textContent='\ud83d\udcd8 Handbooks';
+    var b=document.createElement('button');b.id='chcn-hb-launch';b.className='chcn-hb-launch';b.__taExistingDrag=true;b.textContent='\ud83d\udcd8 Handbooks';
     document.body.appendChild(b);applyBtnPos(b);
     var drag=false,moved=false,ox=0,oy=0;
     function start(e){drag=true;moved=false;var p=e.touches?e.touches[0]:e;var r=b.getBoundingClientRect();ox=p.clientX-r.left;oy=p.clientY-r.top;e.preventDefault();}
