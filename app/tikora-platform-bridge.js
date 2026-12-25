@@ -29,6 +29,7 @@
     },
     on: function (fn) { if (typeof fn !== 'function') return function () {}; listeners.add(fn); return function () { listeners.delete(fn); }; },
     isAuthenticated: function () { return !!session && session.expiresAt > Date.now(); },
+    getUser: function () { return api.isAuthenticated() ? session.user : null; },
     clearSession: function () { session = null; notify('logout'); },
     request: async function (path, options) {
       if (!apiBase || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) throw new Error('Invalid Academy API configuration or path');
