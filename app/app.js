@@ -186,6 +186,7 @@ function updateAuthUI() {
   const u = getUser();
   const bridge = window.TikoraAcademyBridge;
   const usingTikoraSession = Boolean(bridge && bridge.isAuthenticated && bridge.isAuthenticated());
+  const embeddedInTikora = Boolean(bridge && bridge.isEmbedded && bridge.isEmbedded());
   const signinBtn = document.querySelector('.nav-btn-signin');
   const signoutBtn = document.querySelector('.nav-btn-signout');
   const accountLink = document.querySelector('.nav-link-account');
@@ -197,7 +198,8 @@ function updateAuthUI() {
     if (document.getElementById('accountName')) document.getElementById('accountName').textContent = u.name || 'User';
     if (document.getElementById('accountEmail')) document.getElementById('accountEmail').textContent = u.email || '';
   } else {
-    if (signinBtn) signinBtn.style.display = 'inline-block';
+    if (signinBtn) signinBtn.style.display = embeddedInTikora ? 'none' : 'inline-block';
+    document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
     if (signoutBtn) signoutBtn.style.display = 'none';
     if (accountLink) accountLink.style.display = 'none';
   }
@@ -205,6 +207,8 @@ function updateAuthUI() {
 
 function handleSignIn(e) {
   e.preventDefault();
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isEmbedded && bridge.isEmbedded()) { showToast('Sign in through your TIKORA account to access Academy.', true); return; }
   const email = e.target.querySelector('input[type="email"]').value.trim().toLowerCase();
   const pass = e.target.querySelector('input[type="password"]').value;
   if (!email || !pass) { showToast('Please fill in all fields', true); return; }
@@ -230,6 +234,8 @@ function handleSignIn(e) {
 
 function handleSignUp(e) {
   e.preventDefault();
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isEmbedded && bridge.isEmbedded()) { showToast('Create your account in TIKORA first, then open Academy.', true); return; }
   const inputs = e.target.querySelectorAll('input');
   const name = inputs[0].value.trim();
   const email = inputs[1].value.trim().toLowerCase();
