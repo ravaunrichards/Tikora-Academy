@@ -12,7 +12,32 @@
     notify('The TIKORA identity bridge could not load. Refresh Academy.', true);
     return;
   }
-  if (bridge.isEmbedded()) return;
+  if (bridge.isEmbedded()) {
+  window.getUser = function () {
+    if (!bridge.isAuthenticated()) return null;
+    const user = bridge.getUser() || {};
+    return { id: user.id || '', name: user.name || user.email || 'Tikora learner', email: user.email || '', source: 'tikora' };
+  };
+  const hostSignInOnly = function (event) {
+    if (event && typeof event.preventDefault === 'function') event.preventDefault();
+    notify('Sign in to your TIKORA account first. Academy uses that same account.', true);
+  };
+  window.handleSignIn = hostSignInOnly;
+  window.handleSignUp = hostSignInOnly;
+  window.handleForgotPassword = hostSignInOnly;
+  window.handleChangePassword = function () {
+    notify('Manage your password in TIKORA Settings & Privacy.', true);
+    window.open(config.platformOrigin, '_blank', 'noopener');
+  };
+  window.handleSignOut = function () {
+    notify('Sign out from your TIKORA account to end this Academy session.', true);
+  };
+  bridge.on(function (event) {
+    if (typeof window.updateAuthUI === 'function') window.updateAuthUI();
+    window.dispatchEvent(new CustomEvent(event.type === 'logout' ? 'academy:logout' : 'academy:session'));
+  });
+  return;
+}
   if (!config.supabaseUrl || !config.supabasePublishableKey) {
     notify('Shared TIKORA sign-in is not configured for this Academy deployment.', true);
     return;
