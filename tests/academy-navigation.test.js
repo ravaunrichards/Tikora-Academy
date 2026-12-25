@@ -30,7 +30,7 @@ assert.match(auth,/document\.documentElement\.classList\.add\('ta-embedded'\)/);
 assert.match(auth,/window\.openModal = function/);
 assert.match(auth,/bridge\.isEmbedded\(\)/);
 assert.match(css,/\.ta-embedded \.nav-btn-signin/);
-assert.match(sw,/v59\.8-education-navigation/);
+assert.match(sw,/v59\.9-no-sidebar/);
 assert.match(sw,/academy-dashboard-nav\.js/);
 assert.match(runner,/academy-navigation\.test\.js/);
 assert.doesNotMatch(html,/data-page=["']games?["']/i);
