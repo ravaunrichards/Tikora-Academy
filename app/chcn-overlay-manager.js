@@ -80,16 +80,14 @@
     if (anyShown('.quiz-viewer') || anyShown('.quiz-body')) return 'quiz';
     if (anyShown('.lesson-viewer')) return 'lesson';
     for (i = 0; i < vids.length; i++) if (shown(vids[i]) && !vids[i].paused) return 'video';
-    var pay = doc.getElementById('page-payment');
-    if (pay && shown(pay)) return 'payment';
     var ae = doc.activeElement;
     if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return 'form';
     return 'browse';
   }
-  var RESTRICTIVE = { game: 1, quiz: 1, exam: 1, payment: 1, camera: 1, video: 1 };
+  var RESTRICTIVE = { game: 1, quiz: 1, exam: 1, camera: 1, video: 1 };
 
   /* ---- 4. State ---------------------------------------------------------- */
-  var floatingEnabled = lsGet(LS.floating, '1') !== '0';
+  var floatingEnabled = lsGet(LS.floating, '0') !== '0';
   var focusMode = lsGet(LS.focus, '0') === '1';
   var tempShow = false;
   var currentMode = 'browse';
@@ -112,6 +110,7 @@
     writing = true;
     try {
       if (mo) mo.disconnect();              // never observe our own writes
+      doc.documentElement.classList.toggle('chcn-floating-enabled', floatingEnabled);
       var m = detectMode();
       if (m !== currentMode) { currentMode = m; if (doc.body) doc.body.setAttribute('data-chcn-mode', m); }
       var hide = shouldHide();
