@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.9-no-sidebar';
+const CACHE_NAME = 'tikora-academy-v60-tools-studio-navigation';
 const ASSETS = [
   './',
   './index.html',
