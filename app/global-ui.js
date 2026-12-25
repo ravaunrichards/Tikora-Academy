@@ -160,14 +160,24 @@
     });
     function savePrivacy(key, value) {
       var user = typeof global.getUser === 'function' ? global.getUser() : null;
-      if (!user) { toast('Sign in to change learner privacy settings', true); return; }
-      user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true }, user.privacy || {});
-      user.privacy[key] = value;
-      if (typeof global.setUser === 'function') global.setUser(user);
-      if (typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
-      var status = el('taPrivacyStatus'), bridge = global.TikoraAcademyBridge;
-      if (bridge && bridge.isAuthenticated && bridge.isAuthenticated() && bridge.classroom) {
-        bridge.classroom('preferences-save', { preferences: user.privacy }).then(function () { if (status) status.textContent = 'Privacy preferences synced to TIKORA.'; }).catch(function () { if (status) status.textContent = 'Saved on this device. Account sync is temporarily unavailable.'; });
+      var bridge = global.TikoraAcademyBridge;
+      var remoteReady = bridge && bridge.isAuthenticated && bridge.isAuthenticated() && bridge.classroom;
+      if (!user && !remoteReady) { toast('Sign in to change learner privacy settings', true); return; }
+      var map = { public: 'profile_public', showProgress: 'show_progress', allowMessages: 'allow_messages' };
+      if (user) {
+        user.privacy = Object.assign({ public: true, showProgress: false, allowMessages: true }, user.privacy || {});
+        user.privacy[key] = value;
+        if (typeof global.setUser === 'function') global.setUser(user);
+        if (typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
+      }
+      var status = el('taPrivacyStatus');
+      if (remoteReady) {
+        var payload = {}; payload[map[key]] = value;
+        bridge.classroom('preferences-save', { preferences: payload }).then(function () {
+          if (status) status.textContent = 'Privacy preferences synced with your TIKORA account.';
+        }).catch(function () {
+          if (status) status.textContent = user ? 'Saved on this device. Account sync is temporarily unavailable.' : 'Account sync is temporarily unavailable; your change was not saved.';
+        });
       } else if (status) status.textContent = 'Saved on this device. Sign in through TIKORA to sync across devices.';
     }
     [['set_privacy_profile_public','public'],['set_privacy_show_progress','showProgress'],['set_privacy_allow_messages','allowMessages']].forEach(function (pair) {
