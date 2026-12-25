@@ -190,6 +190,7 @@ function updateAuthUI() {
   const signinBtn = document.querySelector('.nav-btn-signin');
   const signoutBtn = document.querySelector('.nav-btn-signout');
   const accountLink = document.querySelector('.nav-link-account');
+  document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
   if (u) {
     if (signinBtn) signinBtn.style.display = 'none';
     if (signoutBtn) signoutBtn.style.display = usingTikoraSession ? 'none' : 'inline-block';
