@@ -1,0 +1,368 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-plumbing-level-2",
+  "title": "Plumbing — Level 2",
+  "category": "Construction & Trades",
+  "subject": "Construction & Trades",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🚿",
+  "description": "The qualification aims to certify skilled persons in the area, as there is a need for such certification.",
+  "learningOutcomes": [
+    "Carry out concreting to simple forms",
+    "Assemble pipes and fittings",
+    "Perform technical computations - basic",
+    "Perform related computations-basic",
+    "Mark off/out (general engineering)",
+    "Draw and interpret sketches and simple drawings"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Plumbing — Level 2",
+  "unitCount": 40,
+  "totalHours": 825,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Plumbing — Level 2",
+    "cat": "Construction & Trades",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🚿",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Plumbing — Level 2",
+    "desc": "The qualification aims to certify skilled persons in the area, as there is a need for such certification.",
+    "unitCount": 40,
+    "totalHours": 825,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Carry out concreting to simple forms",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Assemble pipes and fittings",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform technical computations - basic",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform related computations-basic",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Mark off/out (general engineering)",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Draw and interpret sketches and simple drawings",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Use power tools",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Classify engineering materials - (basic)",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Undertake interactive workplace communication",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Follow principles of (oh&s) in work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan to undertake a routine task",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use graduated measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Use hand tools",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Carry out mechanical cutting operations - (basic)",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Perform brazing and/or silver soldering",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Install and maintain piping and tubing",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Prepare for piping and tubing installation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform manual handling and lifting",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform housekeeping duties",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use workshop machines for basic operations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform technical computations - general",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan a complete activity",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform related computations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Interpret standard specifications and manuals",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate in an autonomous team environment",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Write technical reports (basic)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Use graphical techniques and perform simple statistical computations (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install valves, regulators and metering devices",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Roughing-in customer's pipe-work install pipe-work",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install plumbing fixtures",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Install plumbing equipment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install auxiliary equipment",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Prepare materials and locations for installing drains and waste systems",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Position, join and secure pipes &components to provide drains & waste systems",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Carry out routine maintenance of plumbing systems to sustain effective performan",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare surfaces",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Carry out concrete work",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Order materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Purchase materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Plumbing — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Carry out concreting to simple forms",
+      "Assemble pipes and fittings",
+      "Perform technical computations - basic",
+      "Perform related computations-basic",
+      "Mark off/out (general engineering)",
+      "Draw and interpret sketches and simple drawings"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
