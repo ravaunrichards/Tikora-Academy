@@ -86,6 +86,8 @@
     var floatItems = overlay && overlay.getFloatItems ? overlay.getFloatItems() : [];
     var floatingMaster = overlay && overlay.isFloatingEnabled ? overlay.isFloatingEnabled() : false;
     var account = typeof global.getUser === 'function' ? global.getUser() : null;
+    var bridge = global.TikoraAcademyBridge || null;
+    var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
     var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
@@ -107,10 +109,10 @@
       '</section>',
       '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('privacy',22) : '') + ' Privacy & Learner Profile</h3>',
       '<p class="ta-settings-description">Choose what other learners can see. Preferences are saved with the local learner profile in standalone mode; when signed in through TIKORA they can sync through the Academy service.</p>',
-      row('Show my profile to other learners', toggle('set_privacy_profile_public', privacy.public !== false, !account)),
-      row('Show my course progress on my profile', toggle('set_privacy_show_progress', privacy.showProgress === true, !account)),
-      row('Allow other learners to message me', toggle('set_privacy_allow_messages', privacy.allowMessages !== false, !account)),
-      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (account ? 'Profile privacy preferences are ready.' : 'Sign in to manage learner-profile privacy.') + '</div>',
+      row('Show my profile to other learners', toggle('set_privacy_profile_public', privacy.public !== false, !isSignedIn)),
+      row('Show my course progress on my profile', toggle('set_privacy_show_progress', privacy.showProgress === true, !isSignedIn)),
+      row('Allow other learners to message me', toggle('set_privacy_allow_messages', privacy.allowMessages !== false, !isSignedIn)),
+      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (isSignedIn ? 'Profile privacy preferences are ready.' : 'Sign in to manage learner-profile privacy.') + '</div>',
       '</section>',
       '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('settings',22) : '') + ' Floating Controls</h3>',
       '<p class="ta-settings-description">Keep the learning screen clean. Turn all floating controls off at once, or enable only the tools you use. Your choices are remembered.</p>',
