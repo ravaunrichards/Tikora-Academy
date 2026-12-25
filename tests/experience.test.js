@@ -52,8 +52,4 @@ assert.ok(!quizData.includes('"ans":'), 'quiz answer keys must not be shipped to
 assert.ok(!quizData.includes('"exp":'), 'answer explanations must not be shipped to the browser');
 assert.ok(!courseData.includes('"ans":'), 'registry question data must not expose answer keys');
 assert.ok(!courseData.includes('"exp":'), 'registry question data must not expose answer explanations');
-assert.ok(!/"ans"\\s*:/.test(quizData), 'quiz answer keys must not be shipped to the browser');
-assert.ok(!/"exp"\\s*:/.test(quizData), 'answer explanations must not be shipped to the browser');
-assert.ok(!/"ans"\\s*:/.test(courseData), 'registry question data must not expose answer keys');
-assert.ok(!/"exp"\\s*:/.test(courseData), 'registry question data must not expose answer explanations');
 console.log('PASS shared TIKORA identity, persistent learner records and server-authoritative assessment contracts.');

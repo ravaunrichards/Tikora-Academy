@@ -35,7 +35,9 @@ const ASSETS = [
   './global-ui.js',
   './academy-icons.js',
   './academy-experience.css',
-  './academy-classrooms.js',\n  './academy-auth.js',\n  './academy-learning-sync.js',
+  './academy-classrooms.js',
+  './academy-auth.js',
+  './academy-learning-sync.js',
   './tikora-platform-bridge.js',
   './tikora-academy-config.js',
 
