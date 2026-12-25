@@ -1,0 +1,255 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-hair-styling-level-2",
+  "title": "Hair Styling — Level 2",
+  "category": "Beauty & Wellness",
+  "subject": "Beauty & Wellness",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "💅",
+  "description": "This programme is designed to facilitate applicants who wish to be trained and certified in hair styling.",
+  "learningOutcomes": [
+    "Maintain a safe, clean and efficient work environment",
+    "Deliver quality service to customers",
+    "Prepare clients for salon services",
+    "Perform temporary hair colour services",
+    "Perform roller placement and basic hair styling",
+    "Perform shampooing and conditioning service"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Hair Styling — Level 2",
+  "unitCount": 24,
+  "totalHours": 770,
+  "moduleCount": 5,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Hair Styling — Level 2",
+    "cat": "Beauty & Wellness",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "💅",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Hair Styling — Level 2",
+    "desc": "This programme is designed to facilitate applicants who wish to be trained and certified in hair styling.",
+    "unitCount": 24,
+    "totalHours": 770,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Maintain a safe, clean and efficient work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan and organise work",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Deliver quality service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare clients for salon services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform temporary hair colour services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform roller placement and basic hair styling",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform shampooing and conditioning service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform semi permanent hair colour services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Perform hair shaping on excessively curly hair",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform hair shaping",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Consult with clients and diagnose hair and scalp conditions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Design and apply hair extensions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform thermal straightening, curling and waving",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform chemical straightening services",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform permanent wave services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform hair styling services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform hair and scalp treatments",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply basic first aid",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Receive and direct clients",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Schedule and check-out clients",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform permanent hair colour services",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide specialist hair design services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Hair Styling — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 24,
+            "duration": "24 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Maintain a safe, clean and efficient work environment",
+      "Deliver quality service to customers",
+      "Prepare clients for salon services",
+      "Perform temporary hair colour services",
+      "Perform roller placement and basic hair styling",
+      "Perform shampooing and conditioning service"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
