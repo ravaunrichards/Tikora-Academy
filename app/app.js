@@ -2,7 +2,7 @@ window.CHCN_BRAND = 'Tikora Academy';
 /* Tikora Academy — core application logic */
 
 // ===== NAVIGATION =====
-const pages = ['index','courses','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
+const pages = ['index','courses','classrooms','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
 window.pages = pages;
 
 function navigate(page) {
@@ -26,6 +26,7 @@ function navigate(page) {
     }
   }
   if (page === 'account') loadAccountData();
+  if (page === 'classrooms' && typeof globalThis.refreshAcademyClasses === 'function') globalThis.refreshAcademyClasses();
   if (page === 'map') initMap();
   if (page === 'tiktok' && typeof renderTikTokServices === 'function') renderTikTokServices();
 }
