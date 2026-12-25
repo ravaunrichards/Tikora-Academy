@@ -1398,11 +1398,15 @@ function loadTVETCourseContent() {
   // Enroll button
   const enrolled = getEnrolled();
   const isEnrolled = enrolled.includes(course.name);
+  const courseControl = (window.academyCourseControls || {})[currentTVETSlug];
+  const canEnroll = !courseControl || (courseControl.enrollment_open !== false && window.academyEnrollmentOpen !== false);
   html += '<div class="course-actions" style="margin:16px 0;">';
   if (isEnrolled) {
     html += '<button class="btn btn-primary enrolled" disabled>✓ Enrolled</button>';
+  } else if (!canEnroll) {
+    html += '<button class="btn btn-outline" disabled>Enrolment closed</button>';
   } else {
-    html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\'' + currentTVETSlug + '\')">Enroll Now — Free</button>';
+    html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\\'' + currentTVETSlug + '\\')">Enroll Now — Free</button>';
   }
   html += '<button class="btn btn-outline btn-sm" onclick="navigate(\'courses\')">← Back to Courses</button>';
   html += '</div>';
