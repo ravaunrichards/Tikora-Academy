@@ -1,0 +1,481 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-air-conditioning-refrigeration-level-2",
+  "title": "Air Conditioning & Refrigeration (Commercial/Industrial) — Level 2",
+  "category": "Electrical & HVAC",
+  "subject": "Electrical & HVAC",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "❄️",
+  "description": "At the end of this programme, learners will be equipped with the skill set to carry out routine maintenance, servicing and installation of commercial and industrial refrigeration and air-conditioning systems.",
+  "learningOutcomes": [
+    "Carry out data entry and retrieval procedures",
+    "Perform technical computations (basic)",
+    "Use electrical/electronic measuring devices",
+    "Mark off/out (general engineering)",
+    "Draw and interpret sketch and simple drawing",
+    "Use and care power tools"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Air Conditioning & Refrigeration (Commercial/Industrial) — Level 2",
+  "unitCount": 56,
+  "totalHours": 1507,
+  "moduleCount": 11,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Air Conditioning & Refrigeration (Commercial/Industrial) — Level 2",
+    "cat": "Electrical & HVAC",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "❄️",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Air Conditioning & Refrigeration (Commercial/Industrial) — Level 2",
+    "desc": "At the end of this programme, learners will be equipped with the skill set to carry out routine maintenance, servicing and installation of commercial and industrial refrigeration and air-conditioning systems.",
+    "unitCount": 56,
+    "totalHours": 1507,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform technical computations (basic)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Use electrical/electronic measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Mark off/out (general engineering)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Draw and interpret sketch and simple drawing",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use and care power tools",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Classify engineering materials (basic)",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Follow principles of occupational health and safety (oh&s) in work environment",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan to undertake a routine task",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Use and maintain graduated measuring devices",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Use hand tools",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Carry out mechanical cutting operations – (basic)",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Perform brazing and/or silver soldering",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform basic welding using oxyacetylene welding process (oaw) - fuel gas welding",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Prepare for oxyacetylene/metal arc welding processes",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install, terminate and connect electrical wiring",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Install and maintain piping and tubing",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Cut, bend and install electrical conduits",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare for piping and tubing installation",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform manual handling and lifting",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Perform housekeeping duties",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Remove, dismantle, assemble and replace basic engineering components",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Carry out routine servicing of air conditioning and refrigeration equipment",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Prepare for the application of protective coatings",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply occupational health and safety regulations codes and practices in the workplace",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Perform technical computations (general)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Apply language and communication skills (intermediate)",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Plan a complete activity",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Interpret standard specifications and manuals",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Operate in an autonomous team environment",
+            "type": "lesson",
+            "duration": "5 hrs"
+          },
+          {
+            "title": "Write technical reports (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Use graphical techniques and perform simple statistical computations (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install electrical/electronic apparatus, machinery, fixtures and secondary wiring",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Install valves, regulators and metering devices",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare material and locations for installing drains and waste systems",
+            "type": "lesson",
+            "duration": "15 hrs"
+          },
+          {
+            "title": "Install distribution panels, metering sockets, terminal mains and meter earthing systems",
+            "type": "lesson",
+            "duration": "25 hrs"
+          },
+          {
+            "title": "Perform air conditioning and refrigeration work using good practices",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Remove/replace basic air conditioning and refrigeration components",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Shut down/isolate machines/equipment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Locate and repair/rectify basic electrical circuits and secondary wiring",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain and repair domestic and commercial refrigeration and air conditioning systems and components",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Maintain and repair industrial refrigeration and air conditioning systems and components",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain and repair commercial and/or industrial refrigeration and/or air conditioning controls",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Recover, evacuate, test, charge and dehydrate air conditioning and refrigeration systems",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Apply environmentally and sustainable procedures in the energy sector",
+            "type": "lesson",
+            "duration": "12 hrs"
+          },
+          {
+            "title": "Attend to breakdowns in hazardous areas",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare basic engineering drawing",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Develop geometric shapes – (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Order materials (basic)",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform levelling and alignment of machines and engineering components",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Install air conditioning and refrigeration systems, major components and associated equipment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Purchase materials",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Diagnose and rectify faults in air conditioning and refrigeration systems and components",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Coordinate and manage basic installation projects",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Air Conditioning & Refrigeration (Commercial/Industrial) — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Carry out data entry and retrieval procedures",
+      "Perform technical computations (basic)",
+      "Use electrical/electronic measuring devices",
+      "Mark off/out (general engineering)",
+      "Draw and interpret sketch and simple drawing",
+      "Use and care power tools"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
