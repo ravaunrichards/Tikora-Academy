@@ -89,6 +89,7 @@
     var bridge = global.TikoraAcademyBridge || null;
     var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
     var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
+    var notificationPrefs = S.get('notifications') || { courses: true, system: true, navigation: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
       return '<option value="' + id + '"' + (String(S.get('selectedVoiceId')) === String(id) ? ' selected' : '') + '>' + (v.name || 'Voice ' + i) + ' \u2014 ' + (v.lang || '') + '</option>';
@@ -119,6 +120,16 @@
       row('Enable floating controls', toggle('set_float_master', floatingMaster)),
       floatItems.map(function (it) { return row(it.label, toggle('set_float_' + it.id, it.enabled, !floatingMaster)); }).join(''),
       '<div class="ta-settings-actions"><button type="button" id="set_close_all">Close all open panels</button></div>',
+      '</section>',
+      '<section><h3>Notifications</h3>',
+      '<p class="ta-settings-description">Choose which Academy updates may appear as in-app notifications on this device.</p>',
+      row('Course announcements and updates', toggle('set_notify_courses', notificationPrefs.courses !== false)),
+      row('Quiz and assessment reminders', toggle('set_notify_system', notificationPrefs.system !== false)),
+      row('Learning tips and promotions', toggle('set_notify_navigation', notificationPrefs.navigation === true)),
+      '</section>',
+      '<section><h3>Account & Security</h3>',
+      '<p class="ta-settings-description">Manage your password and account status in your learner account. These controls are not duplicated elsewhere in Settings.</p>',
+      '<div class="ta-settings-actions"><button type="button" id="set_account_security">Open account security</button></div>',
       '</section>',
       '<section><h3>Language & Translation</h3>',
       row('Full app translation', toggle('set_fullAppTranslation', S.get('fullAppTranslation'))),
@@ -171,6 +182,21 @@
     bindToggle('set_fullAppTranslation', 'fullAppTranslation');
     bindToggle('set_autoDetectLanguage', 'autoDetectLanguage');
     bindToggle('set_dataSaver', 'dataSaver');
+    [['set_notify_courses','courses'],['set_notify_system','system'],['set_notify_navigation','navigation']].forEach(function (pair) {
+      var control = el(pair[0]);
+      if (control) control.addEventListener('change', function () {
+        var prefs = Object.assign({ courses: true, system: true, navigation: true }, S.get('notifications') || {});
+        prefs[pair[1]] = control.checked;
+        S.set('notifications', prefs);
+      });
+    });
+    var accountSecurity = el('set_account_security');
+    if (accountSecurity) accountSecurity.addEventListener('click', function () {
+      global.closeSettings();
+      if (typeof global.navigate === 'function') global.navigate('account');
+      document.querySelectorAll('.account-panel').forEach(function (panel) { panel.classList.remove('active'); });
+      var panel = el('panel-settings'); if (panel) panel.classList.add('active');
+    });
     var floatMaster = el('set_float_master');
     if (floatMaster && CHCN.Overlay) floatMaster.addEventListener('change', function () { CHCN.Overlay.setFloatingEnabled(floatMaster.checked); renderSettings(); });
     if (CHCN.Overlay && CHCN.Overlay.getFloatItems) CHCN.Overlay.getFloatItems().forEach(function (item) {
