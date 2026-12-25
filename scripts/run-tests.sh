@@ -25,7 +25,7 @@ node scripts/build-registry.js || FAILED=1
 echo "== 5. Premium settings, privacy, floating controls and classroom contracts =="
 node tests/experience.test.js || FAILED=1
 
-echo "== 6. Render public runtime configuration =="
+echo "== 5a. Academy navigation organization =="\nnode tests/academy-navigation.test.js || FAILED=1\n\necho "== 6. Render public runtime configuration =="
 node tests/render-runtime-config.test.js || FAILED=1
 
 echo "== 7. HTML and service-worker asset integrity =="
