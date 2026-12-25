@@ -257,7 +257,6 @@
 
   global.openSettings = function () { buildSettings(); renderSettings(); var m = el('chcnSettingsModal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); };
   global.closeSettings = function () { var m = el('chcnSettingsModal'); if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); } };
-  global.addEventListener('keydown', function (event) { if (event.key === 'Escape') { if (typeof global.closeAllOverlays === 'function') global.closeAllOverlays(); else global.closeSettings(); } }, true);
 
   document.addEventListener('DOMContentLoaded', function () {
     buildDock();
