@@ -88,6 +88,7 @@
     var account = typeof global.getUser === 'function' ? global.getUser() : null;
     var bridge = global.TikoraAcademyBridge || null;
     var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
+    var isTikoraSession = Boolean(bridge && bridge.isAuthenticated && bridge.isAuthenticated());
     var privacy = account && account.privacy ? account.privacy : { public: true, showProgress: false, allowMessages: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
@@ -122,7 +123,7 @@
       '</section>',
       '<section><h3>Account & Security</h3>',
       '<p class="ta-settings-description">Manage your password and account status in your learner account. These controls are not duplicated elsewhere in Settings.</p>',
-      '<div class="ta-settings-actions"><button type="button" id="set_account_security">Open account security</button></div>',
+      '<div class="ta-settings-actions">' + (isTikoraSession ? '<p class="ta-settings-description">Account security is managed centrally in TIKORA Settings & Privacy.</p>' : '<button type="button" id="set_account_security">Open account security</button>') + '</div>',
       '</section>',
       '<section><h3>Language & Translation</h3>',
       row('Full app translation', toggle('set_fullAppTranslation', S.get('fullAppTranslation'))),
