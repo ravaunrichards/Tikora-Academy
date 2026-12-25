@@ -416,7 +416,8 @@ function saveProfile() {
     allowMessages: msgEl ? msgEl.checked : existingPrivacy.allowMessages !== false
   };
   setUser(u);
-  saveAccountToRegistry(u); // Keep the registry in sync with profile changes
+  const academyBridge = window.TikoraAcademyBridge;
+  if (!(academyBridge && academyBridge.isAuthenticated && academyBridge.isAuthenticated())) saveAccountToRegistry(u); // Standalone-only local registry.
   showToast('Profile saved!');
 }
 
