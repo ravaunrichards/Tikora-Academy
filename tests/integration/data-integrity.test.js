@@ -37,8 +37,7 @@ Object.keys(Q).forEach(function (id) {
     const ref = id + ' Q' + i;
     ok(typeof q.q === 'string' && q.q.length > 0, ref + ': has prompt');
     ok(Array.isArray(q.opts) && q.opts.length >= 2, ref + ': has >=2 options');
-    ok(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < (q.opts || []).length,
-       ref + ': answer index in range');
+    ok(!Object.prototype.hasOwnProperty.call(q, 'ans') && !Object.prototype.hasOwnProperty.call(q, 'exp'), ref + ': answer key and explanation are not shipped to browsers');
   });
 });
 

@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.3-verified-precache';
+const CACHE_NAME = 'tikora-academy-v59.4-shared-learning';
 const ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,8 @@ const ASSETS = [
   './academy-icons.js',
   './academy-experience.css',
   './academy-classrooms.js',
+  './academy-auth.js',
+  './academy-learning-sync.js',
   './tikora-platform-bridge.js',
   './tikora-academy-config.js',
 
