@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59.2-premium-ux';
+const CACHE_NAME = 'tikora-academy-v59.3-verified-precache';
 const ASSETS = [
   './',
   './index.html',
@@ -73,23 +73,10 @@ const ASSETS = [
   './chcn-course-integrity.js',
   './chcn-command-center.js',
   './chcn-voice-registry.js',
-  './voices/cartesia-ariana.wav',
-  './voices/cartesia-fiona.wav',
-  './voices/cartesia-elena-narrator.wav',
-  './voices/cartesia-blake.wav',
-  './voices/cartesia-brandon.wav',
-  './voices/cartesia-camila.wav',
-  './voices/cartesia-daniela.wav',
-  './voices/cartesia-hao.wav',
-  './voices/cartesia-hua.wav',
   './course-uniform.jpg',
   './instructor-dress-code.jpg',
   './training-academy-dress-code.jpg',
 
-  './course-audit-report.json',
-  './COURSE_AUDIT_REPORT.md',
-  './CURRICULUM-SOURCES.md',
-  './UPDATE-README.md',
   './career-hub.css',
 
 
@@ -105,8 +92,8 @@ const ASSETS = [
   './assets/brand/tikora-academy-mark.svg'
 ];
 
-// Resilient install: cache assets individually so a single missing file
-// never aborts the whole precache (cache.addAll is all-or-nothing).
+// Precache only files verified to exist in app/. The regression test
+// tests/service-worker-assets.test.js keeps this list aligned with the release tree.
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(cache =>

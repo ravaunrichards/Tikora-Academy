@@ -83,4 +83,4 @@ Serve **`app/`** as the HTTPS web document root. The Node tools, tests, database
 
 ## Project status
 
-See [docs/audit/KNOWN_ISSUES.md](docs/audit/KNOWN_ISSUES.md), [docs/COMPLETENESS_AUDIT.md](docs/COMPLETENESS_AUDIT.md), and [docs/OPERATIONS.md](docs/OPERATIONS.md) for the current operational boundaries and verification requirements.
+See [docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md](docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md), [docs/audit/KNOWN_ISSUES.md](docs/audit/KNOWN_ISSUES.md), [docs/COMPLETENESS_AUDIT.md](docs/COMPLETENESS_AUDIT.md), and [docs/OPERATIONS.md](docs/OPERATIONS.md) for the current operational boundaries and verification requirements.
