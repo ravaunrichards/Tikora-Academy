@@ -1,4 +1,4 @@
-/* ===== Creator Hub \u2013 Media Studio (offline) =====
+/* ===== Tikora Academy \u2013 Media Studio (offline) =====
    Guitar Tuner (reference tones + live mic pitch detection),
    Virtual Instruments (Web Audio piano + drum pads),
    Photo Editor (canvas: filters, brush, text, crop, export).

@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Dance Academy expansion.
+/* Tikora Academy — Dance Academy expansion.
    Adds genuinely-missing Dance-category courses grounded in the EMC School of
    Dance handbook (real programmes: BA Dance Education, BFA Performance &
    Choreography, BFA Traditional & Folk Dance Studies, Certificate in
@@ -207,7 +207,7 @@
 
     COURSES[id]={
       name:name, cat:CAT, level:level, lvlLabel:lvlLabel, icon:icon, price:'Free',
-      cert:'CHCN Certificate', certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      cert:'CHCN Certificate', certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:desc, unitCount:units.length+1, totalHours:'Self-paced',
       prerequisites:(level>=3?'Solid grounding in dance fundamentals is recommended.':(level===2?'Basic dance knowledge is helpful but not required.':'No prior experience required.')),
       outcomes:outcomes, projects:projects, sources:sources, modules:modules,

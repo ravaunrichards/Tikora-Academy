@@ -1,4 +1,4 @@
-# CHCN — Existing Features (preserved)
+# Tikora Academy — Existing Features (preserved)
 
 Status key: WORKS (logic present + parses + consistent), PARTIAL, UI-ONLY.
 None of these were removed or rewritten in this pass.

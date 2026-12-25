@@ -1,4 +1,4 @@
-/* Creator Hub reliability + navigation + jobs + donation receipt patch. */
+/* Tikora Academy reliability, navigation and course quality patch. */
 (function () {
   'use strict';
   var esc = function (s) {
@@ -139,43 +139,6 @@
     wrappedNavigate.__qualityWrapped=true; window.navigate=wrappedNavigate;
   }
 
-  // ---------------- DONATION RECEIPT UPLOAD ----------------
-  function patchDonation() {
-    var box = document.getElementById('donationSection'); if (!box) return;
-    var form = box.querySelector('.donation-form'); if (!form || form.dataset.receiptPatched) return;
-    form.dataset.receiptPatched = '1';
-    var fileWrap = document.createElement('div');
-    fileWrap.className = 'donation-receipt-upload';
-    fileWrap.style.cssText='grid-column:1/-1;padding:14px;border:1px dashed #c9a84c;border-radius:10px;background:#fffaf0;';
-    fileWrap.innerHTML='<label for="donationReceipt" style="font-weight:700;display:block;margin-bottom:6px;">Payment / Donation Receipt (optional)</label><input id="donationReceipt" type="file" accept="image/*,application/pdf"><small style="display:block;color:#777;margin-top:6px;">Upload a receipt image or PDF. On supported devices you can share the receipt directly with your email/messaging app.</small><div id="donationReceiptStatus" style="margin-top:8px;color:#555;"></div>';
-    form.insertBefore(fileWrap, form.querySelector('button[type="submit"]'));
-    var input=fileWrap.querySelector('#donationReceipt'), status=fileWrap.querySelector('#donationReceiptStatus');
-    input.addEventListener('change', function(){
-      var f=input.files && input.files[0];
-      if(!f){status.textContent='';return;}
-      if(f.size>10*1024*1024){input.value='';status.textContent='Receipt is too large. Please choose a file up to 10 MB.';return;}
-      status.textContent='Selected: '+f.name+' ('+Math.round(f.size/1024)+' KB)';
-    });
-    var originalSubmit = window.submitDonation;
-    window.submitDonation = async function(e){
-      e.preventDefault();
-      var f=input.files && input.files[0];
-      if(f && f.size>10*1024*1024){showToast('Receipt must be 10 MB or smaller',true);return;}
-      var n=document.getElementById('donorName')?.value.trim()||'', mail=document.getElementById('donorEmail')?.value.trim()||'', amt=document.getElementById('donationAmount')?.value||'', purpose=document.getElementById('donationPurpose')?.value||'';
-      if(!n||!mail||!amt){showToast('Donor name, email and amount are required',true);return;}
-      var shareText='Creator Hub donation details\nName: '+n+'\nEmail: '+mail+'\nAmount: '+amt+'\nPurpose: '+purpose+(f?'\nReceipt: '+f.name:'');
-      if(f && navigator.share && navigator.canShare){
-        try{
-          if(navigator.canShare({files:[f]})){await navigator.share({title:'Creator Hub Donation',text:shareText,files:[f]});showToast('Donation details and receipt shared');return;}
-        }catch(err){if(err && err.name==='AbortError')return;}
-      }
-      var body=shareText+'\n\nPlease provide donation payment instructions. If the receipt is not attached automatically by your email app, attach '+f.name+' before sending.';
-      window.location.href='mailto:info.creatorhubcreatornetwork@gmail.com?subject='+encodeURIComponent('Creator Hub Donation — '+purpose)+'&body='+encodeURIComponent(body);
-      showToast('Opening your email app. Attach the selected receipt if it is not included automatically.');
-      if(typeof originalSubmit==='function'){} // intentionally do not call the old handler twice
-    };
-  }
-
   // ---------------- MAP HARDENING ----------------
   function patchMap() {
     if (typeof window.searchPlace === 'function' && !window.searchPlace.__patched) {
@@ -193,7 +156,6 @@
   }
   function boot(){
     patchJobs();
-    patchDonation();
     patchMap();
     patchAllStaticCoursePages();
     if(window.currentCourseView) injectCourseNav();

@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — GLOBAL VOICE COMMANDS + COMPASS + UI GLUE
+ * Tikora Academy — GLOBAL VOICE COMMANDS + COMPASS + UI GLUE
  * Depends on global-services.js and global-voice.js.
  * ========================================================================== */
 (function (global) {
@@ -44,8 +44,6 @@
   CommandService.register(['open my profile', 'open profile', 'my account', 'account'], function () { go('account'); V.announce('Opening your account.'); });
   CommandService.register(['open settings', 'settings'], function () { if (typeof global.openSettings === 'function') global.openSettings(); V.announce('Opening settings.'); });
   CommandService.register(['open map', 'show map', 'map'], function () { go('map'); V.announce('Opening the map.'); });
-  CommandService.register(['open payments', 'open payment', 'payment', 'payments'], function () { go('payment'); V.announce('Opening payments.'); });
-  CommandService.register(['open donations', 'open donation', 'donate', 'donation'], function () { go('payment'); var d = document.getElementById('donateSection'); if (d) d.scrollIntoView({ behavior: 'smooth' }); V.announce('Opening donations.'); });
   CommandService.register(['open dictionary', 'dictionary'], function () { if (global.openVoiceHub) global.openVoiceHub(); V.announce('Opening dictionary.'); });
   CommandService.register(['open phrasebook', 'phrasebook'], function () { if (global.openOfflineLanguagePack) global.openOfflineLanguagePack(); });
   CommandService.register([/^search (for )?(.+)/], function (t, m) {

@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Arts Management Academy expansion.
+/* Tikora Academy — Arts Management Academy expansion.
    Adds genuinely-missing Arts Management-category courses grounded in the EMC
    School of Arts Management & Humanities (SAMH) handbook (real programmes:
    BA Arts Management, arts administration, cultural entrepreneurship) and in
@@ -219,7 +219,7 @@
 
     COURSES[id]={
       name:name, cat:CAT, level:level, lvlLabel:lvlLabel, icon:icon, price:'Free',
-      cert:'CHCN Certificate', certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      cert:'CHCN Certificate', certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:desc, unitCount:units.length+1, totalHours:'Self-paced',
       prerequisites:(level>=3?'Some prior arts-management knowledge is recommended.':(level===2?'Basic familiarity with organisations is helpful but not required.':'No prior experience required.')),
       outcomes:outcomes, projects:projects, sources:sources, modules:modules,

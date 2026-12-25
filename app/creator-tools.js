@@ -1,4 +1,4 @@
-/* ===== Creator Hub \u2013 Creator Tools (100% offline) =====
+/* ===== Tikora Academy \u2013 Creator Tools (100% offline) =====
    Caption / Bio / Hashtag generators, TikTok Money Calculator,
    Currency Converter (cached dated rates), and a Calculator
    (margin / discount / tax). Also shows a birthday greeting.
@@ -167,7 +167,7 @@
   // ---------- Birthday greeting ----------
   function userDOB(){ try{ var u=(typeof getUser==='function')?getUser():null; if(!u) return null; var mo=u.dobMonth, da=u.dobDay; if(mo==null||da==null) return null; mo=parseInt(mo,10); da=parseInt(da,10); if(!mo||!da) return null; return {mo:mo,da:da,name:u.name||u.firstName||''}; }catch(e){ return null; } }
   function checkBirthday(){ var d=userDOB(); if(!d) return; var now=new Date(); if((now.getMonth()+1)===d.mo && now.getDate()===d.da){ showBirthday(d.name); var key='ct_bday_'+now.getFullYear(); if(!localStorage.getItem(key)){ try{ localStorage.setItem(key,'1'); }catch(e){} toast('\uD83C\uDF89 Happy Birthday'+(d.name?', '+d.name:'')+'!'); } } }
-  function showBirthday(name){ var host=document.getElementById('page-index'); if(!host||document.getElementById('ctBday')) return; var b=document.createElement('div'); b.id='ctBday'; b.className='ct-birthday'; b.innerHTML='\uD83C\uDF82 <strong>Happy Birthday'+(name?', '+esc(name):'')+'!</strong><br>Everyone at Creator Hub Creator Network wishes you an amazing day. \uD83C\uDF89'; host.insertBefore(b, host.firstChild); }
+  function showBirthday(name){ var host=document.getElementById('page-index'); if(!host||document.getElementById('ctBday')) return; var b=document.createElement('div'); b.id='ctBday'; b.className='ct-birthday'; b.innerHTML='\uD83C\uDF82 <strong>Happy Birthday'+(name?', '+esc(name):'')+'!</strong><br>Everyone at Tikora Academy wishes you an amazing day. \uD83C\uDF89'; host.insertBefore(b, host.firstChild); }
 
   // ---------- boot ----------
   function boot(){ injectCSS(); registerPages(PAGES); ensureContainers(PAGES); hookNavigate({ 'tools':renderTools });

@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — Career Studio + Word-style editor (v27)
+/* ===== Tikora Academy — Career Studio + Word-style editor (v27)
    - Auto-build Resume, Application (cover) Letter and Career Portfolio from
      the learner's profile, certificates and enrolled courses.
    - Full document editor: File / Home / Insert / Layout / Design / References
@@ -46,7 +46,7 @@
     h += '<p style="text-align:center;color:#555;">' + esc(contact) + '</p>';
     if (p.headline) h += '<p style="text-align:center;"><strong>' + esc(p.headline) + '</strong></p>';
     h += '<hr>';
-    h += '<h2>Professional Summary</h2><p>' + esc(p.bio || 'Motivated learner building practical, career-ready skills through Creator Hub Creator Network. Add your summary here.') + '</p>';
+    h += '<h2>Professional Summary</h2><p>' + esc(p.bio || 'Motivated learner building practical, career-ready skills through Tikora Academy. Add your summary here.') + '</p>';
     h += '<h2>Certifications &amp; Training</h2>';
     if (p.certs.length) { h += '<ul>'; p.certs.forEach(function (c) { h += '<li><strong>' + esc(certTitle(c)) + '</strong>' + (c.date ? ' — ' + esc(c.date) : '') + '</li>'; }); h += '</ul>'; }
     else h += '<ul><li>Add your certificates and completed courses here.</li></ul>';
@@ -66,7 +66,7 @@
     h += '<p>Hiring Manager<br>[Company name]<br>[Company address]</p><br>';
     h += '<p>Dear Hiring Manager,</p>';
     h += '<p>I am writing to express my strong interest in the [position] role at [Company]. ' + esc(p.headline ? ('As ' + p.headline + ', ') : '') + 'I am confident that my training and drive make me a strong candidate.</p>';
-    h += '<p>Through Creator Hub Creator Network I have completed' + (p.certs.length ? ' ' + p.certs.length + ' certification(s), including ' + esc(certTitle(p.certs[0])) + ',' : ' focused training') + ' and developed practical, job-ready skills. I am eager to apply what I have learned and to keep growing with your team.</p>';
+    h += '<p>Through Tikora Academy I have completed' + (p.certs.length ? ' ' + p.certs.length + ' certification(s), including ' + esc(certTitle(p.certs[0])) + ',' : ' focused training') + ' and developed practical, job-ready skills. I am eager to apply what I have learned and to keep growing with your team.</p>';
     h += '<p>Thank you for considering my application. I would welcome the opportunity to discuss how I can contribute. I can be reached at ' + esc(p.phone || p.email || '[your contact]') + '.</p>';
     h += '<p>Sincerely,</p><p>' + esc(p.name) + '</p>';
     return h;
@@ -315,7 +315,7 @@
 
   function tmplTrainingManual(p) {
     var h = '<h1 style="text-align:center;">Training Manual</h1><p style="text-align:center;color:#555;">' + esc(p.name || '[Course Title]') + '</p>';
-    h += '<p style="text-align:center;color:#888;">Creator Hub Creator Network</p><hr>';
+    h += '<p style="text-align:center;color:#888;">Tikora Academy</p><hr>';
     h += '<h2>Introduction</h2><p>Purpose, audience, and how to use this manual.</p>';
     h += '<h2>Learning Objectives</h2><ul><li>Objective 1</li><li>Objective 2</li><li>Objective 3</li></ul>';
     h += '<h2>Module 1: [Title]</h2><h3>Key Concepts</h3><ul><li>Concept 1</li><li>Concept 2</li></ul>';
@@ -473,13 +473,13 @@
   function tmplNewsletter(p) {
     var today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
     var h = '<h1 style="text-align:center;">Newsletter</h1><p style="text-align:center;color:#555;"><strong>' + esc(today) + ' Edition</strong></p>';
-    h += '<p style="text-align:center;color:#888;">Creator Hub Creator Network</p><hr>';
+    h += '<p style="text-align:center;color:#888;">Tikora Academy</p><hr>';
     h += '<h2>Featured Story</h2><h3>[Headline]</h3><p>[Lead paragraph \u2014 who, what, when, where, why.]</p>';
     h += '<h2>Announcements</h2><ul><li><strong>[1]:</strong> [Details]</li><li><strong>[2]:</strong> [Details]</li></ul>';
     h += '<h2>Upcoming Events</h2><table><tr><th>Date</th><th>Event</th><th>Location</th></tr><tr><td>[Date]</td><td>[Event]</td><td>[Location]</td></tr></table>';
     h += '<h2>Learner Spotlight</h2><p><strong>[Name]</strong> \u2014 [Achievement]</p>';
     h += '<h2>Quick Tips</h2><ul><li>[Tip 1]</li><li>[Tip 2]</li></ul>';
-    h += '<hr><p style="color:#888;font-size:12px;text-align:center;">\u00a9 ' + new Date().getFullYear() + ' Creator Hub Creator Network.</p>';
+    h += '<hr><p style="color:#888;font-size:12px;text-align:center;">\u00a9 ' + new Date().getFullYear() + ' Tikora Academy.</p>';
     return h;
   }
 

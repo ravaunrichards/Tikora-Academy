@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub — Non-Blocking Overlay Manager  (chcn-overlay-manager.js)
+ * Tikora Academy — Non-Blocking Overlay Manager  (chcn-overlay-manager.js)
  * -----------------------------------------------------------------------------
  * FINAL MASTER BUILD module. Purely ADDITIVE — never removes/disables features.
  * Loaded LAST so its layer rules win the cascade.

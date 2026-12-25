@@ -1,4 +1,4 @@
-# CHCN — Repository Inventory
+# Tikora Academy — Repository Inventory
 
 _Generated during the audit of `chcn-game-web-v57.zip`. Evidence-based; every
 figure below was produced by inspecting the actual files._

@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — per-account data isolation (v48) =====
+/* ===== Tikora Academy — per-account data isolation (v48) =====
    Problem this fixes:
    The learning keys (enrolled courses, progress, certificates, wishlist,
    profile picture, cover photo, ID documents) were stored in ONE global

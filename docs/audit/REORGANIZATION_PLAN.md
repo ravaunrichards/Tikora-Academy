@@ -1,13 +1,13 @@
 # CHCN \u2014 Reorganization Plan (v58, executed)
 
-## Constraint
+## Existing runtime constraint
 
 The app is a **client-side PWA** whose `index.html` loads ~72 JavaScript files
 by **relative path** in a fixed order, and whose `service-worker.js` caches an
 explicit list. Scattering these files into `frontend/`, `backend/`, `packages/`
 etc. would break both the script order and the offline cache.
 
-## Decision: move the runtime as ONE unit, not file-by-file
+## Decision: preserve the self-contained runtime and organize supporting areas
 
 Because every runtime reference (`<script>`, `<link>`, `manifest`, SW register,
 image `src`) is **relative and sibling-based**, moving the whole runtime
@@ -15,7 +15,7 @@ together into a single folder preserves all of them. So the runtime moved
 wholesale into `app/`, the deployable web root:
 
 ```
-chcn-game-web/
+tikora-academy/
   app/        <- ENTIRE runtime (index.html, *.js, *.css, images/, manifest, SW)
   courses/    course-registry.json (generated)
   database/   migrations/ + seeds/ (designed backend, NOT deployed)
@@ -25,18 +25,16 @@ chcn-game-web/
   README.md, package.json, .gitignore, .env.example
 ```
 
-This differs from the v57 pass, which left the runtime flat in the repo root.
-Moving as a unit achieves a clean, conventional layout **and** keeps the app
-functionally identical (verified: same test pass counts before and after).
+The current structure separates runtime, course registry, database design, tooling, tests, and documentation. This rebrand adds a dedicated `app/assets/brand/` directory and a documentation index. The runtime scripts remain in `app/` because their relative paths and strict script order are part of the working PWA contract.
 
 ## External references updated
 
 - `scripts/build-registry.js` and `tests/integration/data-integrity.test.js`
   now read `app/courses-data.js`.
 - `scripts/run-tests.sh` now parses `app/*.js scripts/*.js`.
-- `service-worker.js` `CACHE_NAME` bumped to `chcn-v58-academy`.
+- `app/service-worker.js` cache name bumped to `tikora-academy-v59-rebrand`.
 
-## What was NOT done (and why)
+## What remains intentionally unchanged
 
 - **No runtime file renamed, no content rewritten** (only the SW cache-name
   bump). Monkey-patch modules were left intact \u2014 collapsing them risks silent

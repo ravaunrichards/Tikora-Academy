@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Visual Arts Academy expansion.
+/* Tikora Academy — Visual Arts Academy expansion.
    Adds genuinely-missing Visual Arts-category courses grounded in the EMC
    School of Visual Arts handbook (real programmes: BFA Painting, Sculpture,
    Ceramics, Textile & Fibre Arts, Photography, Jewellery, Art Education) and
@@ -211,7 +211,7 @@
 
     COURSES[id]={
       name:name, cat:CAT, level:level, lvlLabel:lvlLabel, icon:icon, price:'Free',
-      cert:'CHCN Certificate', certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      cert:'CHCN Certificate', certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:desc, unitCount:units.length+1, totalHours:'Self-paced',
       prerequisites:(level>=3?'Solid grounding in visual-art fundamentals is recommended.':(level===2?'Basic art knowledge is helpful but not required.':'No prior experience required.')),
       outcomes:outcomes, projects:projects, sources:sources, modules:modules,

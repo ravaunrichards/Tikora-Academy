@@ -1,4 +1,4 @@
-/* Creator Hub — TikTok Creator: Beginner to Expert course
+/* Tikora Academy — TikTok Creator: Beginner to Expert course
    Curriculum based on TikTok's public creator/help/Creative Center materials and
    current platform concepts. It is educational guidance, not a TikTok certification. */
 (function(){
@@ -35,7 +35,7 @@
   lessons.push({title:'FINAL ASSESSMENT',lessons:[{title:'TikTok Creator — Beginner to Expert Final Assessment',type:'quiz',questions:15,duration:'20 min',isFinal:true}]});
   window.NEW_COURSES=window.NEW_COURSES||{};
   window.NEW_COURSES['tiktok-creator-beginner-to-expert']={
-    name:'TikTok Creator — Beginner to Expert',cat:'Digital Media & Creator Skills',level:1,lvlLabel:'Beginner → Expert',icon:'🎬',price:'Free',cert:'CHCN-TT',certFull:'Creator Hub Certificate — TikTok Creator: Beginner to Expert',
+    name:'TikTok Creator — Beginner to Expert',cat:'Digital Media & Creator Skills',level:1,lvlLabel:'Beginner → Expert',icon:'🎬',price:'Free',cert:'CHCN-TT',certFull:'Tikora Academy Certificate — TikTok Creator: Beginner to Expert',
     desc:'A practical creator programme covering TikTok account foundations, content planning, filming, editing, search discovery, analytics, community, LIVE, professional practice, monetization concepts and advanced creator strategy. Platform features and eligibility can change by region and account.',unitCount:40,totalHours:120,modules:lessons,
     meta:{cat:'Digital Media & Creator Skills',lvlLabel:'Beginner → Expert'}
   };

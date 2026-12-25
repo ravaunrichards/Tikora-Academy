@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — CONVERSATIONAL ASSISTANT + EXTENDED COMMANDS
+ * Tikora Academy — CONVERSATIONAL ASSISTANT + EXTENDED COMMANDS
  * Extends CHCN.Commands (built by global-commands.js). Loaded LAST so the
  * natural-conversation catch-all only runs after every specific command misses.
  * Every action is REAL — no fake confirmations, honest failure reporting.
@@ -47,8 +47,6 @@
   R(['show my courses', 'open my courses', 'view courses', 'course list', 'browse courses', 'lessons', 'classes'], function () { go('courses'); say('Here are your courses.'); }, 'Open your courses');
   R(['open my account', 'my profile', 'show my profile', 'view my account', 'account settings'], function () { go('account'); say('Opening your account.'); }, 'Open your account');
   R(['show the map', 'open the map', 'navigation', 'gps', 'directions'], function () { go('map'); say('Opening the map.'); }, 'Open the map');
-  R(['make a payment', 'pay now', 'open billing', 'billing', 'checkout'], function () { go('payment'); say('Opening payments.'); }, 'Open payments');
-  R(['i want to donate', 'give a donation', 'support the network', 'contribute'], function () { go('payment'); var d = doc.getElementById('donateSection'); if (d) d.scrollIntoView({ behavior: 'smooth' }); say('Opening donations.'); }, 'Open donations');
   R(['tell me about you', 'about the network', 'who are you guys', 'company info'], function () { go('about'); say('Opening about us.'); }, 'About the network');
   R(['get in touch', 'reach support', 'help me contact', 'support', 'contact page'], function () { go('contact'); say('Opening contact.'); }, 'Contact page');
   R(['sign me out', 'log me out', 'log out', 'sign out'], function () { if (has('handleSignOut')) { global.handleSignOut(); say('You are signed out.'); } else { say('I could not find the sign-out option here.'); } }, 'Sign out');
@@ -143,9 +141,9 @@
    * 9. ASSISTANT IDENTITY + HELP.
    * ===================================================================== */
   R([/^(?:call yourself|change your name to|your name is|i(?:'| wi)ll call you|rename yourself to)\s+(.+)/], function (t, m) { setName(m[1]); }, 'Rename the assistant');
-  R(['what\u2019s your name', 'whats your name', 'what is your name', 'who are you'], function () { say('I\u2019m ' + aName() + ', your Creator Hub voice assistant. I can navigate the app, open your courses, do maths, convert units, tell the time, search the web and just chat.'); }, 'Assistant name');
+  R(['what\u2019s your name', 'whats your name', 'what is your name', 'who are you'], function () { say('I\u2019m ' + aName() + ', your Tikora Academy voice assistant. I can navigate the app, open your courses, do maths, convert units, tell the time, search the web and just chat.'); }, 'Assistant name');
   R(['help', 'what can you do', 'what can i say', 'commands', 'list commands', 'help me'], function () {
-    say(aName() + ' can help you get around and get things done. Try: open my courses, make a payment, show the map, open Google Earth, what is fifteen percent of two hundred, convert ten miles to kilometers, what time is it, search YouTube for gospel music, dark mode, or read this page. You can also just talk to me. Say stop listening to turn me off.');
+    say(aName() + ' can help you get around and get things done. Try: open my courses, show the map, open Google Earth, calculate a percentage, convert a measurement, change display settings, or read this page. You can also just talk to me. Say stop listening to turn me off.');
   }, 'Help / what can you do');
 
   /* ===================================================================== *
@@ -165,7 +163,7 @@
     if (/how are you|how'?s it going|how do you feel|you good/.test(t)) { say(pick(['I\u2019m doing great and ready to help. What do you need?', 'All good here! What can I do for you?'])); return true; }
     if (/thank(s| you)|appreciate it|much obliged/.test(t)) { say(pick(['You\u2019re welcome!', 'Anytime!', 'Happy to help.'])); return true; }
     if (/good (night|bye)|see you|goodbye|later/.test(t)) { say(pick(['Talk soon!', 'Goodbye for now.'])); return true; }
-    if (/who (made|created|built) you|who'?s your (maker|creator)|who owns you/.test(t)) { say('I\u2019m ' + n + ', the voice assistant built into Creator Hub Creator Network, founded by Ravaun Richards.'); return true; }
+    if (/who (made|created|built) you|who'?s your (maker|creator)|who owns you/.test(t)) { say('I\u2019m ' + n + ', the voice assistant built into Tikora Academy.'); return true; }
     if (/what are you|are you (a robot|human|real|ai)/.test(t)) { say('I\u2019m ' + n + ', an in-app voice assistant. Not human — but I\u2019m here to help you use the app hands-free.'); return true; }
     if (/tell me a joke|make me laugh|say something funny/.test(t)) { say(pick(['Why did the developer go broke? Because they used up all their cache.', 'I would tell you a UDP joke, but you might not get it.'])); return true; }
     if (/i love you|you'?re (awesome|great|the best|amazing)/.test(t)) { say('That\u2019s kind of you — I\u2019m glad I can help!'); return true; }

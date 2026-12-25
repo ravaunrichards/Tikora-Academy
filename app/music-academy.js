@@ -1,4 +1,4 @@
-/* Creator Hub Creator Network — Music Academy expansion.
+/* Tikora Academy — Music Academy expansion.
    Adds the genuinely-missing Music-category courses (Foundations theory ladder,
    Jamaican & Caribbean pathway, Composition, Audio Engineering, Music Education)
    into the SAME course engine the existing academic music courses use
@@ -408,7 +408,7 @@
 
     COURSES[id]={
       name:name, cat:'Music', level:level, lvlLabel:lvlLabel, icon:icon, price:'Free',
-      cert:'CHCN Certificate', certFull:'Creator Hub Creator Network Certificate of Completion \u2014 '+name,
+      cert:'CHCN Certificate', certFull:'Tikora Academy Certificate of Completion \u2014 '+name,
       desc:desc, unitCount:units.length+1, totalHours:'Self-paced',
       prerequisites:(level>=3?'Solid grounding in music fundamentals is recommended.':(level===2?'Basic music knowledge is helpful but not required.':'No prior experience required.')),
       outcomes:outcomes, projects:projects, sources:sources, modules:modules,

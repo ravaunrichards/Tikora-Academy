@@ -1,4 +1,4 @@
-/* Creator Hub reliability + truthfulness patch.
+/* Tikora Academy reliability + truthfulness patch.
    Keeps the site interactive and removes demo/fake claims without rewriting the DOM. */
 (function(){
   function zeroStats(){
@@ -10,7 +10,7 @@
     var grid=document.getElementById('coursesGrid');
     if(!grid || !grid.parentNode) return;
     var n=document.createElement('div'); n.id='catalogTrustNote'; n.className='academic-note';
-    n.innerHTML='<strong>Course accuracy note:</strong> Creator Hub courses are educational programmes. A Creator Hub completion certificate is an internal certificate of completion unless a specific external accrediting body is named on the course page. Academic foundation courses are not represented as degrees or as the official curriculum of every college worldwide.';
+    n.innerHTML='<strong>Course accuracy note:</strong> Tikora Academy courses are educational programmes. A Tikora Academy completion certificate is an internal certificate of completion unless a specific external accrediting body is named on the course page. Academic foundation courses are not represented as degrees or as the official curriculum of every college worldwide.';
     grid.parentNode.insertBefore(n,grid);
   }
   function addFoundationalFilter(){
@@ -38,7 +38,7 @@
     var message=(document.getElementById('contactMessage')||{}).value||'';
     if(!name||!email||!message){showToast('Please complete your name, email and message.',true);return;}
     var body='Name: '+name+'\nEmail: '+email+'\n\n'+message;
-    window.location.href='mailto:info.creatorhubcreatornetwork@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.location.href='mailto:CreatorHubCreatorNetwork@Gmail.Com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     showToast('Opening your email app to send the enquiry.');
   };
 
@@ -49,7 +49,7 @@
     var email=(document.getElementById('enquiry-email')||{}).value||'';
     var message=(document.getElementById('enquiry-message')||{}).value||'';
     if(!name||!email||!message){showToast('Please complete all enquiry fields.',true);return;}
-    window.location.href='mailto:info.creatorhubcreatornetwork@gmail.com?subject='+encodeURIComponent('Creator Hub enquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+    window.location.href='mailto:CreatorHubCreatorNetwork@Gmail.Com?subject='+encodeURIComponent('Tikora Academy enquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
     closeModal('contactModal');
     showToast('Opening your email app to send the enquiry.');
   };
@@ -88,7 +88,7 @@
     var time=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
     body.innerHTML += '<div class="chat-msg sent"><div class="chat-bubble">'+escapeHtml(msg)+'</div><div class="chat-time">'+time+'</div></div>';
     input.value=''; body.scrollTop=body.scrollHeight;
-    var mailto='mailto:info.creatorhubcreatornetwork@gmail.com?subject='+encodeURIComponent('Creator Hub message from '+fromName)+'&body='+encodeURIComponent('From: '+fromName+' ('+fromEmail+')\n\n'+msg);
+    var mailto='mailto:CreatorHubCreatorNetwork@Gmail.Com?subject='+encodeURIComponent('Tikora Academy message from '+fromName)+'&body='+encodeURIComponent('From: '+fromName+' ('+fromEmail+')\n\n'+msg);
     setTimeout(function(){try{window.location.href=mailto;}catch(err){};showToast('Opening your email app to send the message.');},150);
   };
 })();

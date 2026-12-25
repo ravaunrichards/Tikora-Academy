@@ -1,4 +1,4 @@
-# CHCN — Known Issues & Honest Limitations
+# Tikora Academy — Known Issues & Honest Limitations
 
 Severity: HIGH (fix before real users), MED, LOW.
 
@@ -8,7 +8,7 @@ Severity: HIGH (fix before real users), MED, LOW.
   a password hash. On a real backend, delegate to Supabase Auth / bcrypt/argon2.
   Client-side hashing is not a security control at all.
 - **HIGH — All authority is client-side.** Roles, pass/fail, certificate
-  issuance and "isFounder" checks live in the browser and are trivially
+  issuance and "admin role" checks live in the browser and are trivially
   forgeable via devtools/localStorage. Hiding admin buttons is **not** security.
   Server-authoritative checks require the proposed backend.
 - **MED — No transport security assumptions.** Being a static PWA, it must be
@@ -32,13 +32,14 @@ Severity: HIGH (fix before real users), MED, LOW.
 - **MED — Monkey-patch load order is fragile.** ~72 JS files load sequentially;
   several patch earlier modules. Reordering or bundling naively will break
   behaviour. No automated guard exists for load order (only JS parse check).
-- **LOW — Payment + some voice/doc features are UI-only / browser-dependent.**
+- **LOW — Voice, document, map, and media features remain browser/device-dependent.**
+- **INFO — Payment features are intentionally removed in this release. PayPal is not configured, and no banking details or payment credentials are included in the application.
 
 ## Service worker asset list
 - **LOW — 13 precache entries reference files that were never shipped**
   (9 `voices/*.wav`, `course-audit-report.json`, `COURSE_AUDIT_REPORT.md`,
   `CURRICULUM-SOURCES.md`, `UPDATE-README.md`). These were already absent in the
-  upload (not caused by the v58 reorganization). The resilient install `.catch()`es
+  upload (not caused by the Tikora Academy rebrand). The resilient install `.catch()`es
   each add, so a missing file never aborts precaching; the only visible effect is
   a console warning. Fix later by shipping the assets or trimming the list.
 

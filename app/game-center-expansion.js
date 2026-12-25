@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub – Game Center EXPANSION (game-center-expansion.js)
+ * Tikora Academy – Game Center EXPANSION (game-center-expansion.js)
  * -----------------------------------------------------------------------------
  * Adds a batch of ORIGINAL, fully-offline, genuinely-playable games on top of
  * the existing Game Center (game-center.js + game-center-plus.js). All names,

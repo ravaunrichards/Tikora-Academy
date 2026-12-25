@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — BLOOD-TYPE GENETICS ENGINE
+ * Tikora Academy — BLOOD-TYPE GENETICS ENGINE
  * -----------------------------------------------------------------------------
  * Pure, deterministic ABO + Rh inheritance logic (spec sections 70–72).
  * No DOM, no globals with side effects — safe to unit-test under Node.

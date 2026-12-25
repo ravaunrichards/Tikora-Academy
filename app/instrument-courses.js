@@ -1,4 +1,4 @@
-/* Creator Hub — Instrument Course Catalogue */
+/* Tikora Academy — Instrument Course Catalogue */
 (function(){
   const instruments = [
     ['🎸','Guitar','Strings','Beginner to Advanced','Acoustic/electric technique, chords, scales, rhythm, fingerstyle, lead playing, accompaniment and performance.'],

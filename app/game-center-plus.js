@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub — Game Center Plus (game-center-plus.js)
+ * Tikora Academy — Game Center Plus (game-center-plus.js)
  * -----------------------------------------------------------------------------
  * Adds, on top of the existing Game Center (game-center.js):
  *   1. A categorised game lobby with a WORKING filter (All / Action / Arcade /

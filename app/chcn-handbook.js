@@ -1,4 +1,4 @@
-/* ===== Creator Hub Creator Network — Handbook Navigation System (v52) =====
+/* ===== Tikora Academy — Handbook Navigation System (v52) =====
    Full handbook layer: data-driven per-course + master handbooks, a persistent
    draggable floating navigation button, a quick-nav drawer (search, categories,
    recent, bookmarks, notes, continue reading), and in-reader navigation (TOC,
@@ -53,7 +53,7 @@
     var h='';
     h+='<h2>CHCN Handbook \u2014 '+esc(c.name)+'</h2>';
     h+='<p class="hb-meta"><strong>Category:</strong> '+esc(cat)+' &nbsp;|&nbsp; <strong>Level:</strong> '+esc(level)+' &nbsp;|&nbsp; <strong>Estimated study:</strong> '+esc(duration(c))+'</p>';
-    h+='<h3>Overview</h3><p>'+esc(c.desc||('A structured Creator Hub Creator Network programme in '+c.name+'.'))+'</p>';
+    h+='<h3>Overview</h3><p>'+esc(c.desc||('A structured Tikora Academy programme in '+c.name+'.'))+'</p>';
     h+='<h3>Description &amp; Purpose</h3><p>This handbook is the reference for the CHCN <strong>'+esc(c.name)+'</strong> programme. Its purpose is to describe what the course covers, how it is assessed and what is required for completion. CHCN presents independent educational material and does not claim external accreditation, a degree, or affiliation with any named institution unless separately verified.</p>';
     h+='<h3>Intended Learners</h3><p>Learners who want structured, assessed training in '+esc(cat)+' at the '+esc(level)+' level.</p>';
     h+='<h3>Prerequisites</h3><p>'+esc(c.prerequisites||'No formal prerequisite; a basic command of English and numeracy is recommended.')+'</p>';
@@ -101,7 +101,7 @@
     var cats={};ids.forEach(function(id){var cat=courses[id].cat||'General';(cats[cat]=cats[cat]||[]).push(id);});
     var totalQ=0;ids.forEach(function(id){totalQ+=quizzes(courses[id]).length;});
     var h='';
-    h+='<h2>Creator Hub Creator Network \u2014 Master Academic &amp; Learning Handbook</h2>';
+    h+='<h2>Tikora Academy \u2014 Master Academic &amp; Learning Handbook</h2>';
     h+='<p>How learning, assessment and certification work across the whole CHCN platform. CHCN is an independent learning platform and does not claim external accreditation unless separately verified. Use the floating \ud83d\udcd8 button or the cards below to open any course handbook \u2014 you do not need to close this one.</p>';
     h+='<h3>Directory \u2014 Course Categories</h3><div class="hb-cards">';
     Object.keys(cats).sort().forEach(function(cat){h+='<a class="hb-card" data-cat="'+esc(cat)+'"><strong>'+esc(cat)+'</strong><span class="hb-dim">'+cats[cat].length+' handbook(s)</span></a>';});

@@ -1,5 +1,5 @@
 /* =============================================================================
- * Creator Hub Creator Network — Life & Tools calculation engines
+ * Tikora Academy — Life & Tools calculation engines
  * -----------------------------------------------------------------------------
  * Pure & deterministic; no DOM. Node-testable. Powers the utility hub.
  * ========================================================================== */

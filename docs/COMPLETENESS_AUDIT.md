@@ -6,7 +6,7 @@ commands. Every status below is backed by a command that was actually run.
 
 ## 1. Project identified
 
-- **Creator Hub Creator Network (CHCN)** \u2014 a client-side TVET education PWA.
+- **Tikora Academy (CHCN)** \u2014 a client-side TVET education PWA.
 - Stack: vanilla JS (no bundler), service-worker offline cache, `localStorage`
   persistence, Leaflet maps, Three.js 3D lab; Node-only build/test tooling; a
   **designed (not deployed)** Supabase/PostgreSQL backend under `database/`.

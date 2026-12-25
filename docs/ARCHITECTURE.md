@@ -2,7 +2,7 @@
 
 ## What this project is
 
-Creator Hub Creator Network (CHCN) is a **client-side Progressive Web App (PWA)**
+Tikora Academy is a **client-side Progressive Web App (PWA)**
 for technical & vocational education and training (TVET). It runs entirely in
 the browser: no server process ships with the app. Persistence is the browser's
 `localStorage`; offline support is a service worker.
@@ -41,7 +41,7 @@ index.html  ->  loads ~72 plain <script> files in a FIXED ORDER  ->  app boots
 | Games | `game-center.js`, `game-center-plus.js`, `game-center-expansion.js`, `chcn-game-upgrade.js` | Game center features |
 | 3D lab | `chcn-3d-lab.js` | Three.js fire-safety P.A.S.S. simulation with accessible fallback |
 | Life/creator tools | `chcn-*` family (calc, cycle, period, family-center, genetics, bloodtype, handbook, docstudio, office-viewer, resume-photo, idprofile\u2026) | Standalone utilities self-registering pages |
-| Platform services | `global-services.js`, `global-voice.js`, `global-commands.js`, `global-ui.js`, `global-payment.js`, `voice-accessibility.js` | Voice, commands, UI, payment (UI-only) |
+| Platform services | `global-services.js`, `global-voice.js`, `global-commands.js`, `global-ui.js`, `voice-accessibility.js` | Shared settings, voice, commands, display, and accessibility |
 | Maps | `leaflet.js`, `leaflet.css`, `images/marker-*` | Offline-capable Leaflet map |
 
 ## Data model (verified via Node)
@@ -63,6 +63,10 @@ These never touch the runtime at load time; they generate derived artefacts:
   with the shipped app.
 - `grading.js` is the executable specification of the pass/gating rule shared
   with the unit tests.
+
+## Payment boundary
+
+The previous bank-transfer instructions, donation flow, receipt uploads, and payment page have been removed. PayPal is not configured or active. Any future card-processing integration must use a server-verified provider flow; card data must never be collected or stored by this client-side PWA.
 
 ## Designed backend (`database/`, NOT deployed)
 
