@@ -1,0 +1,373 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-cosmetology-level-2",
+  "title": "Cosmetology — Level 2",
+  "category": "Beauty & Wellness",
+  "subject": "Beauty & Wellness",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "💅",
+  "description": "This qualification offers trainees the opportunity to demonstrate the knowledge, skills and attitudes needed to effectively function as a Cosmetologist in the Beauty service industry.",
+  "learningOutcomes": [
+    "Provide manicure and pedicure services",
+    "Maintain a safe, clean and efficient work environment",
+    "Plan and organize work",
+    "Deliver quality service to customers",
+    "Prepare clients for salon service",
+    "Perform temporary hair colour services"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Cosmetology — Level 2",
+  "unitCount": 41,
+  "totalHours": 1095,
+  "moduleCount": 8,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Cosmetology — Level 2",
+    "cat": "Beauty & Wellness",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "💅",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Cosmetology — Level 2",
+    "desc": "This qualification offers trainees the opportunity to demonstrate the knowledge, skills and attitudes needed to effectively function as a Cosmetologist in the Beauty service industry.",
+    "unitCount": 41,
+    "totalHours": 1095,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform basic mathematical computations",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Provide manicure and pedicure services",
+            "type": "lesson",
+            "duration": "50 hrs"
+          },
+          {
+            "title": "Perform interactive workplace communication",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Maintain a safe, clean and efficient work environment",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Plan and organize work",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Deliver quality service to customers",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Prepare clients for salon service",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Perform temporary hair colour services",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform wet hair styling and roller placement",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform shampooing and conditioning service",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform basic hair and scalp treatments",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Manage self against risks related to hiv and aids in the work place",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Carry out data entry and retrieval procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Apply nail enhancement",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Merchandise beauty care and related products",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Apply nail art",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide lash and brow treatment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide temporary epilation and bleaching treatments",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Demonstrate retail beauty care products",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Design and apply facial make-up",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Receive and direct clients",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Schedule and check out clients",
+            "type": "lesson",
+            "duration": "10 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform hair shaping",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Conduct financial transactions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform stock control procedures",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Consult with clients and diagnose hair and scalp conditions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform semi-permanent hair colour services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Design and apply hair extensions",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Maintain wigs and hair pieces",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform thermal straightening, curling and waving",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Perform chemical straightening services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform permanent wave services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Perform hair braiding services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide permanent hair colour services",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform hair styling services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Perform hair and scalp treatments",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Apply the basic principles of hair dressing science",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Maintain customer relations",
+            "type": "lesson",
+            "duration": "20 hrs"
+          },
+          {
+            "title": "Provide specialist hair styling services",
+            "type": "lesson",
+            "duration": "40 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Cosmetology — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Provide manicure and pedicure services",
+      "Maintain a safe, clean and efficient work environment",
+      "Plan and organize work",
+      "Deliver quality service to customers",
+      "Prepare clients for salon service",
+      "Perform temporary hair colour services"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
