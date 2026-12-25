@@ -45,11 +45,12 @@
     function take(s){var n=nav.querySelector(s);if(n){n.remove();linkIcon(n);}return n;}
     var home=take('[data-page="index"]'),about=take('[data-page="about"]'),contact=take('[data-page="contact"]'),map=take('[data-page="map"]');
     var courses=take('[data-page="courses"]'),classes=take('[data-page="classrooms"]'),resources=take('[data-page="tiktok"]');
+    var lifeTools=take('.nav-link[data-page="lifetools"]');
     var account=take('.nav-link-account'),settings=take('.ta-settings-entry'),signin=take('.nav-btn-signin'),signout=take('.nav-btn-signout');
     nav.replaceChildren();
     nav.appendChild(group(nav,'Explore','institution','ta-nav-group-explore',[home,about,contact,map]));
     nav.appendChild(group(nav,'Learning','book','ta-nav-group-learning',[courses,classes]));
-    nav.appendChild(group(nav,'Resources','resources','ta-nav-group-resources',[resources]));
+    nav.appendChild(group(nav,'Resources','resources','ta-nav-group-resources',[resources,lifeTools]));
     var accountGroup=group(nav,'My Account','profile','ta-nav-group-account',[account].concat(accountItems()));
     accountGroup.style.display='none';nav.appendChild(accountGroup);
     if(settings)nav.appendChild(settings);if(signin)nav.appendChild(signin);if(signout)nav.appendChild(signout);
