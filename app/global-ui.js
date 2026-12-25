@@ -136,6 +136,25 @@
       '<p class="chcn-set-note">All changes save instantly and persist across pages and app restarts.</p>'
     ].join('');
     wireSettings();
+    loadPrivacyFromTIKORA();
+  }
+
+  function loadPrivacyFromTIKORA() {
+    var bridge = global.TikoraAcademyBridge;
+    if (!bridge || !bridge.isAuthenticated || !bridge.isAuthenticated() || !bridge.classroom) return;
+    bridge.classroom('preferences-get').then(function (result) {
+      var p = result.preferences || {};
+      var mapping = { profile_public: 'set_privacy_profile_public', show_progress: 'set_privacy_show_progress', allow_messages: 'set_privacy_allow_messages' };
+      Object.keys(mapping).forEach(function (key) {
+        var control = el(mapping[key]);
+        if (control && typeof p[key] === 'boolean') control.checked = p[key];
+      });
+      var status = el('taPrivacyStatus');
+      if (status) status.textContent = 'Privacy preferences are synced with your TIKORA account.';
+    }).catch(function () {
+      var status = el('taPrivacyStatus');
+      if (status) status.textContent = 'Could not sync privacy preferences. Local settings remain available.';
+    });
   }
 
   function wireSettings() {
