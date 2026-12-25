@@ -12,6 +12,11 @@
     notify('The TIKORA identity bridge could not load. Refresh Academy.', true);
     return;
   }
+  if (!bridge.isEmbedded()) {
+    document.documentElement.classList.add('ta-platform-required');
+    document.body.innerHTML = '<main style="max-width:680px;margin:12vh auto;padding:32px 24px;font:16px/1.6 system-ui;text-align:center"><h1>Tikora Academy is part of TIKORA</h1><p>Academy is available inside your TIKORA account. Open TIKORA and choose Academy from the main menu. Separate Academy sign-in and standalone access are disabled.</p><a href="https://tikora-main.onrender.com/" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#635bff;color:white;text-decoration:none;font-weight:700">Open TIKORA</a></main>';
+    return;
+  }
   if (bridge.isEmbedded()) {
   window.getUser = function () {
     if (!bridge.isAuthenticated()) return null;
