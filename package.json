@@ -1,6 +1,6 @@
 {
   "name": "tikora-academy",
-  "version": "59.1.0",
+  "version": "59.2.0",
   "private": true,
   "description": "Tikora Academy standalone TVET PWA with TIKORA shared-provider integration and per-course curriculum directories.",
   "license": "UNLICENSED",
