@@ -1,0 +1,491 @@
+{
+  "schema": "tikora-academy.course/v1",
+  "courseId": "nc-hospitality-villa-properties-services-level-2",
+  "title": "Hospitality Villa / Properties Services — Level 2",
+  "category": "Hospitality",
+  "subject": "Hospitality",
+  "level": 2,
+  "levelLabel": "Intermediate",
+  "icon": "🏨",
+  "description": "This qualification offers trainees the opportunity to demonstrate the knowledge, skills and attitudes needed to effectively function in the hospitality industry.",
+  "learningOutcomes": [
+    "Operate in a culturally diverse work environment",
+    "Comply with work, health, safety and security procedures",
+    "Use mobile it devices",
+    "Participate in online networks and social media",
+    "Perform basic computer applications",
+    "Organize, prepare and present simple dishes"
+  ],
+  "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+  "awardingBody": null,
+  "qualificationFramework": null,
+  "accreditationStatus": "UNVERIFIED",
+  "certificateLabel": "Tikora Academy Level 2",
+  "certificateFull": "Certificate of Competence — Hospitality Villa / Properties Services — Level 2",
+  "unitCount": 58,
+  "totalHours": 3690,
+  "moduleCount": 11,
+  "quizBankQuestionCount": 31,
+  "sources": [
+    [
+      "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+      "https://www.heart-nsta.org/"
+    ],
+    [
+      "O*NET OnLine — Occupational information & work activities",
+      "https://www.onetonline.org/"
+    ]
+  ],
+  "version": "1.0",
+  "reviewDate": null,
+  "owner": "Tikora Academy Academic Team",
+  "assignedInstructors": [],
+  "publicationStatus": "published",
+  "contentVerificationStatus": "PENDING_SME_REVIEW",
+  "curriculum": {
+    "name": "Hospitality Villa / Properties Services — Level 2",
+    "cat": "Hospitality",
+    "level": 2,
+    "lvlLabel": "Intermediate",
+    "icon": "🏨",
+    "price": "Free",
+    "cert": "Tikora Academy Level 2",
+    "certFull": "Certificate of Competence — Hospitality Villa / Properties Services — Level 2",
+    "desc": "This qualification offers trainees the opportunity to demonstrate the knowledge, skills and attitudes needed to effectively function in the hospitality industry.",
+    "unitCount": 58,
+    "totalHours": 3690,
+    "modules": [
+      {
+        "title": "Module 1: Competency Units",
+        "lessons": [
+          {
+            "title": "Operate in a culturally diverse work environment",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Comply with work, health, safety and security procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Use mobile it devices",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Participate in online networks and social media",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Perform basic computer applications",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Organize, prepare and present simple dishes",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 1 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 2: Competency Units",
+        "lessons": [
+          {
+            "title": "Clean kitchen premises and equipment",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare dishes using basic methods of cookery",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare and present appetizers and salads",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare and present sandwiches",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare and cook poultry dishes",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare and cook meat and seafood",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 2 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 3: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare vegetables, fruits, eggs and farinaceous dishes",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare stocks, sauces and soups",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Use knives for basic task in the kitchen environment",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Work with colleagues and customers",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop and update hospitality industry/job knowledge",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide food and beverage service",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 3 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 4: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare and serve non- alcoholic beverages",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide bell services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Develop and apply conversational skills in a foreign language",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Carry out rooming procedures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Receive and store stock",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Respond to guest related complaints and requests",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 4 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 5: Competency Units",
+        "lessons": [
+          {
+            "title": "Clean floors, walls, furniture and furnishings",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Prepare guests rooms",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Provide laundry service",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Prepare offices",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Clean and maintain soft floors and furnishings",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Clean public areas",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 5 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 6: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop and apply principles of professional codes of conduct and ethics",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply knowledge of team jamaica requirements in the workplace",
+            "type": "lesson",
+            "duration": "120 hrs"
+          },
+          {
+            "title": "Manage personal stress in the workplace",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Craft personal entrepreneurial strategy",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Plan and apply time management strategies",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply language and communication skills",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 6 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 7: Competency Units",
+        "lessons": [
+          {
+            "title": "Perform mathematical computation",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Comply with the occupational health and safety, security and hygiene practices",
+            "type": "lesson",
+            "duration": "45 hrs"
+          },
+          {
+            "title": "Use strategies to identify job opportunities",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Enhance self-management skills for work",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Respond to familiar workplace problems",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Apply the principles of customer service",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 7 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 8: Competency Units",
+        "lessons": [
+          {
+            "title": "Develop an understanding of business operations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Comply with the relevant legislative and regulatory requirements in hospitality",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Receive and process reservations",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Provide accommodation reception services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Facilitate access to external services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Maintain guests’ accounts",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Module 8 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 9: Competency Units",
+        "lessons": [
+          {
+            "title": "Provide customized guests services",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Prepare customer accounts and deal with departures",
+            "type": "lesson",
+            "duration": "30 hrs"
+          },
+          {
+            "title": "Promote and up-sell products and services",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Process cash and non-cash transactions",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Repair and recycle linen",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Provide linen room services",
+            "type": "lesson",
+            "duration": "105 hrs"
+          },
+          {
+            "title": "Module 9 Quiz",
+            "type": "quiz",
+            "questions": 6,
+            "duration": "6 min"
+          }
+        ]
+      },
+      {
+        "title": "Module 10: Competency Units",
+        "lessons": [
+          {
+            "title": "Prepare and produce pastries",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Prepare and produce cakes and puddings products",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Prepare and produce yeast goods",
+            "type": "lesson",
+            "duration": "150 hrs"
+          },
+          {
+            "title": "Prepare and present desserts",
+            "type": "lesson",
+            "duration": "60 hrs"
+          },
+          {
+            "title": "Module 10 Quiz",
+            "type": "quiz",
+            "questions": 5,
+            "duration": "5 min"
+          }
+        ]
+      },
+      {
+        "title": "FINAL ASSESSMENT",
+        "lessons": [
+          {
+            "title": "Hospitality Villa / Properties Services — Level 2 — Final Assessment",
+            "type": "quiz",
+            "questions": 40,
+            "duration": "40 min",
+            "isFinal": true
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      "Operate in a culturally diverse work environment",
+      "Comply with work, health, safety and security procedures",
+      "Use mobile it devices",
+      "Participate in online networks and social media",
+      "Perform basic computer applications",
+      "Organize, prepare and present simple dishes"
+    ],
+    "prerequisites": "No formal prerequisite; a basic command of English and numeracy is recommended.",
+    "sources": [
+      [
+        "HEART/NSTA Trust — National Vocational Qualifications of Jamaica (NVQ-J)",
+        "https://www.heart-nsta.org/"
+      ],
+      [
+        "O*NET OnLine — Occupational information & work activities",
+        "https://www.onetonline.org/"
+      ]
+    ]
+  }
+}
