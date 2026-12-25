@@ -2,7 +2,7 @@ window.CHCN_BRAND = 'Tikora Academy';
 /* Tikora Academy — core application logic */
 
 // ===== NAVIGATION =====
-const pages = ['index','courses','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
+const pages = ['index','courses','classrooms','about','contact','account','course-level1','course-assessment','course-senior','course-junior','course-driver-beginner','course-driver-intermediate','course-driver-advanced','course-view','map','music','lesson','quiz','tiktok'];
 window.pages = pages;
 
 function navigate(page) {
@@ -26,6 +26,7 @@ function navigate(page) {
     }
   }
   if (page === 'account') loadAccountData();
+  if (page === 'classrooms' && typeof globalThis.refreshAcademyClasses === 'function') globalThis.refreshAcademyClasses();
   if (page === 'map') initMap();
   if (page === 'tiktok' && typeof renderTikTokServices === 'function') renderTikTokServices();
 }
@@ -46,6 +47,20 @@ document.addEventListener('click', e => {
   }
 });
 
+
+function closeAllOverlays() {
+  document.querySelectorAll('.modal-overlay.active').forEach(function (modal) {
+    modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.chcn-settings-overlay.open, .chcn-dock-panel.open, #chcnHubMenu.open, .dropdown-menu.open').forEach(function (panel) {
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.navbar nav.open').forEach(function (nav) { nav.classList.remove('open'); });
+  document.body.style.overflow = '';
+}
+window.closeAllOverlays = closeAllOverlays;
+document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeAllOverlays(); }, true);
+
 // ===== TOAST =====
 function showToast(msg, isError) {
   const t = document.getElementById('toast');
@@ -57,9 +72,33 @@ function showToast(msg, isError) {
 
 // ===== AUTH =====
 function getUser() {
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isAuthenticated && bridge.isAuthenticated()) {
+    const identity = bridge.getUser ? bridge.getUser() : {};
+    const id = identity && identity.id;
+    let saved = null;
+    try { saved = id ? JSON.parse(localStorage.getItem('chcn_tikora_profile_' + id) || 'null') : null; } catch { saved = null; }
+    return Object.assign({ id: id || '', name: identity.name || identity.email || 'Tikora learner', email: identity.email || '', source: 'tikora' }, saved || {}, {
+      id: id || (saved && saved.id) || '',
+      name: identity.name || (saved && saved.name) || 'Tikora learner',
+      email: identity.email || (saved && saved.email) || '',
+      source: 'tikora'
+    });
+  }
   try { return JSON.parse(localStorage.getItem('chcn_user')); } catch { return null; }
 }
-function setUser(u) { localStorage.setItem('chcn_user', JSON.stringify(u)); updateAuthUI(); }
+function setUser(u) {
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isAuthenticated && bridge.isAuthenticated()) {
+    const identity = bridge.getUser ? bridge.getUser() : {};
+    const safeProfile = Object.assign({}, u || {}, { id: identity.id || (u && u.id), name: identity.name || (u && u.name), email: identity.email || (u && u.email), source: 'tikora' });
+    delete safeProfile.password;
+    if (identity.id) localStorage.setItem('chcn_tikora_profile_' + identity.id, JSON.stringify(safeProfile));
+  } else {
+    localStorage.setItem('chcn_user', JSON.stringify(u));
+  }
+  updateAuthUI();
+}
 
 // ===== ACCOUNT REGISTRY =====
 // chcn_accounts stores all registered accounts keyed by email.
@@ -145,25 +184,32 @@ function setCertificates(arr) { localStorage.setItem('chcn_certs', JSON.stringif
 
 function updateAuthUI() {
   const u = getUser();
+  const bridge = window.TikoraAcademyBridge;
+  const usingTikoraSession = Boolean(bridge && bridge.isAuthenticated && bridge.isAuthenticated());
+  const embeddedInTikora = Boolean(bridge && bridge.isEmbedded && bridge.isEmbedded());
   const signinBtn = document.querySelector('.nav-btn-signin');
   const signoutBtn = document.querySelector('.nav-btn-signout');
   const accountLink = document.querySelector('.nav-link-account');
+  document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
   if (u) {
-    signinBtn.style.display = 'none';
-    signoutBtn.style.display = 'inline-block';
-    accountLink.style.display = 'inline-block';
+    if (signinBtn) signinBtn.style.display = 'none';
+    if (signoutBtn) signoutBtn.style.display = usingTikoraSession ? 'none' : 'inline-block';
+    if (accountLink) accountLink.style.display = 'inline-block';
     if (document.getElementById('accountAvatar')) document.getElementById('accountAvatar').textContent = (u.name || 'U')[0].toUpperCase();
     if (document.getElementById('accountName')) document.getElementById('accountName').textContent = u.name || 'User';
     if (document.getElementById('accountEmail')) document.getElementById('accountEmail').textContent = u.email || '';
   } else {
-    signinBtn.style.display = 'inline-block';
-    signoutBtn.style.display = 'none';
-    accountLink.style.display = 'none';
+    if (signinBtn) signinBtn.style.display = embeddedInTikora ? 'none' : 'inline-block';
+    document.querySelectorAll('.nav-btn-signup').forEach(function (button) { button.style.display = embeddedInTikora ? 'none' : ''; });
+    if (signoutBtn) signoutBtn.style.display = 'none';
+    if (accountLink) accountLink.style.display = 'none';
   }
 }
 
 function handleSignIn(e) {
   e.preventDefault();
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isEmbedded && bridge.isEmbedded()) { showToast('Sign in through your TIKORA account to access Academy.', true); return; }
   const email = e.target.querySelector('input[type="email"]').value.trim().toLowerCase();
   const pass = e.target.querySelector('input[type="password"]').value;
   if (!email || !pass) { showToast('Please fill in all fields', true); return; }
@@ -189,6 +235,8 @@ function handleSignIn(e) {
 
 function handleSignUp(e) {
   e.preventDefault();
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isEmbedded && bridge.isEmbedded()) { showToast('Create your account in TIKORA first, then open Academy.', true); return; }
   const inputs = e.target.querySelectorAll('input');
   const name = inputs[0].value.trim();
   const email = inputs[1].value.trim().toLowerCase();
@@ -368,13 +416,15 @@ function saveProfile() {
   if (statusEl) u.status = statusEl.value;
   if (bgEl) u.headline = bgEl.value;
   if (bioEl) u.bio = bioEl.value;
+  const existingPrivacy = u.privacy || { public: true, showProgress: false, allowMessages: true };
   u.privacy = {
-    public: pubEl ? pubEl.checked : true,
-    showProgress: progEl ? progEl.checked : false,
-    allowMessages: msgEl ? msgEl.checked : true
+    public: pubEl ? pubEl.checked : existingPrivacy.public !== false,
+    showProgress: progEl ? progEl.checked : existingPrivacy.showProgress === true,
+    allowMessages: msgEl ? msgEl.checked : existingPrivacy.allowMessages !== false
   };
   setUser(u);
-  saveAccountToRegistry(u); // Keep the registry in sync with profile changes
+  const academyBridge = window.TikoraAcademyBridge;
+  if (!(academyBridge && academyBridge.isAuthenticated && academyBridge.isAuthenticated())) saveAccountToRegistry(u); // Standalone-only local registry.
   showToast('Profile saved!');
 }
 
@@ -1322,6 +1372,8 @@ function buildTopicLesson(title, topic) {
 
 // ===== TVET COURSE RENDERING =====
 function openTVETCourse(slug) {
+  const controls = window.academyCourseControls || {};
+  if (controls[slug] && controls[slug].is_published === false) { showToast('This course is temporarily unavailable.', true); return; }
   currentTVETSlug = slug;
   navigate('course-view');
 }
@@ -1342,7 +1394,7 @@ function loadTVETCourseContent() {
   // Course overview
   html += '<div class="course-overview">';
   html += '<div class="course-badge-row">';
-  html += '<span class="badge badge-new">' + course.icon + ' ' + escapeHtml(course.cat) + '</span>';
+  html += '<span class="badge badge-new">' + (window.TikoraAcademyIcons ? window.TikoraAcademyIcons.markup('book',22) : '') + ' ' + escapeHtml(course.cat) + '</span>';
   html += '<span class="level-' + (course.lvlLabel || 'beginner').toLowerCase() + '">' + escapeHtml(course.lvlLabel || 'Beginner') + '</span>';
   html += '<span class="course-price ' + (course.price === 'Free' ? 'free' : '') + '">' + escapeHtml(course.price || 'Free') + '</span>';
   html += '</div>';
@@ -1353,9 +1405,13 @@ function loadTVETCourseContent() {
   // Enroll button
   const enrolled = getEnrolled();
   const isEnrolled = enrolled.includes(course.name);
+  const courseControl = (window.academyCourseControls || {})[currentTVETSlug];
+  const canEnroll = !courseControl || (courseControl.enrollment_open !== false && window.academyEnrollmentOpen !== false);
   html += '<div class="course-actions" style="margin:16px 0;">';
   if (isEnrolled) {
     html += '<button class="btn btn-primary enrolled" disabled>✓ Enrolled</button>';
+  } else if (!canEnroll) {
+    html += '<button class="btn btn-outline" disabled>Enrolment closed</button>';
   } else {
     html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\'' + currentTVETSlug + '\')">Enroll Now — Free</button>';
   }
@@ -1549,16 +1605,17 @@ function auditCourses() {
   return rep;
 }
 
-function enrollTVETCourse(slug) {
-  if (!getUser()) { openModal('signupModal'); showToast('Please sign up or sign in first', true); return; }
+async function enrollTVETCourse(slug) {
+  if (!getUser()) { openModal('signupModal'); showToast('Please sign in to TIKORA first', true); return; }
   const course = window.NEW_COURSES[slug];
   if (!course) return;
-  const enrolled = getEnrolled();
-  if (!enrolled.includes(course.name)) {
-    enrolled.push(course.name);
-    setEnrolled(enrolled);
+  const bridge = window.TikoraAcademyBridge;
+  if (bridge && bridge.isAuthenticated && bridge.isAuthenticated()) {
+    try { await bridge.classroom('enroll', { courseId: slug }); }
+    catch (error) { showToast(error.message || 'Course enrolment is unavailable.', true); return; }
   }
-  // Re-render to show enrolled state
+  const enrolled = getEnrolled();
+  if (!enrolled.includes(course.name)) { enrolled.push(course.name); setEnrolled(enrolled); }
   loadTVETCourseContent();
   showToast('Enrolled in ' + course.name + '!');
 }
@@ -2705,8 +2762,8 @@ function populateTVETGrid() {
     var c = window.NEW_COURSES[slug];
     var levelClass = (c.lvlLabel || 'Beginner').toLowerCase();
     var priceClass = c.price === 'Free' ? 'free' : '';
-    html += '<div class="course-card" data-category="' + escapeHtml(c.cat) + '" data-level="' + escapeHtml(c.lvlLabel || 'Beginner') + '" data-price="' + (priceClass || 'free') + '" data-views="0" onclick="openTVETCourse(\'' + slug + '\')">';
-    html += '<div class="card-header"><span class="badge badge-new">' + c.icon + '</span>' + escapeHtml(c.cat) + '</div>';
+    html += '<div class="course-card" data-course-id="' + escapeHtml(slug) + '" data-category="' + escapeHtml(c.cat) + '" data-level="' + escapeHtml(c.lvlLabel || 'Beginner') + '" data-price="' + (priceClass || 'free') + '" data-views="0" onclick="openTVETCourse(\'' + slug + '\')">';
+    html += '<div class="card-header"><span class="badge badge-new"><span data-ta-icon="book" data-ta-icon-size="22"></span></span>' + escapeHtml(c.cat) + '</div>';
     html += '<div class="card-body"><h3>' + escapeHtml(c.name) + '</h3>';
     html += '<p>' + escapeHtml(c.desc).substring(0, 140) + '...</p>';
     html += '<div class="course-meta"><span class="level-' + levelClass + '">' + escapeHtml(c.lvlLabel || 'Beginner') + '</span><span>' + c.unitCount + ' Units</span><span>' + c.totalHours + ' Hrs</span></div>';
@@ -2714,6 +2771,8 @@ function populateTVETGrid() {
     html += '<button class="btn btn-primary btn-sm">Preview</button></div></div></div>';
   });
   grid.innerHTML = html;
+  if (window.TikoraAcademyIcons && window.TikoraAcademyIcons.enhance) window.TikoraAcademyIcons.enhance(grid);
+  if (typeof window.refreshAcademyCourseControls === 'function') window.refreshAcademyCourseControls();
 }
 
 // Initialize TVET grid on page load

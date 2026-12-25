@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v59-rebrand';
+const CACHE_NAME = 'tikora-academy-v59.2-premium-ux';
 const ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,11 @@ const ASSETS = [
   './global-voice.js',
   './global-commands.js',
   './global-ui.js',
+  './academy-icons.js',
+  './academy-experience.css',
+  './academy-classrooms.js',
+  './tikora-platform-bridge.js',
+  './tikora-academy-config.js',
 
   './app.js',
   './courses-data.js',

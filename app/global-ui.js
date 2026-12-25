@@ -78,10 +78,18 @@
   }
 
   function row(label, control) { return '<label class="chcn-set-row"><span>' + label + '</span>' + control + '</label>'; }
-  function toggle(id, on) { return '<input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '>'; }
+  function toggle(id, on, disabled) { return '<input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '>'; }
 
   function renderSettings() {
     var b = el('chcnSettingsBody'); if (!b) return;
+    var overlay = CHCN.Overlay || null;
+    var floatItems = overlay && overlay.getFloatItems ? overlay.getFloatItems() : [];
+    var floatingMaster = overlay && overlay.isFloatingEnabled ? overlay.isFloatingEnabled() : false;
+    var account = typeof global.getUser === 'function' ? global.getUser() : null;
+    var bridge = global.TikoraAcademyBridge || null;
+    var isSignedIn = Boolean(account || (bridge && bridge.isAuthenticated && bridge.isAuthenticated()));
+    var isTikoraSession = Boolean(bridge && bridge.isAuthenticated && bridge.isAuthenticated());
+    var privacy = account && account.privacy ? account.privacy : { showNameInClass: true };
     var voiceOpts = V.getVoices().map(function (v, i) {
       var id = v.id || v.name;
       return '<option value="' + id + '"' + (String(S.get('selectedVoiceId')) === String(id) ? ' selected' : '') + '>' + (v.name || 'Voice ' + i) + ' \u2014 ' + (v.lang || '') + '</option>';
@@ -100,6 +108,21 @@
       row('Font size', '<input type="range" id="set_fontScale" min="0.9" max="1.5" step="0.05" value="' + S.get('fontScale') + '"> <b id="set_fontScale_v">' + S.get('fontScale') + '</b>'),
       '<div class="chcn-set-actions"><button id="set_testVoice">\uD83D\uDD0A Test voice</button><button id="set_resetVoice">Reset voice settings</button></div>',
       '</section>',
+      '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('privacy',22) : '') + ' Classroom Privacy</h3>',
+      '<p class="ta-settings-description">Control the identity details shared in live classrooms. Your display-name preference is enforced when the secure classroom token is issued.</p>',
+      row('Show my name in live class roster', toggle('set_privacy_show_name_in_class', privacy.showNameInClass !== false, !isSignedIn)),
+      '<div id="taPrivacyStatus" class="ta-privacy-status">' + (isSignedIn ? 'Classroom privacy preferences are ready.' : 'Sign in through TIKORA to manage classroom privacy.') + '</div>',
+      '</section>',
+      '<section><h3>' + (global.TikoraAcademyIcons ? global.TikoraAcademyIcons.markup('settings',22) : '') + ' Floating Controls</h3>',
+      '<p class="ta-settings-description">Keep the learning screen clean. Turn all floating controls off at once, or enable only the tools you use. Your choices are remembered.</p>',
+      row('Enable floating controls', toggle('set_float_master', floatingMaster)),
+      floatItems.map(function (it) { return row(it.label, toggle('set_float_' + it.id, it.enabled, !floatingMaster)); }).join(''),
+      '<div class="ta-settings-actions"><button type="button" id="set_close_all">Close all open panels</button></div>',
+      '</section>',
+      '<section><h3>Account & Security</h3>',
+      '<p class="ta-settings-description">Manage your password and account status in your learner account. These controls are not duplicated elsewhere in Settings.</p>',
+      '<div class="ta-settings-actions">' + (isTikoraSession ? '<p class="ta-settings-description">Account security is managed centrally in TIKORA Settings & Privacy.</p>' : '<button type="button" id="set_account_security">Open account security</button>') + '</div>',
+      '</section>',
       '<section><h3>Language & Translation</h3>',
       row('Full app translation', toggle('set_fullAppTranslation', S.get('fullAppTranslation'))),
       row('Auto-detect language', toggle('set_autoDetectLanguage', S.get('autoDetectLanguage'))),
@@ -116,6 +139,25 @@
       '<p class="chcn-set-note">All changes save instantly and persist across pages and app restarts.</p>'
     ].join('');
     wireSettings();
+    loadPrivacyFromTIKORA();
+  }
+
+  function loadPrivacyFromTIKORA() {
+    var bridge = global.TikoraAcademyBridge;
+    if (!bridge || !bridge.isAuthenticated || !bridge.isAuthenticated() || !bridge.classroom) return;
+    bridge.classroom('preferences-get').then(function (result) {
+      var p = result.preferences || {};
+      var mapping = { show_name_in_class: 'set_privacy_show_name_in_class' };
+      Object.keys(mapping).forEach(function (key) {
+        var control = el(mapping[key]);
+        if (control && typeof p[key] === 'boolean') control.checked = p[key];
+      });
+      var status = el('taPrivacyStatus');
+      if (status) status.textContent = 'Privacy preferences are synced with your TIKORA account.';
+    }).catch(function () {
+      var status = el('taPrivacyStatus');
+      if (status) status.textContent = 'Could not sync privacy preferences. Local settings remain available.';
+    });
   }
 
   function wireSettings() {
@@ -132,6 +174,46 @@
     bindToggle('set_fullAppTranslation', 'fullAppTranslation');
     bindToggle('set_autoDetectLanguage', 'autoDetectLanguage');
     bindToggle('set_dataSaver', 'dataSaver');
+    var accountSecurity = el('set_account_security');
+    if (accountSecurity) accountSecurity.addEventListener('click', function () {
+      global.closeSettings();
+      if (typeof global.navigate === 'function') global.navigate('account');
+      document.querySelectorAll('.account-panel').forEach(function (panel) { panel.classList.remove('active'); });
+      var panel = el('panel-settings'); if (panel) panel.classList.add('active');
+    });
+    var floatMaster = el('set_float_master');
+    if (floatMaster && CHCN.Overlay) floatMaster.addEventListener('change', function () { CHCN.Overlay.setFloatingEnabled(floatMaster.checked); renderSettings(); });
+    if (CHCN.Overlay && CHCN.Overlay.getFloatItems) CHCN.Overlay.getFloatItems().forEach(function (item) {
+      var control = el('set_float_' + item.id);
+      if (control) control.addEventListener('change', function () { CHCN.Overlay.setFloatItemEnabled(item.id, control.checked); renderSettings(); });
+    });
+    function savePrivacy(key, value) {
+      var user = typeof global.getUser === 'function' ? global.getUser() : null;
+      var bridge = global.TikoraAcademyBridge;
+      var remoteReady = bridge && bridge.isAuthenticated && bridge.isAuthenticated() && bridge.classroom;
+      if (!user && !remoteReady) { toast('Sign in to change learner privacy settings', true); return; }
+      var map = { showNameInClass: 'show_name_in_class' };
+      if (user) {
+        user.privacy = Object.assign({ showNameInClass: true }, user.privacy || {});
+        user.privacy[key] = value;
+        if (typeof global.setUser === 'function') global.setUser(user);
+        if (!remoteReady && typeof global.saveAccountToRegistry === 'function') global.saveAccountToRegistry(user);
+      }
+      var status = el('taPrivacyStatus');
+      if (remoteReady) {
+        var payload = {}; payload[map[key]] = value;
+        bridge.classroom('preferences-save', { preferences: payload }).then(function () {
+          if (status) status.textContent = 'Privacy preferences synced with your TIKORA account.';
+        }).catch(function () {
+          if (status) status.textContent = user ? 'Saved on this device. Account sync is temporarily unavailable.' : 'Account sync is temporarily unavailable; your change was not saved.';
+        });
+      } else if (status) status.textContent = 'Saved on this device. Sign in through TIKORA to sync across devices.';
+    }
+    [['set_privacy_show_name_in_class','showNameInClass']].forEach(function (pair) {
+      var control = el(pair[0]); if (control) control.addEventListener('change', function () { savePrivacy(pair[1], control.checked); });
+    });
+    var closeAll = el('set_close_all');
+    if (closeAll) closeAll.addEventListener('click', function () { if (typeof global.closeAllOverlays === 'function') global.closeAllOverlays(); else global.closeSettings(); });
     var themeEl = el('set_theme');
     if (themeEl) themeEl.addEventListener('change', function () { S.set('theme', themeEl.checked ? 'dark' : 'light'); applyAppearance(); });
     var bindRange = function (id, key, after) {

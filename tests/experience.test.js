@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = (path) => fs.readFileSync(path, 'utf8');
+
+const icons = read('app/academy-icons.js');
+const settings = read('app/global-ui.js');
+const overlay = read('app/chcn-overlay-manager.js');
+const app = read('app/app.js');
+const html = read('app/index.html');
+const classroom = read('app/academy-classrooms.js');
+const bridge = read('app/tikora-platform-bridge.js');
+
+assert.match(icons, /academy:/);
+assert.match(icons, /classroom:/);
+assert.match(icons, /settings:/);
+assert.match(settings, /Classroom Privacy/);
+assert.match(settings, /Floating Controls/);
+assert.match(settings, /set_float_master/);
+assert.match(settings, /set_privacy_show_name_in_class/);
+assert.match(overlay, /lsGet\(LS_ITEM \+ id, '0'\)/);
+assert.match(overlay, /lsGet\(LS\.floating, '0'\)/);
+assert.doesNotMatch(overlay, /page-payment|RESTRICTIVE.*payment/);
+assert.doesNotMatch(overlay, /function buildHub|buildHub\(\);/);
+assert.match(app, /function closeAllOverlays/);
+assert.match(app, /event\.key === 'Escape'/);
+assert.match(html, /Settings &amp; Privacy/);
+assert.match(html, /id="page-classrooms"/);
+assert.match(html, /academy-classrooms\.js/);
+assert.match(classroom, /classroom\('join'/);
+assert.match(classroom, /catalog-controls/);
+assert.match(classroom, /refreshAcademyCourseControls/);
+assert.match(app, /data-course-id=/);
+assert.match(app, /TikoraAcademyBridge/);
+assert.match(classroom, /LivekitClient/);
+assert.match(bridge, /functions\/v1\/academy-classroom/);
+console.log('PASS Academy premium settings, privacy, floating controls, close navigation and LiveKit classroom contracts.');
