@@ -30,10 +30,10 @@ test('Render config generation emits only the validated public TIKORA Academy se
   try {
     assert.equal(result.status, 0, result.stderr);
     const output = fs.readFileSync(path.join(directory, 'tikora-academy-config.js'), 'utf8');
-    assert.match(output, /https:\\/\\/tikora-main\\.onrender\\.com/);
-    assert.match(output, /https:\\/\\/tikora-api-gateway-v2-qec5\\.onrender\\.com/);
-    assert.match(output, /wqakxkumflxptmhwktoz\\.supabase\\.co/);
-    assert.match(output, /sb_publishable_/);
+    assert.ok(output.includes('https://tikora-main.onrender.com'));
+    assert.ok(output.includes('https://tikora-api-gateway-v2-qec5.onrender.com'));
+    assert.ok(output.includes('https://wqakxkumflxptmhwktoz.supabase.co'));
+    assert.ok(output.includes('sb_publishable_'));
     assert.ok(output.includes('"requirePlatformAuth": true'));
     assert.ok(output.includes('"featureKey": "academy"'));
     assert.doesNotMatch(output, /SERVICE_ROLE|LIVEKIT_API_SECRET|SUPABASE_DB_URL/);
