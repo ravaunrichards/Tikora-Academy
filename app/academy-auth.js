@@ -18,6 +18,15 @@
     const user = bridge.getUser() || {};
     return { id: user.id || '', name: user.name || user.email || 'Tikora learner', email: user.email || '', source: 'tikora' };
   };
+  document.documentElement.classList.add('ta-embedded');
+  const originalOpenModal = window.openModal;
+  window.openModal = function (id) {
+    if (id === 'loginModal' || id === 'signupModal' || id === 'forgotModal') {
+      notify('Sign-in is managed by your TIKORA account. Academy uses your existing session.', false);
+      return;
+    }
+    if (typeof originalOpenModal === 'function') return originalOpenModal.apply(this, arguments);
+  };
   const hostSignInOnly = function (event) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
     notify('Sign in to your TIKORA account first. Academy uses that same account.', true);
