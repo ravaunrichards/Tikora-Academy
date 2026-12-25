@@ -479,6 +479,7 @@
   <script src="chcn-course-integrity.js"></script>
   <script src="chcn-command-center.js"></script>
   <script src="chcn-3d-lab.js"></script>
+  <script src="tikora-platform-bridge.js"></script>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').catch(()=>{});}</script>
   <script>(function(){function fillPopular(){var ul=document.getElementById('footerPopularCourses');if(!ul)return;var items=[];try{if(window.NEW_COURSES){Object.keys(window.NEW_COURSES).slice(0,6).forEach(function(s){var c=window.NEW_COURSES[s];if(c&&c.name)items.push('<li><a onclick="openTVETCourse(\''+s+'\')">'+c.name.replace(/[<>]/g,'')+'</a></li>');});}}catch(e){}if(!items.length){items=['<li><a onclick="navigate(\'course-level1\')">Level 1 Security Officer Training</a></li>','<li><a onclick="navigate(\'course-senior\')">AISS-S Senior Supervisor</a></li>','<li><a onclick="navigate(\'course-driver-beginner\')">Driver\u2019s Course \u2014 Beginner</a></li>'];}ul.innerHTML=items.join('');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fillPopular);else fillPopular();})();</script>
 </body>
