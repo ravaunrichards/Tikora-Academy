@@ -561,3 +561,8 @@ body{overflow:visible;min-height:100%;touch-action:auto}
 .brand-hero-badge{min-height:260px;width:min(100%,420px);margin-inline:auto}
 .brand-hero-mark{display:grid;place-items:center;width:104px;height:104px;border:2px solid rgba(255,215,130,.9);border-radius:30px;background:linear-gradient(145deg,#32215f,#1a1a2e);color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.25)}
 .brand-hero-name{font-size:18px;letter-spacing:.14em}
+
+/* Canonical TIKORA brand-kit artwork; do not recreate or badge the mark. */
+.tikora-brand-lockup{display:flex;align-items:center;gap:0;}
+.tikora-brand-lockup>img{display:block;width:158px;max-width:42vw;height:auto;object-fit:contain;}
+.brand-hero-mark{display:block;object-fit:contain;padding:10px;background:transparent;border:0;box-shadow:none;}
