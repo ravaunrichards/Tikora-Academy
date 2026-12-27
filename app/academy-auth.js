@@ -136,7 +136,7 @@
     };
 
     window.handleSignOut = async function () {
-      const { error } = await client.auth.signOut();
+      const { error } = await client.auth.signOut({ scope: 'local' });
       if (error) return notify(error.message, true);
       localStorage.removeItem('chcn_user');
       if (typeof window.navigate === 'function') window.navigate('index');
