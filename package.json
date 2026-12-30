@@ -10,7 +10,8 @@
     "test:integration": "node tests/integration/data-integrity.test.js",
     "build:registry": "node scripts/build-registry.js",
     "build:sql-seed": "node scripts/build-sql-seed.js",
-    "build": "node scripts/build-registry.js && node scripts/build-sql-seed.js && node scripts/build-course-directories.js",
+    "build:lesson-plans": "node scripts/build-course-lesson-plans.js",
+    "build": "node scripts/build-registry.js && node scripts/build-sql-seed.js && node scripts/build-course-lesson-plans.js && node scripts/build-course-directories.js",
     "serve": "npx --yes serve app",
     "build:course-directories": "node scripts/build-course-directories.js"
   },

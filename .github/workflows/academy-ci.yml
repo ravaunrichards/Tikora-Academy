@@ -1,0 +1,34 @@
+name: Tikora Academy CI
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - academy-complete-curriculum-2026
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build course registry, lesson units and assessment banks
+        run: npm run build
+      - name: Run Academy tests
+        run: npm test
+      - name: Upload generated course content for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-generated-course-content
+          path: |
+            app/course-lesson-plans.js
+            courses/*/lesson-units.json
+            courses/*/assessments.json
+            courses/course-content-manifest.json
+          if-no-files-found: warn

@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v60-tools-studio-navigation';
+const CACHE_NAME = 'tikora-academy-v62-course-quiz-recovery';
 const ASSETS = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ const ASSETS = [
 
   './app.js',
   './courses-data.js',
+  './course-lesson-plans.js',
   './chcn-3d-lab.js',
   './enhance.js',
   './course-integrity.js',
