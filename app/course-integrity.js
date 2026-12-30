@@ -533,7 +533,7 @@
         'Assessment should be based on relevant evidence of the unit. '+p.evidence.charAt(0).toUpperCase()+p.evidence.slice(1)+'.'
       ));
       questions.push(makeAssessmentQuestion(
-        'What performance expectation is appropriate for this Level '+level+' course when completing "'+unit.title+'"?',
+        'In "'+data.name+'" (Level '+level+'), what performance expectation is appropriate when completing "'+unit.title+'"?',
         expected.expectation,
         ['Complete the task without regard to the course procedure or evidence','Perform every task independently even when the role requires supervision','Memorise the unit title without demonstrating understanding'],
         'At Level '+level+', the expected learner role is '+expected.role+'. '+expected.expectation
@@ -545,7 +545,7 @@
         'Preparation reduces avoidable errors. Confirm the task requirements, role, resources, conditions and authority before starting.'
       ));
       questions.push(makeAssessmentQuestion(
-        'How should a learner verify the outcome of "'+unit.title+'" before closing the task?',
+        'In "'+data.name+'", how should a learner verify the outcome of "'+unit.title+'" before closing the task?',
         'Compare the result with the relevant unit or workplace criteria, record any deviation and arrange correction or escalation',
         ['Assume the task is correct because the activity has stopped','Delete incomplete records so the task appears finished','Ask an unrelated person to approve it without showing evidence'],
         'Verification compares actual results with stated criteria and ensures that defects or unmet requirements are addressed and documented.'
