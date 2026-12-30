@@ -1585,7 +1585,7 @@ function tvetCertHtml(course, slug) {
   var total = prog ? prog.total : 0;
   var pct = total ? Math.round(done / total * 100) : 0;
   var enrolled = getEnrolled().includes(course.name);
-  var eligible = enrolled && total > 0 && done >= total;
+  var eligible = enrolled && total > 0 && done >= total && Boolean(prog && prog.finalAssessmentPassed);
   var user = getUser();
   var learner = user && user.name ? user.name : 'Learner Name';
   var cid = 'PREVIEW-' + String(slug).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
@@ -1723,10 +1723,25 @@ function startTVETLesson(slug, moduleIdx, lessonIdx) {
   document.getElementById('lesson-viewer-content').innerHTML = html;
 }
 
+function maybeAwardTVETCertificate(slug) {
+  const course = window.NEW_COURSES && window.NEW_COURSES[slug];
+  if (!course || !getEnrolled().includes(course.name)) return false;
+  const progress = getProgress();
+  const record = progress[course.name];
+  if (!record || !record.finalAssessmentPassed || !record.total || record.completed < record.total) return false;
+  const certificates = getCertificates();
+  if (!certificates.some(function(cert) { return cert.courseId === slug; })) {
+    certificates.push({ courseId: slug, courseName: course.name, certType: course.cert || '', certFull: course.certFull || '', date: new Date().toLocaleDateString() });
+    setCertificates(certificates);
+  }
+  return true;
+}
+
 function completeTVETLesson(slug, moduleIdx, lessonIdx) {
-  const course = window.NEW_COURSES[slug];
-  if (!course) return;
-  const lesson = course.modules[moduleIdx].lessons[lessonIdx];
+  const course = window.NEW_COURSES && window.NEW_COURSES[slug];
+  const module = course && Array.isArray(course.modules) ? course.modules[moduleIdx] : null;
+  const lesson = module && Array.isArray(module.lessons) ? module.lessons[lessonIdx] : null;
+  if (!course || !lesson || lesson.type !== 'lesson') return;
   const prog = getProgress();
   if (!prog[course.name]) {
     let total = 0;
@@ -1738,6 +1753,7 @@ function completeTVETLesson(slug, moduleIdx, lessonIdx) {
     prog[course.name].lessons.push(lesson.title);
     setProgress(prog);
   }
+  maybeAwardTVETCertificate(slug);
   showToast('Lesson completed! ✓');
   openTVETCourse(slug);
 }
@@ -2071,17 +2087,25 @@ function submitQuiz() {
     mods.forEach(m => m.lessons.forEach(l => { if (l.type !== 'gate') t++; }));
     prog[pName] = { completed: 0, total: t, lessons: [] };
   }
-  if (pName && !prog[pName].lessons.includes(lesson.title)) {
+  // A failed TVET quiz is feedback, not completed course progress. The final
+  // assessment is recorded only after a passing score and remains certificate-
+  // locked until every required lesson and module quiz has also been completed.
+  if (pName && (passed || !quizState.isTVET) && !prog[pName].lessons.includes(lesson.title)) {
     prog[pName].completed++;
     prog[pName].lessons.push(lesson.title);
-    setProgress(prog);
   }
+  if (pName && quizState.isTVET && quizState.isFinal && passed) {
+    prog[pName].finalAssessmentPassed = true;
+  }
+  if (pName) setProgress(prog);
 
-  // If final exam passed, generate certificate
-  if (passed && quizState.isFinal) {
-    const certName = quizState.isTVET ? quizState.courseName : (data ? data.name : '');
-    const certType = quizState.isTVET ? quizState.cert : (data ? data.cert : '');
-    const certFull = quizState.isTVET ? quizState.certFull : (data ? data.certFull : '');
+  // A TVET completion certificate is awarded only when enrolment, every
+  // required course item and the passed final assessment are all recorded.
+  if (quizState.isTVET) maybeAwardTVETCertificate(quizState.courseId);
+  else if (passed && quizState.isFinal) {
+    const certName = data ? data.name : '';
+    const certType = data ? data.cert : '';
+    const certFull = data ? data.certFull : '';
     if (certName) {
       const certs = getCertificates();
       if (!certs.find(c => c.courseId === quizState.courseId)) {
@@ -2126,6 +2150,15 @@ function submitQuiz() {
 function generateCertificate(courseId) {
   const data = COURSE_DATA[courseId];
   if (!data) return;
+  const tvetCourse = window.NEW_COURSES && window.NEW_COURSES[courseId];
+  if (tvetCourse) {
+    const progress = getProgress()[tvetCourse.name];
+    const enrolled = getEnrolled().includes(tvetCourse.name);
+    if (!enrolled || !progress || !progress.finalAssessmentPassed || !progress.total || progress.completed < progress.total) {
+      showToast('Certificate locked: enrol, complete every course unit and pass the final assessment first.', true);
+      return;
+    }
+  }
   // Certificate recipient is intentionally editable for every certificate.
   // Leaving the prompt blank keeps the recipient name blank so the certificate can be completed later.
   const enteredName = window.prompt('Enter the certificate recipient name (leave blank to add it later):', '');
