@@ -206,7 +206,7 @@ for (const id of ids) {
   });
 }
 
-if (output.lessonUnitCount !== 1506) failures.push('Expected 1,506 lesson units; generated ' + output.lessonUnitCount);
+if (output.lessonUnitCount !== 1474) failures.push('Expected 1,474 unique lesson units; generated ' + output.lessonUnitCount);
 if (output.assessmentCount < 35) failures.push('Not every course has at least one assessment');
 if (failures.length) {
   console.error('LESSON PLAN BUILD FAILED (' + failures.length + ' issues)');
