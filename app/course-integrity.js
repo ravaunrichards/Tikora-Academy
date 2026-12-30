@@ -381,6 +381,41 @@
     return map[domain]||map['Business & Management'];
   }
 
+
+  function unitPrinciple(title,domain){
+    var t=norm(title);
+    var rules=[
+      [/vital signs|pulse|blood pressure|temperature|respiration/,'Use the approved measurement procedure and suitable equipment, confirm the care recipient correctly, record the observation accurately and report readings or symptoms that fall outside the care plan.'],
+      [/infection control|infection prevention|sanitation|hygiene/,'Apply hand hygiene, appropriate protective equipment, cleaning and disinfection, safe waste handling and controls that prevent cross-contamination.'],
+      [/first aid|emergency care/,'Check scene safety, summon appropriate emergency assistance, provide only care within current training and authority, monitor the person and document or hand over relevant information.'],
+      [/medication/,'Follow the authorised medication support plan and role boundaries, use required identity and documentation checks, and promptly report omissions, discrepancies or adverse concerns.'],
+      [/capillary blood|blood specimen/,'Follow the approved specimen collection protocol with appropriate hygiene, identification, equipment, sharps disposal and reporting; only authorised trained personnel should perform the procedure.'],
+      [/tractor|farm machinery|pre start|implement/,'Use the machine-specific operator manual and workplace checklist, inspect guards and visible condition, confirm the implement is correctly matched and secured, check the operating area and report defects before use.'],
+      [/pesticide|agricultural chemical|chemical application/,'Follow the product label and applicable local requirements, select the approved protective controls, calibrate equipment using the prescribed method and record application details; never improvise a chemical mixture.'],
+      [/irrigation|drainage/,'Check the system layout and water source, inspect connections and flow paths, identify leaks or blockages, verify operation against the design and record maintenance needs.'],
+      [/greenhouse|crop|planting/,'Match growing practices to the crop plan and environmental conditions, monitor water and growing media, maintain sanitation and pest monitoring records, and evaluate crop health systematically.'],
+      [/electric hybrid|high voltage|hybrid vehicle/,'Treat high-voltage components as hazardous, identify the vehicle-specific isolation procedure and warning information, and restrict isolation or testing to trained and authorised personnel using approved equipment.'],
+      [/brak|steering|suspension|transmission|engine|cooling system|charging system|ignition/,'Use the correct vehicle identification and manufacturer service information, inspect the relevant system systematically, compare findings with specifications and verify repairs using the prescribed test procedure.'],
+      [/hair colour|colour service|chemical straightening|permanent wave/,'Complete the required client consultation and sensitivity checks, follow the product manufacturer directions and timing, protect the client and hair, monitor the service and provide aftercare.'],
+      [/massage|body treatment|facial|wax|epilation/,'Screen for relevant contraindications, explain the treatment and obtain informed consent, maintain hygiene and privacy, use the taught technique and refer concerns outside the practitioner scope.'],
+      [/recruit|human resource|employee|performance appraisal|grievance/,'Apply the documented policy and relevant Jamaican employment requirements consistently, use job-related evidence, protect personal data and keep decisions fair, explainable and properly recorded.'],
+      [/child|early childhood|special needs|development/,'Use objective observations to identify the child’s strengths and support needs, adapt activities inclusively, maintain safeguarding and supervision, and involve the appropriate family or specialist support through approved processes.'],
+      [/wiring|electrical installation|circuit|earthing|distribution|motor control|electrical maintenance/,'Work from approved drawings and specifications, identify and isolate electrical hazards as required, verify the safe state using approved procedures and instruments, and ensure testing and sign-off are completed by authorised persons.'],
+      [/mechatronic|sensor|actuator|automation|control system/,'Trace the relationship between sensors, controller logic and actuators, compare observed behaviour with the control specification, make authorised changes only and verify the complete system response.'],
+      [/carpentry|timber|joinery|formwork/,'Select materials to specification, measure and mark out accurately, choose suitable joints and fixings, use tools safely and inspect alignment, dimensions and finish against the drawing.'],
+      [/welding|brazing|soldering/,'Identify the specified joining process and material, prepare the joint and equipment to the approved procedure, control hot-work and fume hazards, and inspect the finished joint against the acceptance criteria.'],
+      [/plumbing|pipe|drain|fixture|valve/,'Identify the system and applicable drawing, select compatible pipework and fittings, prepare and join components using the specified method, then inspect and test for correct flow and leakage.'],
+      [/food|cook|kitchen|preparation|baking|dessert/,'Prevent cross-contamination, maintain personal and workstation hygiene, control time and temperature using the applicable food-safety plan, follow the recipe or production specification and verify the finished product.'],
+      [/housekeeping|linen|laundry|room attendant/,'Follow the property's room or linen workflow, separate clean and soiled items, use chemicals and equipment according to instructions, protect guest privacy and record shortages, damage or maintenance issues.'],
+      [/network|routing|switching|server|cyber|data|database/,'Confirm the authorised scope, document the current state, apply the relevant architecture or data rules, protect access and information, test expected behaviour and record the change or result.'],
+      [/computer|hardware|support|troubleshoot/,'Confirm the user's symptoms and permission, protect data before changes, isolate the fault systematically, use manufacturer information, test the repair and document the outcome.'],
+      [/forklift|load|cargo|slings|lifting/,'Check the equipment rating and load characteristics, inspect the truck and attachments, assess load stability and route conditions, keep pedestrians separated and follow the approved operating procedure.'],
+      [/security|patrol|access control|incident|risk assessment/,'Apply the site instructions and lawful authority, observe and verify facts, communicate calmly, protect people, preserve relevant information and escalate according to the incident procedure.']
+    ];
+    for(var i=0;i<rules.length;i++) if(rules[i][0].test(t)) return rules[i][1];
+    return null;
+  }
+
   window.generateCourseKnowledgeQuestions=function(courseId,moduleIdx,count,isFinal){
     var data=COURSE_DATA[courseId];
     if(!data||!data.modules) return [];
@@ -393,12 +428,12 @@
     var questions=[];
     lessons.forEach(function(unit){
       var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
-      var expected=levelGuidance(level);
+      var expected=levelGuidance(level), principle=unitPrinciple(unit.title,domain)||p.method;
       questions.push({
         q:'In "'+data.name+'" (Level '+level+'), which approach best demonstrates competent performance of "'+unit.title+'"?',
-        opts:[p.method,'Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
+        opts:[principle,'Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
         ans:0,
-        exp:'The learner should '+p.method+'. This reflects the course context and the expected Level '+level+' performance.'
+        exp:principle+' This reflects the course context and the expected Level '+level+' performance.'
       });
       questions.push({
         q:'While working on "'+unit.title+'" in "'+data.name+'", an unexpected risk or condition is identified. What is the best response?',
