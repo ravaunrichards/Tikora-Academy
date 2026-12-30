@@ -314,6 +314,116 @@
     return {title:lesson.title,content:body};
   }
 
+
+  function assessmentProfile(domain){
+    var map={
+      'Agriculture':{
+        method:'use the farm or crop plan, inspect the machine and implement, check site conditions, and follow the operator manual and workplace safety controls',
+        safety:'stop the task, make the area safe, keep people clear, and report the defect or changed field condition to the responsible supervisor',
+        evidence:'a completed work record with pre-start checks, settings or measurements, observations, maintenance notes and a verified result'
+      },
+      'Allied Health':{
+        method:'follow the individual care plan, confirm identity and consent, apply infection-prevention measures, remain within the assigned role and report observations',
+        safety:'pause, protect the care recipient, seek the authorised clinician or supervisor and document the concern using the approved procedure',
+        evidence:'an accurate, timely and confidential care record, observed performance and evidence that the learner followed the care plan and role boundaries'
+      },
+      'Automotive':{
+        method:'confirm the vehicle and work area are safe, identify the correct system, consult manufacturer information, use suitable tools and verify the repair',
+        safety:'stop work, secure the vehicle and work area, avoid energised or hazardous components and obtain qualified supervision before proceeding',
+        evidence:'a job card showing the reported fault, inspection findings, procedure used, parts or adjustments, test results and final quality check'
+      },
+      'Beauty & Wellness':{
+        method:'complete client consultation and consent, check relevant contraindications, prepare a hygienic workstation and follow product and equipment instructions',
+        safety:'stop the service, protect the client, follow product guidance and the salon incident procedure, and refer concerns beyond the practitioner's scope',
+        evidence:'a client consultation and service record, hygiene checks, product details, treatment observations and appropriate aftercare advice'
+      },
+      'Business & Management':{
+        method:'clarify the objective and authority, gather reliable information, allocate responsibilities and resources, communicate expectations and monitor outcomes',
+        safety:'protect confidential information, follow policy and employment requirements, address immediate risks and escalate fairly through the proper process',
+        evidence:'a dated plan or report showing the objective, decisions, responsibilities, measures, outcome and follow-up actions'
+      },
+      'Education & Childcare':{
+        method:'use an inclusive child-centred plan, maintain active supervision, observe objectively, adapt support and follow safeguarding procedures',
+        safety:'ensure the child is safe, follow safeguarding and reporting policy, preserve confidentiality and refer concerns to the designated responsible person',
+        evidence:'an objective observation, learning/support plan, activity record and evidence of safe inclusive practice and appropriate communication'
+      },
+      'Electrical & HVAC':{
+        method:'interpret the approved drawing or specification, identify hazards, isolate and verify the safe state where required, use correctly rated equipment and follow authorised procedures',
+        safety:'stop, keep people away, maintain isolation and prevent re-energisation, then notify the authorised supervisor or qualified person',
+        evidence:'a work sheet with circuit or system identification, inspection and measurement records, test results, defects and sign-off by the authorised person'
+      },
+      'Construction & Trades':{
+        method:'interpret the drawing and specification, check the site, materials and tools, plan a safe sequence, measure accurately and inspect the finished work',
+        safety:'stop the activity, secure the work area, prevent access to the hazard and report the condition before work resumes',
+        evidence:'a task plan, measurements, material record, progress photographs where permitted, inspection checklist and finished-work comparison against specification'
+      },
+      'Hospitality':{
+        method:'prepare the station, apply hygiene and food-safety controls, follow the service or production sequence and check quality before handover',
+        safety:'stop service or preparation where contamination or a hazard is suspected, isolate affected items or area and notify the responsible supervisor',
+        evidence:'a preparation or service checklist, temperature or cleaning record where relevant, stock record and quality or guest-service feedback'
+      },
+      'Security':{
+        method:'maintain situational awareness, follow lawful site procedures, communicate clearly, record objective facts and escalate through the approved chain',
+        safety:'prioritise life and immediate safety, request appropriate assistance, avoid unauthorised intervention and follow the emergency plan',
+        evidence:'a factual incident or patrol report with relevant observations, times, actions, notifications and follow-up'
+      },
+      'ICT':{
+        method:'confirm authorisation and scope, protect data, gather diagnostic evidence, test a controlled change and document the outcome',
+        safety:'stop unauthorised access or data exposure, preserve relevant evidence, follow the incident process and notify the responsible administrator',
+        evidence:'a service ticket or change record with symptoms, checks, authorised actions, test results and user confirmation'
+      },
+      'Logistics & Operations':{
+        method:'confirm the load and equipment limits, inspect equipment, plan the route, control the load and verify safe placement',
+        safety:'stop movement, lower or secure the load if safe to do so, keep pedestrians clear and notify the supervisor of equipment or load defects',
+        evidence:'an inspection checklist, load or movement record, route/placement confirmation and defect report where needed'
+      }
+    };
+    return map[domain]||map['Business & Management'];
+  }
+
+  window.generateCourseKnowledgeQuestions=function(courseId,moduleIdx,count,isFinal){
+    var data=COURSE_DATA[courseId];
+    if(!data||!data.modules) return [];
+    var level=Number(data.level||(data.meta&&data.meta.level)||2), lessons=[];
+    data.modules.forEach(function(mod,mi){
+      if(isFinal || mi===moduleIdx) (mod.lessons||[]).forEach(function(l){
+        if(l.type==='lesson') lessons.push({title:l.title,module:mod.title});
+      });
+    });
+    var questions=[];
+    lessons.forEach(function(unit){
+      var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
+      var expected=levelGuidance(level);
+      questions.push({
+        q:'In "'+data.name+'" (Level '+level+'), which approach best demonstrates competent performance of "'+unit.title+'"?',
+        opts:[p.method,'Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
+        ans:0,
+        exp:'The learner should '+p.method+'. This reflects the course context and the expected Level '+level+' performance.'
+      });
+      questions.push({
+        q:'While working on "'+unit.title+'" in "'+data.name+'", an unexpected risk or condition is identified. What is the best response?',
+        opts:[p.safety,'Ignore it if the task can be completed quickly','Change the procedure without authority and do not record the change','Continue and mention it only if someone asks later'],
+        ans:0,
+        exp:'The safe response is to '+p.safety+'. This protects people and supports accountable workplace practice.'
+      });
+      questions.push({
+        q:'Which evidence would best support a fair assessment of "'+unit.title+'" in "'+data.name+'"?',
+        opts:[p.evidence,'A statement that the learner has watched the lesson','A course attendance entry without evidence of the task','An unrelated quiz result from another subject'],
+        ans:0,
+        exp:'Assessment should be based on relevant evidence of the unit. '+p.evidence.charAt(0).toUpperCase()+p.evidence.slice(1)+'.'
+      });
+      questions.push({
+        q:'What performance expectation is appropriate for this Level '+level+' course when completing "'+unit.title+'"?',
+        opts:[expected.expectation,'Complete the task without regard to the course procedure or evidence','Perform every task independently even when the role requires supervision','Memorise the unit title without demonstrating understanding'],
+        ans:0,
+        exp:'At Level '+level+', the expected learner role is '+expected.role+'. '+expected.expectation
+      });
+    });
+    // Mix question order, then take the requested number without changing answer keys.
+    questions.sort(function(){return Math.random()-0.5;});
+    return questions.slice(0,Math.min(Number(count)||questions.length,questions.length));
+  };
+
   var _legacyGetLessonContent=window.getLessonContent;
   window.getLessonContent=function(courseId,moduleIdx,lessonIdx){
     var data=COURSE_DATA[courseId];
