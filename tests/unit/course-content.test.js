@@ -53,4 +53,8 @@ assert.ok(lesson.content.includes('Early Childhood Special Needs'), 'lesson iden
 assert.ok(lesson.content.includes('Level 3 performance expectations'), 'lesson is calibrated to the course level');
 assert.ok(lesson.content.includes('Practical learning activity'), 'lesson includes applied practice');
 assert.ok(lesson.content.includes('Education &amp; Childcare'), 'early-childhood content is routed to the correct subject domain');
+const report = window.validateCourse(courseId);
+assert.equal(report.checks.quiz, 'PASS', 'module and final assessments are validated');
+assert.equal(report.checks.lessonDepth, 'PASS', 'lesson meets the teaching-depth checklist');
+assert.equal(report.checks.courseAlignment, 'PASS', 'lesson matches course and level');
 console.log('COURSE CONTENT ENGINE: lesson routing, level alignment and assessment generation passed');
