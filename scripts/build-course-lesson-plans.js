@@ -79,44 +79,45 @@ function buildUnit(course,module,unit,mi,li) {
   const profile=profiles[course.cat]||profiles['Business & Management'];
   const notes=notesFor(unit.title,profile), level=levelGuidance[Number(course.level)||2];
   const task=unit.title.charAt(0).toLowerCase()+unit.title.slice(1);
-  const q=[
-    question(unit,'In '+course.name+', which principle most directly guides '+unit.title+'?',notes.concepts[0],[notes.concepts[1],profile.safety,'Complete the task quickly without checking the required result.'],'This principle defines the technical or professional knowledge that must be applied to this competency unit.','principle'),
-    question(unit,'After this first stage for '+unit.title+': "'+notes.sequence[0]+'" what should the learner do next?',notes.sequence[1],[notes.sequence[2],notes.sequence[3],notes.errors[0]],'The correct sequence is: '+notes.sequence.slice(0,3).join(' Then ')+'. Do not skip required control points.','sequence'),
-    question(unit,'Which error must be prevented while carrying out '+unit.title+'?',notes.errors[0],[notes.errors[1],notes.errors[2],'Following the approved procedure and checking the outcome.'],'Prevent '+notes.errors[0].charAt(0).toLowerCase()+notes.errors[0].slice(1)+' This protects quality and safety.','error'),
-    question(unit,'What evidence best demonstrates competence in '+unit.title+'?',profile.evidence,['A record that the learner opened the lesson.','Attendance without a task demonstration or work product.','A quiz result from an unrelated course.'],'Evidence must relate to the actual competency and show the learner’s performance or work product.','evidence'),
-    question(unit,'What is the expected Level '+course.level+' approach to '+unit.title+'?',level.expectation,['Ignore the course procedure and choose any method.','Work without supervision even when the task is restricted.','Repeat the unit title without explaining or demonstrating it.'],'The learner is expected to act as a '+level.role+'. '+level.expectation,'level'),
-    question(unit,'A risk or quality concern appears during '+unit.title+'. What is the correct response?',profile.safety,['Ignore the concern if the task is nearly finished.','Change the approved method without authority and omit the record.','Continue and report only if someone later notices.'],'Apply the course and workplace safety controls, stop where required, escalate and document the concern.','safety')
-  ];
   const duration=String(unit.duration||'').match(/\d+/);
   return {
-    unitId:course.courseId+':m'+(mi+1)+':u'+(li+1),courseId:course.courseId,courseTitle:course.name,category:course.cat,level:course.level,levelLabel:course.lvlLabel,moduleTitle:module.title,competencyUnit:unit.title,estimatedGuidedHours:duration?Number(duration[0]):null,
-    contentStatus:'ACADEMY_DRAFT_REQUIRES_INSTRUCTOR_AND_SME_REVIEW',
+    unitId:course.courseId+':m'+(mi+1)+':u'+(li+1),
+    title:unit.title,
+    estimatedGuidedHours:duration?Number(duration[0]):null,
     purpose:'Develop the knowledge and applied skill to '+task+' in the context of '+course.name+', using the work requirements, safety controls and evidence expected at Level '+course.level+'.',
     learningOutcomes:level.verbs.slice(0,5).map(v=>v.charAt(0).toUpperCase()+v.slice(1)+' the requirements and expected result for '+task+'.'),
     keyKnowledge:notes.concepts,
-    lessonPlan:[
-      {stage:'Engage and diagnose',minutes:10,instructor:'Connect the unit to the workplace scenario; state the outcome and check prior knowledge and safety understanding.',learner:'Explain the task purpose and identify unfamiliar terms or risks.'},
-      {stage:'Teach essential knowledge',minutes:15,instructor:'Teach the unit concepts, vocabulary, instructions and decision points using authentic documents or equipment.',learner:'Annotate notes and explain how the concepts apply to this competency unit.'},
-      {stage:'Demonstrate the method',minutes:15,instructor:'Model the approved task sequence and think aloud about quality checks, safety controls and stop-work decisions.',learner:'Observe, record the sequence and identify critical control points.'},
-      {stage:'Guided practice',minutes:25,instructor:'Coach the first practice cycle, observe technique and correct errors before they become habits.',learner:'Practise each stage using the checklist and explain decisions while receiving feedback.'},
-      {stage:'Independent application',minutes:15,instructor:'Set a realistic scenario with a changed condition or quality issue and observe learner decisions.',learner:'Complete the task or approved simulation, verify the result and record evidence.'},
-      {stage:'Review and assess',minutes:10,instructor:'Use oral questions, an observation checklist and feedback against unit criteria.',learner:'Summarise learning, identify an improvement and complete the knowledge check.'}
-    ],
-    practicalScenario:profile.scenario+' The task is specifically to '+task+'. The learner must identify the required standard, prepare resources, complete or simulate the work within their authority, verify the result and record evidence.',
-    practiceSequence:notes.sequence,commonErrors:notes.errors,safetyAndProfessionalPractice:profile.safety,
-    resources:profile.resources.concat(['unit-specific learner notes and evidence checklist','instructor observation rubric']),
-    assessment:{formative:['Oral questioning on the unit purpose and terminology.','Observation of preparation, sequence and safety decisions.','Review of the learner’s task record and quality checks.'],summativeEvidence:profile.evidence,criteria:['Knowledge and terminology are accurate.','Preparation and resources are appropriate.','Task sequence follows the approved method.','Safety, ethics and role boundaries are maintained.','Outcome is checked against the required criteria.','Evidence and records are complete and accurate.'],assessorDecision:'Competent / Further practice required, with specific feedback and a documented reassessment plan.'},
-    studyNotes:{before:'Confirm the instruction, scope, people affected, resources, tools and hazards.',during:'Follow the approved sequence, communicate at decision points, observe changes and keep the work organised.',after:'Verify the outcome, complete records, report exceptions and reflect on improvements.'},
-    questionBank:q,
-    referenceSources:[['NCTVET Jamaica — Competency Standards','https://www.nctvetjamaica.org/?page_id=272'],['HEART/NSTA Trust — Training and qualifications','https://www.heart-nsta.org/what-we-offer/']].concat(refs[course.cat]||[]),
-    verificationNote:'This is a Tikora Academy teaching draft mapped to the supplied course and competency-unit title. Confirm the current Jamaican unit standard, performance criteria, range, evidence guide, legal requirements and equipment-specific instructions with the relevant authority and a qualified instructor before formal delivery or assessment.'
+    practiceSequence:notes.sequence,
+    commonErrors:notes.errors,
+    practicalScenario:profile.scenario+' The task is specifically to '+task+'. The learner must identify the required standard, prepare resources, complete or simulate the work within their authority, verify the result and record evidence.'
   };
 }
 const result={schema:'tikora-academy.lesson-plans/v1',generatedFrom:'app/courses-data.js',courseCount:Object.keys(courses).length,lessonUnitCount:0,courses:{}};
 for(const [id,course] of Object.entries(courses)){
   const modules=(course.modules||[]).map((mod,mi)=>({moduleTitle:mod.title,units:(mod.lessons||[]).map((unit,li)=>unit.type==='lesson'?buildUnit({courseId:id,...course},mod,unit,mi,li):null).filter(Boolean)}));
   result.lessonUnitCount+=modules.reduce((n,m)=>n+m.units.length,0);
-  result.courses[id]={courseId:id,title:course.name,category:course.cat,level:course.level,modules,contentStatus:'ACADEMY_DRAFT_REQUIRES_INSTRUCTOR_AND_SME_REVIEW'};
+  const profile=profiles[course.cat]||profiles['Business & Management'];
+  result.courses[id]={
+    courseId:id,title:course.name,category:course.cat,level:course.level,levelLabel:course.lvlLabel,
+    description:course.desc,learningOutcomes:course.outcomes||[],prerequisites:course.prerequisites||'Review course entry guidance with an instructor.',
+    teachingProfile:profile,
+    lessonPlanTemplate:[
+      {stage:'Engage and diagnose',minutes:10,instructor:'Connect the unit to its workplace scenario; state the outcome and check prior knowledge and safety understanding.',learner:'Explain the task purpose and identify unfamiliar terms or risks.'},
+      {stage:'Teach essential knowledge',minutes:15,instructor:'Teach the unit concepts, vocabulary, instructions and decision points using authentic documents or equipment.',learner:'Annotate notes and explain how the concepts apply to this competency unit.'},
+      {stage:'Demonstrate the method',minutes:15,instructor:'Model the approved task sequence and explain quality checks, safety controls and stop-work decisions.',learner:'Observe, record the sequence and identify critical control points.'},
+      {stage:'Guided practice',minutes:25,instructor:'Coach the first practice cycle, observe technique and correct errors before they become habits.',learner:'Practise each stage using the checklist and explain decisions while receiving feedback.'},
+      {stage:'Independent application',minutes:15,instructor:'Set a realistic scenario with a changed condition or quality issue and observe learner decisions.',learner:'Complete the task or approved simulation, verify the result and record evidence.'},
+      {stage:'Review and assess',minutes:10,instructor:'Use oral questions, an observation checklist and feedback against unit criteria.',learner:'Summarise learning, identify an improvement and complete the knowledge check.'}
+    ],
+    assessmentFramework:{
+      formative:['Oral questioning on the unit purpose and terminology.','Observation of preparation, sequence and safety decisions.','Review of the learner’s task record and quality checks.'],
+      criteria:['Knowledge and terminology are accurate.','Preparation and resources are appropriate.','Task sequence follows the approved method.','Safety, ethics and role boundaries are maintained.','Outcome is checked against the required criteria.','Evidence and records are complete and accurate.'],
+      assessorDecision:'Competent / Further practice required, with specific feedback and a documented reassessment plan.'
+    },
+    referenceSources:[['NCTVET Jamaica — Competency Standards','https://www.nctvetjamaica.org/?page_id=272'],['HEART/NSTA Trust — Training and qualifications','https://www.heart-nsta.org/what-we-offer/']].concat(refs[course.cat]||[]),
+    contentStatus:'ACADEMY_DRAFT_REQUIRES_INSTRUCTOR_AND_SME_REVIEW',
+    modules
+  };
 }
 if(result.courseCount!==35||result.lessonUnitCount!==1506)throw new Error('Unexpected catalogue size: '+result.courseCount+' courses / '+result.lessonUnitCount+' units');
 const output='/* Generated by scripts/build-course-lesson-plans.js. Do not hand-edit. */\nwindow.COURSE_LESSON_PLANS = '+JSON.stringify(result)+';\n';
