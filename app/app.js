@@ -2020,8 +2020,8 @@ function submitQuiz() {
   html += '</div>';
 
   html += '<div style="margin-top:25px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">';
-  html += '<button class="btn btn-primary" onclick="navigate(\'' + quizState.courseId + '\')">← Back to Course</button>';
-  if (!passed) html += '<button class="btn btn-outline" onclick="startQuiz(\'' + quizState.courseId + '\',' + quizState.moduleIdx + ',' + quizState.lessonIdx + ')">🔄 Retake Quiz</button>';
+  html += '<button class="btn btn-primary" onclick="' + (quizState.isTVET ? "openTVETCourse('" + quizState.courseId + "')" : "navigate('" + quizState.courseId + "')") + '">← Back to Course</button>';
+  if (!passed) html += '<button class="btn btn-outline" onclick="' + (quizState.isTVET ? "startTVETQuiz('" + quizState.courseId + "'," + quizState.moduleIdx + "," + quizState.lessonIdx + ")" : "startQuiz('" + quizState.courseId + "'," + quizState.moduleIdx + "," + quizState.lessonIdx + ")") + '">🔄 Retake Quiz</button>';
   if (passed && quizState.isFinal) html += '<button class="btn" style="background:var(--success);color:#fff;" onclick="generateCertificate(\'' + quizState.courseId + '\')">🎓 View Certificate</button>';
   html += '</div></div>';
 
