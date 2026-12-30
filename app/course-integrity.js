@@ -7,6 +7,45 @@
   var PLACEHOLDERS = ['lorem ipsum','sample lesson','test question','demo course','placeholder','generic ai filler','temporary quiz','fake course'];
   var PASS_MARK = 80;
 
+  // The newer TVET catalogue is loaded from courses-data.js after app.js.
+  // Bridge every NEW_COURSES record into the legacy COURSE_DATA registry so
+  // lesson generation, quiz generation, validation and learner navigation all
+  // resolve the same course ID. Without this bridge, TVET quiz generation
+  // receives an unknown slug and returns an empty bank (appearing as a blank
+  // quiz destination to the learner).
+  if (typeof COURSE_DATA !== 'undefined' && window.NEW_COURSES && typeof window.NEW_COURSES === 'object') {
+    Object.keys(window.NEW_COURSES).forEach(function (id) {
+      var source = window.NEW_COURSES[id];
+      if (!source || !Array.isArray(source.modules)) return;
+      var existing = COURSE_DATA[id];
+      if (!existing) {
+        COURSE_DATA[id] = {
+          name: source.name || id,
+          cat: source.cat || 'General',
+          level: Number(source.level || 2),
+          lvlLabel: source.lvlLabel || '',
+          desc: source.desc || '',
+          cert: source.cert || 'Tikora Academy Certificate of Completion',
+          certFull: source.certFull || '',
+          unitCount: source.unitCount || 0,
+          totalHours: source.totalHours || 0,
+          modules: source.modules,
+          outcomes: Array.isArray(source.outcomes) ? source.outcomes : [],
+          sources: Array.isArray(source.sources) ? source.sources : []
+        };
+      } else {
+        // Keep the existing course definition authoritative; fill only absent
+        // metadata and never overwrite its authored modules.
+        existing.cat = existing.cat || source.cat || 'General';
+        existing.level = Number(existing.level || source.level || 2);
+        existing.lvlLabel = existing.lvlLabel || source.lvlLabel || '';
+        existing.desc = existing.desc || source.desc || '';
+        existing.cert = existing.cert || source.cert || '';
+        existing.certFull = existing.certFull || source.certFull || '';
+      }
+    });
+  }
+
   var DOMAIN_PROFILES = {
     'Agriculture': {
       focus: 'agricultural machinery, farm operations, land preparation, maintenance, agricultural chemicals, irrigation/drainage, records, environmental practice and workplace professionalism',
