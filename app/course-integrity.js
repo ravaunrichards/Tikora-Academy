@@ -319,7 +319,8 @@
 
   function buildSubjectLesson(courseId, moduleIdx, lessonIdx){
     var data=COURSE_DATA[courseId], lesson=data.modules[moduleIdx].lessons[lessonIdx];
-    var domain=topicRule(lesson.title,data.cat), p=DOMAIN_PROFILES[domain]||profileFor(data);\n    var assessment=assessmentProfile(domain), evidenceText=assessment&&assessment.evidence?assessment.evidence:'a completed task record, observed performance and a verified outcome matched to the competency-unit requirements';
+    var domain=topicRule(lesson.title,data.cat), p=DOMAIN_PROFILES[domain]||profileFor(data);
+    var assessment=assessmentProfile(domain), evidenceText=assessment&&assessment.evidence?assessment.evidence:'a completed task record, observed performance and a verified outcome matched to the competency-unit requirements';
     var specific=lessonSpecific(lesson.title,domain), teaching=unitTeachingNotes(lesson.title,domain), level=Number(data.level|| (data.meta&&data.meta.level)||2), band=levelGuidance(level);
     var courseName=data.name, moduleName=data.modules[moduleIdx].title;
     var title=cleanTitle(lesson.title), task=title.charAt(0).toLowerCase()+title.slice(1);
