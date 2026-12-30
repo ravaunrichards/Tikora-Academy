@@ -334,7 +334,7 @@
       },
       'Beauty & Wellness':{
         method:'complete client consultation and consent, check relevant contraindications, prepare a hygienic workstation and follow product and equipment instructions',
-        safety:'stop the service, protect the client, follow product guidance and the salon incident procedure, and refer concerns beyond the practitioner's scope',
+        safety:'stop the service, protect the client, follow product guidance and the salon incident procedure, and refer concerns beyond the practitioner\'s scope',
         evidence:'a client consultation and service record, hygiene checks, product details, treatment observations and appropriate aftercare advice'
       },
       'Business & Management':{
