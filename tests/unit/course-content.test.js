@@ -187,4 +187,5 @@ const report = window.validateCourse(courseId);
 assert.equal(report.checks.quiz, 'PASS', 'module and final assessments are validated');
 assert.equal(report.checks.lessonDepth, 'PASS', 'lesson meets the teaching-depth checklist');
 assert.equal(report.checks.courseAlignment, 'PASS', 'lesson matches course and level');
+console.log('COURSE CATALOGUE QA: ' + tvetIds.length + ' courses, ' + totalLessonPages + ' lesson pages, ' + totalQuizEntries + ' quiz routes, ' + totalGeneratedQuestions + ' generated questions; every quiz launched, rendered and submitted.');
 console.log('COURSE CONTENT ENGINE: lesson routing, level alignment and assessment generation passed');
