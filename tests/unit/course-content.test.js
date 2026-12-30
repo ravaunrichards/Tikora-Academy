@@ -154,7 +154,8 @@ function extractFunction(name, nextFunctionName) {
 vm.runInContext(
   extractFunction('startTVETQuiz', 'getLessonContent') +
   extractFunction('renderQuizQuestion', 'formatTime') +
-  extractFunction('formatTime', 'selectQuizOption'),
+  extractFunction('formatTime', 'selectQuizOption') +
+  extractFunction('submitQuiz', 'generateCertificate'),
   sandbox,
   { timeout: 5000 }
 );
