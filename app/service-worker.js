@@ -1,5 +1,5 @@
 /* Tikora Academy — Service Worker */
-const CACHE_NAME = 'tikora-academy-v61-course-lesson-plans';
+const CACHE_NAME = 'tikora-academy-v62-course-quiz-recovery';
 const ASSETS = [
   './',
   './index.html',
