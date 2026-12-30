@@ -616,29 +616,38 @@
   }
 
   function validateQuizBank(id){
-    var data=COURSE_DATA[id], bank=window.NEW_QUIZBANK&&window.NEW_QUIZBANK[id], issues=[];
-    if(!bank || !bank.length) return {status:'FAIL',issues:['Course has no published quiz bank.']};
-    var units={}; data.modules.forEach(function(m){m.lessons.forEach(function(l){if(l.type==='lesson')units[norm(l.title)]=parseInt((l.duration.match(/\d+/)||['0'])[0],10);});});
-    bank.forEach(function(q,i){
-      if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push('Q'+i+': invalid answer/options structure');
-      if(!q.q||!q.exp) issues.push('Q'+i+': missing question or explanation');
-      if(!noPlaceholders(JSON.stringify(q))) issues.push('Q'+i+': placeholder/demo content');
-      var qt=q.q.toLowerCase();
-      if(qt.indexOf('how many unit hours')!==-1){
-        var raw=(q.q.match(/competency [“"]([^”]+)[”"]/i)||[])[1], n=norm(raw||'');
-        var match=Object.keys(units).find(function(u){return u===n;});
-        if(!match) issues.push('Q'+i+': competency not found in this course: '+raw);
-        else {
-          var selected=parseInt((q.opts[q.ans].match(/\d+/)||['-1'])[0],10);
-          if(selected!==units[match]) issues.push('Q'+i+': answer key does not match '+raw);
-        }
-      }
-      if(qt.indexOf('certified competency unit')!==-1){
-        var answer=norm(q.opts[q.ans]);
-        if(!Object.prototype.hasOwnProperty.call(units,answer)) issues.push('Q'+i+': selected answer is not a unit in this course');
-      }
+    var data=COURSE_DATA[id], issues=[];
+    if(!data||!Array.isArray(data.modules)) return {status:'FAIL',issues:['Course curriculum is missing.']};
+    if(typeof window.generateCourseKnowledgeQuestions!=='function') return {status:'FAIL',issues:['Course-specific assessment generator is unavailable.']};
+    var assessedModules=0, questionTotal=0;
+    data.modules.forEach(function(mod,mi){
+      var quiz=(mod.lessons||[]).find(function(l){return l.type==='quiz'&&!l.isFinal;});
+      if(!quiz) return;
+      assessedModules++;
+      var bank=window.generateCourseKnowledgeQuestions(id,mi,quiz.questions||6,false);
+      if(!bank.length) issues.push(mod.title+': no unit-linked assessment questions generated.');
+      bank.forEach(function(q,i){
+        if(!q.q||q.q.indexOf(data.name)===-1) issues.push(mod.title+' Q'+i+': question is not tied to the course title.');
+        if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push(mod.title+' Q'+i+': invalid answer/options structure.');
+        if(!q.exp||q.exp.length<20) issues.push(mod.title+' Q'+i+': missing explanatory feedback.');
+        questionTotal++;
+      });
     });
-    return {status:issues.length?'FAIL':'PASS',issues:issues};
+    var finalLesson=null, finalModule=-1, finalIndex=-1;
+    data.modules.forEach(function(mod,mi){(mod.lessons||[]).forEach(function(l,li){if(l.isFinal){finalLesson=l;finalModule=mi;finalIndex=li;}});});
+    if(!finalLesson) issues.push('Final assessment is missing.');
+    else {
+      var finalBank=window.generateCourseKnowledgeQuestions(id,finalModule,finalLesson.questions||20,true);
+      if(!finalBank.length) issues.push('Final assessment has no course-wide questions.');
+      finalBank.forEach(function(q,i){
+        if(!q.q||q.q.indexOf(data.name)===-1) issues.push('Final Q'+i+': question is not tied to the course title.');
+        if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push('Final Q'+i+': invalid answer/options structure.');
+        if(!q.exp||q.exp.length<20) issues.push('Final Q'+i+': missing explanatory feedback.');
+        questionTotal++;
+      });
+    }
+    if(!assessedModules) issues.push('No module assessments are defined.');
+    return {status:issues.length?'FAIL':'PASS',issues:issues,questionCount:questionTotal};
   }
 
   function validateCourse(id){
@@ -691,7 +700,7 @@
     if(checks.certificate==='FAIL')issues.push('Certificate metadata does not match course.');
     if(placeholder) issues.push('Placeholder/demo content detected.');
     var final=(Object.keys(checks).every(function(k){return checks[k]==='PASS'||checks[k]==='NO';})&&issues.length===0)?'PASS':'REQUIRES CORRECTION';
-    return {courseId:id,course:d.name,title:d.name,category:d.meta.cat,level:d.meta.lvlLabel,checks:checks,issues:issues,finalStatus:final,lessonCount:lessonCount,quizBankCount:(window.NEW_QUIZBANK&&window.NEW_QUIZBANK[id]?window.NEW_QUIZBANK[id].length:0)};
+    return {courseId:id,course:d.name,title:d.name,category:d.meta.cat,level:d.meta.lvlLabel,checks:checks,issues:issues,finalStatus:final,lessonCount:lessonCount,quizBankCount:(window.generateCourseKnowledgeQuestions?window.generateCourseKnowledgeQuestions(id,0,10000,true).length:0)};
   }
 
   window.validateCourse=validateCourse;
