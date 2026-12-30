@@ -48,30 +48,52 @@ const window = sandbox;
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
 
+let totalQuizEntries = 0;
+let totalGeneratedQuestions = 0;
+let totalLessonPages = 0;
 tvetIds.forEach(id => {
   const data = sandbox.NEW_COURSES[id];
   assert.ok(window.COURSE_DATA[id], 'TVET course is bridged into the lesson and quiz registry: ' + id);
   assert.equal(window.COURSE_DATA[id].name, data.name, 'bridged course preserves its exact title: ' + id);
-  const quizModules = [];
+
   data.modules.forEach((mod, mi) => {
-    if ((mod.lessons || []).some(item => item.type === 'quiz' && !item.isFinal)) quizModules.push(mi);
-  });
-  quizModules.forEach(mi => {
-    const bank = window.generateCourseKnowledgeQuestions(id, mi, 5, false);
-    assert.ok(bank.length > 0, 'module quiz generates questions for ' + data.name + ' / ' + data.modules[mi].title);
-    bank.forEach(q => {
-      assert.ok(q.q.includes(data.name), 'question identifies the correct course');
-      assert.equal(q.opts.length, 4, 'TVET question has four answer choices');
-      assert.ok(q.ans >= 0 && q.ans < 4, 'TVET answer key is valid');
-      assert.ok(q.exp && q.exp.length > 20, 'TVET question includes explanatory feedback');
+    (mod.lessons || []).forEach((item, li) => {
+      if (item.type === 'lesson') {
+        const page = window.getLessonContent(id, mi, li);
+        assert.ok(page && typeof page.content === 'string' && page.content.length > 1800,
+          'every course lesson opens with substantive content: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(data.name), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(item.title), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
+        totalLessonPages++;
+      }
+      if (item.type === 'quiz') {
+        totalQuizEntries++;
+        const requested = Math.max(1, Number(item.questions) || 10);
+        const bank = window.generateCourseKnowledgeQuestions(id, mi, requested, !!item.isFinal);
+        assert.equal(bank.length, requested,
+          'every quiz entry creates its advertised number of questions: ' + data.name + ' / ' + item.title);
+        bank.forEach((q, qi) => {
+          assert.ok(q.q.includes(data.name), 'question identifies its own course: ' + data.name + ' / ' + item.title + ' / ' + qi);
+          assert.equal(q.opts.length, 4, 'question has four answer choices');
+          assert.ok(q.opts.every(option => typeof option === 'string' && option.trim().length > 0), 'all answer choices are populated');
+          assert.ok(q.ans >= 0 && q.ans < 4, 'answer key points to a displayed option');
+          assert.ok(q.exp && q.exp.length > 20, 'question includes explanatory feedback');
+        });
+        totalGeneratedQuestions += bank.length;
+      }
     });
   });
-  const finalModule = data.modules.findIndex(mod => (mod.lessons || []).some(item => item.type === 'quiz' && item.isFinal));
-  if (finalModule >= 0) {
-    const finalBank = window.generateCourseKnowledgeQuestions(id, finalModule, 5, true);
-    assert.ok(finalBank.length > 0, 'final assessment generates questions for ' + data.name);
-  }
+
+  const finalEntries = data.modules.flatMap((mod, mi) =>
+    (mod.lessons || []).map((item, li) => ({ item, mi, li })).filter(x => x.item.type === 'quiz' && x.item.isFinal));
+  assert.equal(finalEntries.length, 1, 'each course has exactly one final assessment: ' + data.name);
 });
+assert.ok(totalQuizEntries >= tvetIds.length, 'every course has at least one quiz entry');
+assert.ok(totalGeneratedQuestions > totalQuizEntries, 'the catalogue generates a real question bank, not empty quiz placeholders');
+assert.equal(totalLessonPages, tvetIds.reduce((n, id) =>
+  n + sandbox.NEW_COURSES[id].modules.reduce((m, mod) =>
+    m + (mod.lessons || []).filter(item => item.type === 'lesson').length, 0), 0),
+  'every lesson page in all 35 courses was exercised');
 
 const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
 assert.equal(questions.length, 4, 'module assessment returns requested question count');
