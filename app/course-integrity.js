@@ -679,7 +679,7 @@
     checks.objectives=(m.objectives&&m.objectives.length>=3)?'PASS':'FAIL';
     checks.modules=(d.modules&&d.modules.length>0)?'PASS':'FAIL';
     var lessonCount=0, defaultCount=0, shallowCount=0, alignmentCount=0, missingQuiz=0, finalCount=0;
-    var requiredSections=['Lesson purpose','Learning outcomes','Core knowledge and concepts','Level '+Number(d.level||2)+' performance expectations','Worked workplace scenario','Practical learning activity','Safety, ethics and professional practice','Knowledge check','Evidence checklist','Further study and reference sources'];
+    var requiredSections=['Lesson purpose','Learning outcomes','Core knowledge and concepts','Level '+Number(d.level||2)+' performance expectations','Worked workplace scenario','Practical learning activity','Safety, ethics and professional practice','Knowledge check','Evidence checklist','Study notes and key takeaways','Applied workplace case study','Practical assignment and submission brief','Assessment rubric','Further study and reference sources'];
     d.modules.forEach(function(mod,mi){
       if(!mod.lessons||!mod.lessons.length) issues.push('Module '+(mi+1)+' has no lessons.');
       mod.lessons.forEach(function(l,li){
