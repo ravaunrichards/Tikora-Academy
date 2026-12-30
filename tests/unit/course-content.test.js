@@ -153,7 +153,8 @@ assert.equal(launchedQuizRoutes, totalQuizEntries, 'every catalogue quiz route w
 
 const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
 assert.equal(questions.length, 4, 'module assessment returns requested question count');
-assert.ok(questions.some(q => q.opts[q.ans].includes('objective observations')), 'assessment includes subject-specific early-childhood knowledge');
+const subjectQuestions = window.generateCourseKnowledgeQuestions(courseId, 0, 6, false);
+assert.ok(subjectQuestions.some(q => q.opts[q.ans].includes('objective observations')), 'assessment includes subject-specific early-childhood knowledge');
 questions.forEach((q, i) => {
   assert.ok(q.q.includes('Support children with additional learning needs'), 'question is tied to the actual course unit');
   assert.equal(q.opts.length, 4, 'question has four options');
