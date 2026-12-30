@@ -42,7 +42,7 @@ assert.match(auth,/document\.documentElement\.classList\.add\('ta-embedded'\)/);
 assert.match(auth,/window\.openModal = function/);
 assert.match(auth,/bridge\.isEmbedded\(\)/);
 assert.match(css,/\.ta-embedded \.nav-btn-signin/);
-assert.match(sw,/v60-tools-studio-navigation/);
+assert.match(sw,/v62-course-quiz-recovery/);
 assert.match(sw,/academy-dashboard-nav\.js/);
 assert.match(runner,/academy-navigation\.test\.js/);
 assert.doesNotMatch(html,/data-page=["']games?["']/i);
