@@ -178,6 +178,7 @@
 
   function topicRule(title,cat){
     var t=norm(title);
+    if(cat==='Education & Childcare' && /child|early childhood|curriculum|parent|learning|sensory|cognitive|behaviour|development|special needs/.test(t)) return 'Education & Childcare';
     var rules=[
       [/tractor|farm machinery|implement|pesticide|agricultural chemical|land for planting|irrigation|drainage|greenhouse|farm properties/, 'Agriculture'],
       [/patient|medical|health|vital signs|blood specimen|infection|medication|nursing|anatomy|physiology|hiv|first aid|elderly|child|disabilit|nutrition/, 'Allied Health'],
