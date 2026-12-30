@@ -59,6 +59,10 @@ vm.runInContext(catalogueSource, sandbox, { timeout: 5000 });
 const tvetIds = Object.keys(sandbox.NEW_COURSES || {});
 assert.equal(tvetIds.length, 35, 'the complete 35-course TVET catalogue loads in the test runtime');
 const window = sandbox;
+const plansSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-lesson-plans.js'), 'utf8');
+vm.runInContext(plansSource, sandbox, { timeout: 10000 });
+assert.equal(window.COURSE_LESSON_PLANS.courseCount, 35, 'generated lesson-plan asset contains all courses');
+assert.equal(window.COURSE_LESSON_PLANS.lessonUnitCount, 1506, 'generated lesson-plan asset contains all competency units');
 function escapeExpected(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
@@ -77,6 +81,10 @@ tvetIds.forEach(id => {
     (mod.lessons || []).forEach((item, li) => {
       if (item.type === 'lesson') {
         const page = window.getLessonContent(id, mi, li);
+        const staticModule = window.COURSE_LESSON_PLANS.courses[id].modules[mi];
+        const staticUnit = staticModule.units.find(unit => unit.itemIndex === li);
+        assert.ok(staticUnit && typeof staticUnit.lessonHtml === 'string' && staticUnit.lessonHtml.length > 1800,
+          'generated lesson asset contains a complete page for every unit: ' + data.name + ' / ' + item.title);
         assert.ok(page && typeof page.content === 'string' && page.content.length > 1800,
           'every course lesson opens with substantive content: ' + data.name + ' / ' + item.title);
         assert.ok(page.content.includes(escapeExpected(data.name)), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
@@ -88,6 +96,11 @@ tvetIds.forEach(id => {
       if (item.type === 'quiz') {
         totalQuizEntries++;
         const requested = Math.max(1, Number(item.questions) || 10);
+        const staticAssessment = window.COURSE_LESSON_PLANS.courses[id].modules[mi].assessments.find(
+          assessment => assessment.itemIndex === li
+        );
+        assert.ok(staticAssessment && staticAssessment.questions.length === requested,
+          'generated assessment asset contains the full question bank: ' + data.name + ' / ' + item.title);
         const bank = window.generateCourseKnowledgeQuestions(id, mi, requested, !!item.isFinal);
         assert.equal(bank.length, requested,
           'every quiz entry creates its advertised number of questions: ' + data.name + ' / ' + item.title);
