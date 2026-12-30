@@ -1606,7 +1606,7 @@ function tvetCertHtml(course, slug) {
     h += '<p style="font-size:13px;color:#667085;">Progress: ' + done + ' / ' + (total||'?') + ' units (' + pct + '%).</p>';
   } else {
     h += '<p><strong>Course requirements complete.</strong> Your certificate record can be opened from your learner account.</p>';
-    h += '<button class="btn btn-primary btn-sm" onclick="generateCertificate(\\'' + slug + '\\')">View earned certificate</button>';
+    h += '<button class="btn btn-primary btn-sm" onclick="generateCertificate(\'' + slug + '\')">View earned certificate</button>';
   }
   h += '</div>';
   return h;
@@ -1700,7 +1700,7 @@ function startTVETLesson(slug, moduleIdx, lessonIdx) {
     document.getElementById('lesson-viewer-content').innerHTML =
       '<div class="quiz-empty-state" role="alert"><h2>Lesson content needs attention</h2>' +
       '<p>This competency unit has not passed the content checks, so incomplete or unrelated material has not been shown as a real lesson.</p>' +
-      '<button class="btn btn-primary" onclick="openTVETCourse(\\'' + slug + '\\')">Return to course curriculum</button></div>';
+      '<button class="btn btn-primary" onclick="openTVETCourse(\'' + slug + '\')">Return to course curriculum</button></div>';
     showToast('This lesson is blocked until its course-specific content is corrected.', true);
     return;
   }
