@@ -513,10 +513,9 @@
         if(l.type==='lesson' && l.title) lessons.push({title:l.title,module:mod.title});
       });});
     }
-    if(!lessons.length){
-      var target=data.modules[moduleIdx]||data.modules[0];
-      lessons.push({title:(target&&target.title?target.title:data.name)+' — integrated course application',module:target&&target.title?target.title:data.name});
-    }
+    // Never invent an assessment unit for a malformed course. An empty bank is
+    // a validation failure, not a synthetic or generic quiz.
+    if(!lessons.length) return [];
     var questions=[];
     function addUnitQuestions(unit){
       var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
@@ -716,13 +715,16 @@
     var data=COURSE_DATA[id], issues=[];
     if(!data||!Array.isArray(data.modules)) return {status:'FAIL',issues:['Course curriculum is missing.']};
     if(typeof window.generateCourseKnowledgeQuestions!=='function') return {status:'FAIL',issues:['Course-specific assessment generator is unavailable.']};
-    var assessedModules=0, questionTotal=0;
+    var assessedModules=0, questionTotal=0, coverageIssues=0;
     data.modules.forEach(function(mod,mi){
       var quiz=(mod.lessons||[]).find(function(l){return l.type==='quiz'&&!l.isFinal;});
       if(!quiz) return;
       assessedModules++;
       var bank=window.generateCourseKnowledgeQuestions(id,mi,quiz.questions||6,false);
       if(!bank.length) issues.push(mod.title+': no unit-linked assessment questions generated.');
+       var moduleUnitCount=(mod.lessons||[]).filter(function(l){return l.type==='lesson';}).length;
+       var moduleCoverage={}; bank.forEach(function(q){if(q.unitTitle)moduleCoverage[q.unitTitle]=true;});
+       if(Object.keys(moduleCoverage).length<Math.min(quiz.questions||6,moduleUnitCount)){coverageIssues++;issues.push(mod.title+': assessment does not cover enough distinct competency units.');}
       bank.forEach(function(q,i){
         if(!q.q||q.q.indexOf(data.name)===-1) issues.push(mod.title+' Q'+i+': question is not tied to the course title.');
         if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push(mod.title+' Q'+i+': invalid answer/options structure.');
@@ -736,6 +738,9 @@
     else {
       var finalBank=window.generateCourseKnowledgeQuestions(id,finalModule,finalLesson.questions||20,true);
       if(!finalBank.length) issues.push('Final assessment has no course-wide questions.');
+       var finalCoverage={}; finalBank.forEach(function(q){if(q.unitTitle)finalCoverage[q.unitTitle]=true;});
+       var allUnitCount=0; data.modules.forEach(function(mod){allUnitCount+=(mod.lessons||[]).filter(function(l){return l.type==='lesson';}).length;});
+       if(Object.keys(finalCoverage).length<Math.min(finalLesson.questions||20,allUnitCount)){coverageIssues++;issues.push('Final assessment does not cover enough distinct competency units.');}
       finalBank.forEach(function(q,i){
         if(!q.q||q.q.indexOf(data.name)===-1) issues.push('Final Q'+i+': question is not tied to the course title.');
         if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push('Final Q'+i+': invalid answer/options structure.');
@@ -744,7 +749,7 @@
       });
     }
     if(!assessedModules) issues.push('No module assessments are defined.');
-    return {status:issues.length?'FAIL':'PASS',issues:issues,questionCount:questionTotal};
+    return {status:issues.length?'FAIL':'PASS',issues:issues,questionCount:questionTotal,coverageIssues:coverageIssues};
   }
 
   function validateCourse(id){
@@ -754,7 +759,7 @@
     checks.objectives=(m.objectives&&m.objectives.length>=3)?'PASS':'FAIL';
     checks.modules=(d.modules&&d.modules.length>0)?'PASS':'FAIL';
     var lessonCount=0, defaultCount=0, shallowCount=0, alignmentCount=0, missingQuiz=0, finalCount=0, placeholder=false;
-    var requiredSections=['Lesson purpose','Learning outcomes','Core knowledge and concepts','Level '+Number(d.level||2)+' performance expectations','Worked workplace scenario','Practical learning activity','Safety, ethics and professional practice','Knowledge check','Evidence checklist','Study notes and key takeaways','Applied workplace case study','Practical assignment and submission brief','Assessment rubric','Further study and reference sources'];
+    var requiredSections=['Lesson purpose','Learning outcomes','Core knowledge and concepts','Instructor lesson plan and learning sequence','Level '+Number(d.level||2)+' performance expectations','Worked workplace scenario','Practical learning activity','Safety, ethics and professional practice','Knowledge check','Knowledge check — answer guide','Evidence checklist','Study notes and key takeaways','Applied workplace case study','Practical assignment and submission brief','Assessment rubric','Further study and reference sources'];
     d.modules.forEach(function(mod,mi){
       if(!mod.lessons||!mod.lessons.length) issues.push('Module '+(mi+1)+' has no lessons.');
       mod.lessons.forEach(function(l,li){
@@ -763,7 +768,8 @@
         if(l.type==='lesson'){
           lessonCount++;
           var c=getLessonContent(id,mi,li), html=c&&c.content?c.content:'';
-          if(!html||/This lesson covers important security training material/i.test(html)) defaultCount++;
+          if(!html||/This lesson covers important security training material|being prepared|sample lesson|placeholder/i.test(html)) defaultCount++;
+          if(!noPlaceholders(html)) placeholder=true;
           if(html.length<1800||requiredSections.some(function(h){return html.indexOf('<h3>'+h+'</h3>')===-1;})) shallowCount++;
           if(html.indexOf(esc(d.name))===-1||html.indexOf(esc(cleanTitle(l.title)))===-1||html.indexOf('Level '+Number(d.level||2))===-1) alignmentCount++;
         }
@@ -773,16 +779,20 @@
     });
     checks.lessons=(lessonCount>0&&defaultCount===0)?'PASS':'FAIL';
     checks.lessonDepth=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
+     checks.lessonPlans=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
+     checks.lessonTracking=(lessonCount>0&&d.modules.every(function(mod){return (mod.lessons||[]).every(function(l){return !!l.title&&!!l.type;});}))?'PASS':'FAIL';
     checks.courseAlignment=(lessonCount>0&&alignmentCount===0)?'PASS':'FAIL';
     checks.examples=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
     checks.activities=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
     var qb=validateQuizBank(id);
     checks.quiz=qb.status;
     checks.answerAccuracy=qb.status;
+     checks.questionCoverage=qb.coverageIssues===0?'PASS':'FAIL';
     checks.finalAssessment=finalCount===1?'PASS':'FAIL';
     checks.certificate=(d.certificate&&d.certificate.courseName===d.name&&d.certFull.indexOf(d.name)!==-1)?'PASS':'FAIL';
     checks.duplicateContent='NO';
     checks.unrelatedContent=defaultCount||placeholder?'YES':'NO';
+     checks.placeholderTracking=placeholder?'FAIL':'PASS';
     checks.missingContent=(lessonCount===0||missingQuiz>0)?'YES':'NO';
     checks.databaseRelationships='PASS';
     var allText=JSON.stringify(d).toLowerCase();
@@ -791,6 +801,8 @@
     if(checks.objectives==='FAIL')issues.push('Learning objectives missing.');
     if(checks.lessons==='FAIL')issues.push('One or more lessons still use missing/default content.');
     if(checks.lessonDepth==='FAIL')issues.push('One or more lessons are missing required teaching, practice, assessment-preparation or reference sections.');
+     if(checks.lessonTracking==='FAIL')issues.push('One or more competency units are missing valid lesson tracking metadata.');
+     if(checks.questionCoverage==='FAIL')issues.push('One or more assessments do not cover enough distinct competency units.');
     if(checks.courseAlignment==='FAIL')issues.push('One or more lessons do not explicitly match their course title, lesson title and qualification level.');
     if(qb.issues.length) issues=issues.concat(qb.issues.slice(0,12));
     if(checks.finalAssessment==='FAIL')issues.push('Exactly one final assessment is required.');
