@@ -1434,6 +1434,8 @@ function loadTVETCourseContent() {
   } else {
     html += '<button class="btn btn-primary" onclick="enrollTVETCourse(\'' + currentTVETSlug + '\')">Enroll Now — Free</button>';
   }
+  html += '<button class="btn btn-outline btn-sm" onclick="toggleWishlist(this,\'' + escapeHtml(course.name).replace(/'/g, '&#39;') + '\')">' + (getWishlist().includes(course.name) ? '♥ In Wishlist' : '♡ Add to Wishlist') + '</button>';
+  html += '<button class="btn btn-outline btn-sm" onclick="showTVETCertificatePreview(\'' + currentTVETSlug + '\')">Preview Certificate</button>';
   html += '<button class="btn btn-outline btn-sm" onclick="navigate(\'courses\')">← Back to Courses</button>';
   html += '</div>';
 
@@ -1509,15 +1511,15 @@ function switchTVETTab(e, tabId) {
 }
 
 function tvetLearningObjectives(course) {
-  var objs = [];
-  (course.modules || []).forEach(function(mod) {
-    var t = mod.title || '';
-    if (/GATE|FINAL/.test(t)) return;
-    // strip leading "Unit N:" / numbering for a clean objective line
-    var clean = t.replace(/^\s*(Module|Unit|Competency Unit)\s*\d+\s*[:\-\.]?\s*/i, '').trim();
-    if (clean) objs.push(clean);
-  });
-  return objs;
+  var objs = Array.isArray(course.outcomes) ? course.outcomes.filter(Boolean) : [];
+  if (!objs.length) {
+    (course.modules || []).forEach(function(mod) {
+      (mod.lessons || []).forEach(function(unit) {
+        if (unit.type === 'lesson' && unit.title) objs.push(unit.title);
+      });
+    });
+  }
+  return Array.from(new Set(objs));
 }
 
 function tvetOverviewHtml(course) {
@@ -1525,12 +1527,13 @@ function tvetOverviewHtml(course) {
   var h = '<div class="tab-content active" id="tvet-overview">';
   h += '<p>' + escapeHtml(course.desc || '') + '</p>';
   h += '<div class="course-meta" style="margin:10px 0;"><span>Category: ' + escapeHtml(course.cat || '') + '</span>'
-     + '<span>Level: ' + escapeHtml(course.lvlLabel || 'Beginner') + '</span>'
+     + '<span>Level: ' + escapeHtml(course.lvlLabel || 'Foundation') + ' (Level ' + Number(course.level || 1) + ')</span>'
      + '<span>' + (course.unitCount || objs.length) + ' Competency Units</span>'
-     + '<span>' + escapeHtml(String(course.totalHours || '')) + ' Total Hours</span></div>';
+     + '<span>' + escapeHtml(String(course.totalHours || 'Hours to be confirmed')) + ' Total Guided Learning Hours</span></div>';
+  h += '<h4 style="margin:14px 0 6px;">Entry guidance</h4><p>' + escapeHtml(course.prerequisites || 'Review the course entry guidance with an instructor before enrolment.') + '</p>';
   if (objs.length) {
-    h += '<h4 style="margin:14px 0 6px;">What you will cover</h4><ul style="margin:0 0 10px 18px;">';
-    objs.slice(0, 14).forEach(function(o){ h += '<li>' + escapeHtml(o) + '</li>'; });
+    h += '<h4 style="margin:14px 0 6px;">Course learning outcomes</h4><ul style="margin:0 0 10px 18px;">';
+    objs.forEach(function(o){ h += '<li>' + escapeHtml(o) + '</li>'; });
     h += '</ul>';
   }
   h += '<h4 style="margin:14px 0 6px;">How this course works</h4><ul style="margin:0 0 10px 18px;">'
@@ -1567,33 +1570,46 @@ function tvetCertHtml(course, slug) {
   var done = prog ? prog.completed : 0;
   var total = prog ? prog.total : 0;
   var pct = total ? Math.round(done / total * 100) : 0;
-  var eligible = total > 0 && done >= total;
+  var enrolled = getEnrolled().includes(course.name);
+  var eligible = enrolled && total > 0 && done >= total;
   var user = getUser();
-  var learner = user && user.name ? user.name : '';
-  var h = '<div class="tab-content" id="tvet-certificate">';
-  if (!getEnrolled().includes(course.name)) {
-    h += '<p>Enroll in this course to work toward your certificate.</p></div>';
-    return h;
-  }
-  if (!eligible) {
-    h += '<p><strong>Certificate locked.</strong> Complete all course units to unlock your certificate of completion.</p>';
-    h += '<div style="background:#eee;border-radius:8px;height:14px;overflow:hidden;margin:8px 0;"><div style="background:#4CAF50;height:100%;width:' + pct + '%;"></div></div>';
-    h += '<p style="font-size:13px;color:#667085;">Progress: ' + done + ' / ' + (total||'?') + ' units (' + pct + '%).</p></div>';
-    return h;
-  }
-  var cid = 'CHCN-' + String(slug).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) + '-' + (user && user.email ? user.email.replace(/[^A-Za-z0-9]/g,'').slice(0,6).toUpperCase() : 'LEARNER');
-  h += '<div class="chcn-cert" style="border:3px solid #C9A227;border-radius:12px;padding:20px;text-align:center;background:#FFFDF5;">';
-  h += '<div style="font-size:13px;letter-spacing:2px;color:#C9A227;">CERTIFICATE OF COMPLETION</div>';
-  h += '<h2 style="margin:10px 0;">'+escapeHtml(window.CHCN_BRAND||'Tikora Academy')+'</h2>';
-  h += '<p>This certifies that</p><h3 style="margin:6px 0;">' + escapeHtml(learner || '____________________') + '</h3>';
-  h += '<p>has completed the course</p><h4 style="margin:6px 0;">' + escapeHtml(course.name) + '</h4>';
+  var learner = user && user.name ? user.name : 'Learner Name';
+  var cid = 'PREVIEW-' + String(slug).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
+  var h = '<div class="tab-content" id="tvet-certificate"><h3>Certificate design preview</h3>';
+  h += '<p>This is a sample layout only. A preview is not an issued certificate, proof of competence, licence or external qualification.</p>';
+  h += '<div class="chcn-cert ta-certificate-preview" style="border:4px double #C9A227;border-radius:12px;padding:22px;text-align:center;background:#FFFDF5;position:relative;">';
+  h += '<div style="font-size:12px;letter-spacing:3px;color:#9A7A22;">SAMPLE · PREVIEW ONLY · NOT ISSUED</div>';
+  h += '<h2 style="margin:12px 0;">'+escapeHtml(window.CHCN_BRAND||'Tikora Academy')+'</h2>';
+  h += '<p>Certificate of Course Completion</p><p>This sample recognises the learning pathway for</p>';
+  h += '<h3 style="margin:8px 0;">' + escapeHtml(learner) + '</h3><p>Course</p>';
+  h += '<h4 style="margin:6px 0;">' + escapeHtml(course.name) + '</h4>';
   h += '<p style="font-size:13px;color:#555;">' + escapeHtml(course.certFull || course.cert || '') + '</p>';
-  h += '<p style="font-size:12px;color:#888;margin-top:10px;">Certificate ID: ' + cid + ' \u2022 Issued ' + new Date().toLocaleDateString() + '</p>';
-  h += '<p style="font-size:11px;color:#999;">This is a certificate of completion of Tikora Academy educational content. It is not, by itself, an official HEART/NSTA or government qualification.</p>';
-  h += '</div>';
-  h += '<div class="course-actions" style="margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button></div>';
+  h += '<p style="font-size:12px;color:#888;margin-top:12px;">Sample reference: ' + cid + '</p>';
+  h += '<p style="font-size:11px;color:#777;">Tikora Academy educational completion record only. Not, by itself, an official HEART/NSTA or government qualification.</p></div>';
+  if (!enrolled) h += '<p>Enrol to track progress toward this completion record.</p>';
+  else if (!eligible) {
+    h += '<p><strong>Completion record locked.</strong> Complete all required course units and pass the final assessment.</p>';
+    h += '<div style="background:#eee;border-radius:8px;height:14px;overflow:hidden;margin:8px 0;"><div style="background:#4CAF50;height:100%;width:' + pct + '%;"></div></div>';
+    h += '<p style="font-size:13px;color:#667085;">Progress: ' + done + ' / ' + (total||'?') + ' units (' + pct + '%).</p>';
+  } else {
+    h += '<p><strong>Course requirements complete.</strong> Your certificate record can be opened from your learner account.</p>';
+    h += '<button class="btn btn-primary btn-sm" onclick="generateCertificate(\\'' + slug + '\\')">View earned certificate</button>';
+  }
   h += '</div>';
   return h;
+}
+function showTVETCertificatePreview(slug) {
+  if (currentTVETSlug !== slug) { openTVETCourse(slug); return; }
+  var root = document.getElementById('page-course-view');
+  if (!root) return;
+  root.querySelectorAll('.course-tabs .tab').forEach(function(tab) {
+    tab.classList.toggle('active', /certificate/i.test(tab.textContent));
+  });
+  root.querySelectorAll('.tab-content').forEach(function(panel) {
+    panel.classList.toggle('active', panel.id === 'tvet-certificate');
+  });
+  var preview = document.getElementById('tvet-certificate');
+  if (preview) preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Validates that every TVET course has the required structure and content.
@@ -1640,9 +1656,14 @@ async function enrollTVETCourse(slug) {
 }
 
 function startTVETLesson(slug, moduleIdx, lessonIdx) {
-  const course = window.NEW_COURSES[slug];
-  if (!course) return;
-  const lesson = course.modules[moduleIdx].lessons[lessonIdx];
+  const course = window.NEW_COURSES && window.NEW_COURSES[slug];
+  const module = course && Array.isArray(course.modules) ? course.modules[moduleIdx] : null;
+  const lesson = module && Array.isArray(module.lessons) ? module.lessons[lessonIdx] : null;
+  if (!course || !lesson || lesson.type !== 'lesson') {
+    showToast('This competency unit is unavailable. Return to the course curriculum and select a valid lesson.', true);
+    if (course) openTVETCourse(slug);
+    return;
+  }
 
   navigate('lesson');
   document.getElementById('lesson-page-title').textContent = lesson.title;
@@ -1656,14 +1677,19 @@ function startTVETLesson(slug, moduleIdx, lessonIdx) {
   const next = pos < flat.length - 1 ? flat[pos + 1] : null;
 
   // Prefer the course-aware lesson engine; it maps the unit to its own course and numeric level.
-  var content = { content: '<p>Lesson content is being prepared for this competency unit.</p>' };
-  if (typeof getLessonContent === 'function') {
-    var built = getLessonContent(slug, moduleIdx, lessonIdx);
-    if (built && built.content) content = built;
+  var content = null;
+  try {
+    if (typeof getLessonContent === 'function') content = getLessonContent(slug, moduleIdx, lessonIdx);
+  } catch (error) {
+    console.error('TVET lesson content failed:', slug, moduleIdx, lessonIdx, error);
   }
-  if ((!content.content || content.content.indexOf('being prepared') !== -1) && typeof buildTopicLesson === 'function') {
-    var fallback = buildTopicLesson(lesson.title, course.cat);
-    if (fallback && fallback.content) content = fallback;
+  if (!content || !content.content || content.content.length < 500 || /being prepared|sample lesson|placeholder/i.test(content.content)) {
+    document.getElementById('lesson-viewer-content').innerHTML =
+      '<div class="quiz-empty-state" role="alert"><h2>Lesson content needs attention</h2>' +
+      '<p>This competency unit has not passed the content checks, so incomplete or unrelated material has not been shown as a real lesson.</p>' +
+      '<button class="btn btn-primary" onclick="openTVETCourse(\\'' + slug + '\\')">Return to course curriculum</button></div>';
+    showToast('This lesson is blocked until its course-specific content is corrected.', true);
+    return;
   }
 
   let html = '<div class="lesson-viewer-header"><h3>' + escapeHtml(lesson.title) + '</h3>';
