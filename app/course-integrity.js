@@ -471,7 +471,7 @@
 
   function validateQuizBank(id){
     var data=COURSE_DATA[id], bank=window.NEW_QUIZBANK&&window.NEW_QUIZBANK[id], issues=[];
-    if(!bank) return {status:'PASS',issues:[]};
+    if(!bank || !bank.length) return {status:'FAIL',issues:['Course has no published quiz bank.']};
     var units={}; data.modules.forEach(function(m){m.lessons.forEach(function(l){if(l.type==='lesson')units[norm(l.title)]=parseInt((l.duration.match(/\d+/)||['0'])[0],10);});});
     bank.forEach(function(q,i){
       if(!Array.isArray(q.opts)||q.opts.length!==4||typeof q.ans!=='number'||q.ans<0||q.ans>=q.opts.length) issues.push('Q'+i+': invalid answer/options structure');
@@ -501,7 +501,8 @@
     checks.description=(m.desc&&m.desc.length>80)?'PASS':'FAIL';
     checks.objectives=(m.objectives&&m.objectives.length>=3)?'PASS':'FAIL';
     checks.modules=(d.modules&&d.modules.length>0)?'PASS':'FAIL';
-    var lessonCount=0, defaultCount=0, placeholder=false, missingQuiz=0, finalCount=0;
+    var lessonCount=0, defaultCount=0, shallowCount=0, alignmentCount=0, missingQuiz=0, finalCount=0;
+    var requiredSections=['Lesson purpose','Learning outcomes','Core knowledge and concepts','Level '+Number(d.level||2)+' performance expectations','Worked workplace scenario','Practical learning activity','Safety, ethics and professional practice','Knowledge check','Evidence checklist','Further study and reference sources'];
     d.modules.forEach(function(mod,mi){
       if(!mod.lessons||!mod.lessons.length) issues.push('Module '+(mi+1)+' has no lessons.');
       mod.lessons.forEach(function(l,li){
@@ -509,16 +510,20 @@
         if(!noPlaceholders(JSON.stringify(l))) placeholder=true;
         if(l.type==='lesson'){
           lessonCount++;
-          var c=getLessonContent(id,mi,li);
-          if(!c||!c.content||/This lesson covers important security training material/i.test(c.content)) defaultCount++;
+          var c=getLessonContent(id,mi,li), html=c&&c.content?c.content:'';
+          if(!html||/This lesson covers important security training material/i.test(html)) defaultCount++;
+          if(html.length<1800||requiredSections.some(function(h){return html.indexOf('<h3>'+h+'</h3>')===-1;})) shallowCount++;
+          if(html.indexOf(esc(d.name))===-1||html.indexOf(esc(l.title))===-1||html.indexOf('Level '+Number(d.level||2))===-1) alignmentCount++;
         }
         if(l.type==='quiz' && !l.questions) missingQuiz++;
         if(l.isFinal) finalCount++;
       });
     });
     checks.lessons=(lessonCount>0&&defaultCount===0)?'PASS':'FAIL';
-    checks.examples=checks.lessons;
-    checks.activities=checks.lessons;
+    checks.lessonDepth=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
+    checks.courseAlignment=(lessonCount>0&&alignmentCount===0)?'PASS':'FAIL';
+    checks.examples=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
+    checks.activities=(lessonCount>0&&shallowCount===0)?'PASS':'FAIL';
     var qb=validateQuizBank(id);
     checks.quiz=qb.status;
     checks.answerAccuracy=qb.status;
@@ -533,6 +538,8 @@
     if(checks.description==='FAIL')issues.push('Description missing or too generic.');
     if(checks.objectives==='FAIL')issues.push('Learning objectives missing.');
     if(checks.lessons==='FAIL')issues.push('One or more lessons still use missing/default content.');
+    if(checks.lessonDepth==='FAIL')issues.push('One or more lessons are missing required teaching, practice, assessment-preparation or reference sections.');
+    if(checks.courseAlignment==='FAIL')issues.push('One or more lessons do not explicitly match their course title, lesson title and qualification level.');
     if(qb.issues.length) issues=issues.concat(qb.issues.slice(0,12));
     if(checks.finalAssessment==='FAIL')issues.push('Exactly one final assessment is required.');
     if(checks.certificate==='FAIL')issues.push('Certificate metadata does not match course.');
