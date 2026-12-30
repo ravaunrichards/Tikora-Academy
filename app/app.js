@@ -1904,7 +1904,7 @@ function renderQuizQuestion() {
   const q = quizState.questions[quizState.current];
   const viewer = document.getElementById('quiz-viewer-content');
   if (!q || !Array.isArray(q.opts) || q.opts.length !== 4 || typeof q.ans !== 'number' || q.ans < 0 || q.ans >= q.opts.length) {
-    if (viewer) viewer.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Quiz content unavailable</h2><p>This question is incomplete or could not be loaded. Return to the course and reopen the assessment.</p><button class="btn btn-primary" onclick="openTVETCourse(\'' + (quizState.courseId || '') + '\')">Return to course</button></div>';
+    if (viewer) viewer.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Quiz content unavailable</h2><p>This question is incomplete or could not be loaded. Return to the course and reopen the assessment.</p><button class="btn btn-primary" onclick="' + (quizState.isTVET ? "openTVETCourse('" + (quizState.courseId || '') + "')" : "navigate('" + (quizState.courseId || 'courses') + "')") + '">Return to course</button></div>';
     if (quizState.timer) clearInterval(quizState.timer);
     return;
   }
