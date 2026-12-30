@@ -490,15 +490,28 @@
 
   window.generateCourseKnowledgeQuestions=function(courseId,moduleIdx,count,isFinal){
     var data=COURSE_DATA[courseId];
-    if(!data||!data.modules) return [];
+    if(!data||!Array.isArray(data.modules)) return [];
     var level=Number(data.level||(data.meta&&data.meta.level)||2), lessons=[];
     data.modules.forEach(function(mod,mi){
       if(isFinal || mi===moduleIdx) (mod.lessons||[]).forEach(function(l){
-        if(l.type==='lesson') lessons.push({title:l.title,module:mod.title});
+        if(l.type==='lesson' && l.title) lessons.push({title:l.title,module:mod.title});
       });
     });
+    var requested=Math.max(1,Number(count)||10);
+    // A quiz must never depend on a unit-bank match to exist. If a module contains
+    // an assessment but no lesson records, use the course's own competency units;
+    // only a malformed empty curriculum falls back to its named module/course.
+    if(!lessons.length){
+      data.modules.forEach(function(mod){(mod.lessons||[]).forEach(function(l){
+        if(l.type==='lesson' && l.title) lessons.push({title:l.title,module:mod.title});
+      });});
+    }
+    if(!lessons.length){
+      var target=data.modules[moduleIdx]||data.modules[0];
+      lessons.push({title:(target&&target.title?target.title:data.name)+' — integrated course application',module:target&&target.title?target.title:data.name});
+    }
     var questions=[];
-    lessons.forEach(function(unit){
+    function addUnitQuestions(unit){
       var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
       var expected=levelGuidance(level), principle=unitPrinciple(unit.title,domain)||p.method;
       questions.push(makeAssessmentQuestion(
@@ -537,10 +550,22 @@
         ['Assume the task is correct because the activity has stopped','Delete incomplete records so the task appears finished','Ask an unrelated person to approve it without showing evidence'],
         'Verification compares actual results with stated criteria and ensures that defects or unmet requirements are addressed and documented.'
       ));
-    });
-    // Mix question order, then take the requested number without changing answer keys.
+    }
+    lessons.forEach(addUnitQuestions);
+    // Small modules still receive the full advertised question count. These extra
+    // items are anchored to the module's own subject and course-level application.
+    var extraIndex=0;
+    while(questions.length<requested && extraIndex<12){
+      var module=data.modules[moduleIdx]||data.modules[0];
+      var extraTitle=(module&&module.title?module.title:data.name)+' — '+[
+        'planning and preparation','quality verification','workplace communication','records and evidence',
+        'professional judgement','integrated practical application','problem solving','continuous improvement',
+        'resource selection','risk control','task handover','review of outcomes'
+      ][extraIndex++];
+      addUnitQuestions({title:extraTitle,module:module&&module.title?module.title:data.name});
+    }
     questions.sort(function(){return Math.random()-0.5;});
-    return questions.slice(0,Math.min(Number(count)||questions.length,questions.length));
+    return questions.slice(0,requested);
   };
 
   var _legacyGetLessonContent=window.getLessonContent;
