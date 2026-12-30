@@ -76,6 +76,12 @@ tvetIds.forEach(id => {
   const data = sandbox.NEW_COURSES[id];
   assert.ok(window.COURSE_DATA[id], 'TVET course is bridged into the lesson and quiz registry: ' + id);
   assert.equal(window.COURSE_DATA[id].name, data.name, 'bridged course preserves its exact title: ' + id);
+  const allUnitTitles = data.modules.flatMap(mod => (mod.lessons || []).filter(item => item.type === 'lesson').map(item => item.title));
+  assert.equal(new Set(allUnitTitles).size, allUnitTitles.length,
+    'course has no duplicated competency units: ' + data.name);
+  assert.ok(data.cat && Number.isInteger(Number(data.level)), 'course category and level are assigned: ' + data.name);
+  assert.ok(data.desc && data.desc.length > 80, 'course has its own programme description: ' + data.name);
+  assert.ok(Array.isArray(data.outcomes) && data.outcomes.length >= 3, 'course has learning outcomes: ' + data.name);
 
   data.modules.forEach((mod, mi) => {
     (mod.lessons || []).forEach((item, li) => {
@@ -152,6 +158,7 @@ function extractFunction(name, nextFunctionName) {
   return appSource.slice(begin, end);
 }
 vm.runInContext(
+  extractFunction('startTVETLesson', 'completeTVETLesson') +
   extractFunction('startTVETQuiz', 'getLessonContent') +
   extractFunction('renderQuizQuestion', 'formatTime') +
   extractFunction('formatTime', 'selectQuizOption') +
@@ -164,6 +171,16 @@ tvetIds.forEach(id => {
   const data = sandbox.NEW_COURSES[id];
   data.modules.forEach((mod, mi) => {
     (mod.lessons || []).forEach((item, li) => {
+      if (item.type === 'lesson') {
+        sandbox.startTVETLesson(id, mi, li);
+        assert.equal(dom['lesson-page-title'].textContent, item.title,
+          'learner lesson route opens the correct competency unit: ' + data.name + ' / ' + item.title);
+        assert.ok(dom['lesson-viewer-content'].innerHTML.includes(escapeExpected(data.name)),
+          'learner lesson route renders course-specific content: ' + data.name + ' / ' + item.title);
+        assert.ok(dom['lesson-viewer-content'].innerHTML.length > 1800,
+          'learner lesson route is not blank: ' + data.name + ' / ' + item.title);
+        return;
+      }
       if (item.type !== 'quiz') return;
       sandbox.startTVETQuiz(id, mi, li);
       assert.equal(sandbox.quizState.courseId, id, 'quiz route keeps the selected course ID');
