@@ -1766,20 +1766,36 @@ function startTVETQuiz(slug, moduleIdx, lessonIdx) {
   document.getElementById('quiz-page-title').textContent = lesson.title;
   document.getElementById('quiz-page-subtitle').textContent = course.name + ' — ' + questions.length + ' Questions';
 
+  var quizConfig = Object.assign({
+    questionCount: Number(lesson.questions || questions.length),
+    passMark: 80,
+    timeLimitSeconds: Math.max(questions.length * 60, 300),
+    maxAttempts: 0,
+    shuffleQuestions: true,
+    shuffleAnswers: true,
+    showExplanations: true,
+    allowReview: true
+  }, course.assessmentConfig || {}, lesson.config || {});
+  if (quizConfig.questionCount > 0 && questions.length > quizConfig.questionCount) questions = questions.slice(0, quizConfig.questionCount);
   quizState = {
     questions: questions,
     current: 0,
     answers: new Array(questions.length).fill(-1),
     timer: null,
-    timeLeft: Math.max(questions.length * 60, 300),
+    timeLeft: Math.max(60, Number(quizConfig.timeLimitSeconds) || Math.max(questions.length * 60, 300)),
+    passMark: Math.min(100, Math.max(1, Number(quizConfig.passMark) || 80)),
+    maxAttempts: Math.max(0, Number(quizConfig.maxAttempts) || 0),
+    showExplanations: quizConfig.showExplanations !== false,
+    allowReview: quizConfig.allowReview !== false,
+    isFinal: lesson.isFinal || false,
+    isTVET: true,
     courseId: slug,
     moduleIdx: moduleIdx,
     lessonIdx: lessonIdx,
-    isFinal: lesson.isFinal || false,
-    isTVET: true,
     courseName: course.name,
     cert: course.cert,
-    certFull: course.certFull
+    certFull: course.certFull,
+    config: quizConfig
   };
 
   renderQuizQuestion();
