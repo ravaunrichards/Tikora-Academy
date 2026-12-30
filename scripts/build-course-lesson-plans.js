@@ -17,7 +17,18 @@ const documentStub = {
   readyState: 'loading',
   addEventListener: function () {},
   getElementById: function () { return null; },
-  createElement: function () { return { style: {}, setAttribute: function () {}, appendChild: function () {}, innerHTML: '' }; },
+  createElement: function () {
+    let textValue = '';
+    return {
+      style: {},
+      setAttribute: function () {},
+      appendChild: function () {},
+      set textContent(value) { textValue = String(value == null ? '' : value); },
+      get innerHTML() {
+        return textValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+    };
+  },
   body: { appendChild: function () {} }
 };
 const context = {
