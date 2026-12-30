@@ -195,7 +195,7 @@ tvetIds.forEach(id => {
         'learner sees selectable answer choices: ' + data.name + ' / ' + item.title);
       sandbox.quizState.answers = sandbox.quizState.questions.map(question => question.ans);
       window.submitQuiz();
-      assert.ok(dom['quiz-viewer-content'].innerHTML.includes('Assessment passed'),
+      assert.ok(dom['quiz-viewer-content'].innerHTML.includes('You Passed!'),
         'learner can submit answers and receive a scored result: ' + data.name + ' / ' + item.title);
       launchedQuizRoutes++;
     });
