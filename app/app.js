@@ -1722,7 +1722,7 @@ function startTVETQuiz(slug, moduleIdx, lessonIdx) {
 
   navigate('quiz');
   document.getElementById('quiz-page-title').textContent = lesson.title;
-  document.getElementById('quiz-page-subtitle').textContent = course.name + ' — ' + (lesson.questions || questions.length) + ' Questions';
+  document.getElementById('quiz-page-subtitle').textContent = course.name + ' — ' + questions.length + ' Questions';
 
   quizState = {
     questions: questions,
