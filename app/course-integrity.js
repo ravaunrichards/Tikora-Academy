@@ -777,7 +777,7 @@
           var c=getLessonContent(id,mi,li), html=c&&c.content?c.content:'';
           if(!html||/This lesson covers important security training material/i.test(html)) defaultCount++;
           if(html.length<1800||requiredSections.some(function(h){return html.indexOf('<h3>'+h+'</h3>')===-1;})) shallowCount++;
-          if(html.indexOf(esc(d.name))===-1||html.indexOf(esc(l.title))===-1||html.indexOf('Level '+Number(d.level||2))===-1) alignmentCount++;
+          if(html.indexOf(esc(d.name))===-1||html.indexOf(esc(cleanTitle(l.title)))===-1||html.indexOf('Level '+Number(d.level||2))===-1) alignmentCount++;
         }
         if(l.type==='quiz' && !l.questions) missingQuiz++;
         if(l.isFinal) finalCount++;
