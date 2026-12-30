@@ -20,7 +20,6 @@ const course = {
     ] }
   ]
 };
-const window = { NEW_QUIZBANK: {} };
 const document = {
   readyState: 'loading',
   addEventListener: function () {},
@@ -32,7 +31,9 @@ const document = {
     };
   }
 };
-const sandbox = { window, document, COURSE_DATA: { [courseId]: course }, console };
+const sandbox = { NEW_QUIZBANK: {}, document, COURSE_DATA: { [courseId]: course }, console };
+sandbox.window = sandbox;
+const window = sandbox;
 vm.createContext(sandbox);
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
