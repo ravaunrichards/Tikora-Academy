@@ -1393,17 +1393,30 @@ function buildTopicLesson(title, topic) {
 function openTVETCourse(slug) {
   const controls = window.academyCourseControls || {};
   if (controls[slug] && controls[slug].is_published === false) { showToast('This course is temporarily unavailable.', true); return; }
+  if (!slug || !window.NEW_COURSES || !window.NEW_COURSES[slug]) {
+    showToast('This course could not be loaded. Refresh the course catalogue and try again.', true);
+    navigate('courses');
+    return;
+  }
   currentTVETSlug = slug;
   navigate('course-view');
 }
 
 function loadTVETCourseContent() {
-  if (!window.NEW_COURSES || !currentTVETSlug) return;
-  const course = window.NEW_COURSES[currentTVETSlug];
-  if (!course) return;
-
   const el = document.getElementById('page-course-view');
-  if (!el) return;
+  if (!el) {
+    showToast('The course page container is missing. Please refresh the Academy.', true);
+    return;
+  }
+  if (!window.NEW_COURSES || !currentTVETSlug) {
+    el.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Course catalogue unavailable</h2><p>The course catalogue has not loaded. Refresh the page and reopen the course.</p><button class="btn btn-primary" onclick="navigate(\'courses\')">Back to courses</button></div>';
+    return;
+  }
+  const course = window.NEW_COURSES[currentTVETSlug];
+  if (!course || !Array.isArray(course.modules) || !course.modules.length) {
+    el.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Course content unavailable</h2><p>This course record is missing its curriculum. It has been blocked instead of opening a blank page.</p><button class="btn btn-primary" onclick="navigate(\'courses\')">Back to courses</button></div>';
+    return;
+  }
 
   // Build the course page dynamically
   let html = '<section class="page-header"><h1>' + escapeHtml(course.name) + '</h1>';
@@ -1750,7 +1763,33 @@ function startTVETQuiz(slug, moduleIdx, lessonIdx) {
   if ((!Array.isArray(questions) || questions.length === 0) && window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) {
     questions = shuffle(window.NEW_QUIZZES[slug]).slice(0, Math.min(lesson.questions || 10, window.NEW_QUIZZES[slug].length));
   }
-  if (!Array.isArray(questions) || questions.length === 0) {
+  // Normalize legacy and course-aware question formats into the exact shape
+  // consumed by the learner renderer and grader. Invalid records are rejected
+  // before the learner is routed into the assessment.
+  questions = (Array.isArray(questions) ? questions : []).map(function (question) {
+    if (!question || typeof question !== 'object') return null;
+    var options = Array.isArray(question.opts) ? question.opts : question.options;
+    var answer = Number.isInteger(question.ans) ? question.ans :
+      (Number.isInteger(question.correctIndex) ? question.correctIndex :
+      (Number.isInteger(question.answerIndex) ? question.answerIndex : -1));
+    if (answer < 0 && typeof question.answer === 'string' && Array.isArray(options)) {
+      answer = options.findIndex(function (option) { return String(option) === question.answer; });
+    }
+    return {
+      q: question.q || question.question || question.prompt || '',
+      opts: Array.isArray(options) ? options : [],
+      ans: answer,
+      exp: question.exp || question.explanation || question.feedback || '',
+      unitTitle: question.unitTitle || question.competencyUnit || ''
+    };
+  }).filter(function (question) {
+    return question && typeof question.q === 'string' && question.q.trim().length > 0 &&
+      question.opts.length === 4 && question.opts.every(function (option) {
+        return typeof option === 'string' && option.trim().length > 0;
+      }) && Number.isInteger(question.ans) && question.ans >= 0 && question.ans < 4;
+  });
+  var requiredQuestionCount = Math.max(1, Number(lesson.questions) || questions.length);
+  if (!Array.isArray(questions) || questions.length < requiredQuestionCount) {
     navigate('quiz');
     document.getElementById('quiz-page-title').textContent = lesson.title;
     document.getElementById('quiz-page-subtitle').textContent = course.name;
@@ -1945,7 +1984,9 @@ function updateTimerDisplay() {
 function renderQuizQuestion() {
   const q = quizState.questions[quizState.current];
   const viewer = document.getElementById('quiz-viewer-content');
-  if (!q || !Array.isArray(q.opts) || q.opts.length !== 4 || typeof q.ans !== 'number' || q.ans < 0 || q.ans >= q.opts.length) {
+  if (!q || typeof q.q !== 'string' || !q.q.trim() || !Array.isArray(q.opts) || q.opts.length !== 4 ||
+      q.opts.some(function (option) { return typeof option !== 'string' || !option.trim(); }) ||
+      !Number.isInteger(q.ans) || q.ans < 0 || q.ans >= q.opts.length) {
     if (viewer) viewer.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Quiz content unavailable</h2><p>This question is incomplete or could not be loaded. Return to the course and reopen the assessment.</p><button class="btn btn-primary" onclick="' + (quizState.isTVET ? "openTVETCourse('" + (quizState.courseId || '') + "')" : "navigate('" + (quizState.courseId || 'courses') + "')") + '">Return to course</button></div>';
     if (quizState.timer) clearInterval(quizState.timer);
     return;
