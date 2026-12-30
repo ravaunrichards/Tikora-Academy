@@ -44,11 +44,7 @@ const catalogueSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 
 vm.runInContext(catalogueSource, sandbox, { timeout: 5000 });
 const tvetIds = Object.keys(sandbox.NEW_COURSES || {});
 assert.equal(tvetIds.length, 35, 'the complete 35-course TVET catalogue loads in the test runtime');
-const tvetCourseId = tvetIds[0];
-const tvetCourse = sandbox.NEW_COURSES[tvetCourseId];
-
 const window = sandbox;
-vm.createContext(sandbox);
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
 
