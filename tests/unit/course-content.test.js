@@ -150,6 +150,10 @@ tvetIds.forEach(id => {
         'learner sees a rendered first question, not a blank page: ' + data.name + ' / ' + item.title);
       assert.ok(dom['quiz-viewer-content'].innerHTML.includes('quiz-option'),
         'learner sees selectable answer choices: ' + data.name + ' / ' + item.title);
+      sandbox.quizState.answers = sandbox.quizState.questions.map(question => question.ans);
+      window.submitQuiz();
+      assert.ok(dom['quiz-viewer-content'].innerHTML.includes('Assessment passed'),
+        'learner can submit answers and receive a scored result: ' + data.name + ' / ' + item.title);
       launchedQuizRoutes++;
     });
   });
