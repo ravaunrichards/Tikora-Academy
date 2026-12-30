@@ -50,3 +50,12 @@ assert.match(runner,/academy-navigation\.test\.js/);
 assert.doesNotMatch(html,/data-page=["']games?["']/i);
 assert.doesNotMatch(html,/navigate\(["']games?["']\)/i);
 console.log('PASS: Academy uses grouped navigation, with Life & Tools and 3D Lab under Tools & Studio.');
+
+assert.match(html, /id="academyAdminClassPanel" hidden/, 'the virtual classroom page must provide a dedicated admin panel');
+assert.match(html, /id="academyAdminCreateClassForm"/, 'administrators must be able to schedule a live class');
+assert.match(html, /id="academyAdminCourse"/, 'admin class creation must select a published course');
+const classrooms=fs.readFileSync('app/academy-classrooms.js','utf8');
+assert.match(classrooms, /admin-create-session/, 'the classroom client must call the protected admin scheduling action');
+assert.match(classrooms, /result\.isAdmin === true/, 'the admin panel must be shown only when the server confirms admin access');
+assert.match(classrooms, /Administrator access verified/, 'the admin timetable must show a clear access confirmation');
+console.log('PASS: Academy administrator live classroom access and scheduling controls are present.');
