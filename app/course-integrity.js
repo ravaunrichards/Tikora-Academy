@@ -665,17 +665,28 @@
     if(quizState.timer) clearInterval(quizState.timer);
     var qs=quizState.questions||[], correct=0;
     qs.forEach(function(q,i){if(quizState.answers[i]===q.ans)correct++;});
-    var pct=qs.length?Math.round(correct/qs.length*100):0, passed=pct>=PASS_MARK;
+    var passMark=Math.min(100,Math.max(1,Number(quizState.passMark)||PASS_MARK));
+    var pct=qs.length?Math.round(correct/qs.length*100):0, passed=qs.length>0&&pct>=passMark;
     var data=COURSE_DATA[quizState.courseId], lesson=data.modules[quizState.moduleIdx].lessons[quizState.lessonIdx];
+    try {
+      var attemptKey='tikora_academy_quiz_attempts_v1';
+      var attemptStore=JSON.parse(localStorage.getItem(attemptKey)||'{}');
+      var attemptId=quizState.courseId+':'+quizState.moduleIdx+':'+quizState.lessonIdx;
+      var attempt=attemptStore[attemptId]||{count:0,bestScore:0,passed:false,history:[]};
+      attempt.count++; attempt.bestScore=Math.max(attempt.bestScore,pct); attempt.passed=attempt.passed||passed;
+      attempt.lastScore=pct; attempt.lastAttemptAt=new Date().toISOString();
+      attempt.history=(attempt.history||[]).concat([{score:pct,passed:passed,at:attempt.lastAttemptAt}]).slice(-20);
+      attemptStore[attemptId]=attempt; localStorage.setItem(attemptKey,JSON.stringify(attemptStore));
+    } catch (attemptError) { console.warn('Quiz attempt history is unavailable in this browser context.',attemptError); }
     if(passed) recordProgress(quizState.courseId,lesson.title);
     var html='<div class="quiz-results"><div class="quiz-result-circle '+(passed?'pass':'fail')+'">'+pct+'%</div>';
     html+='<h2>'+(passed?'✓ Assessment passed':'Assessment not passed')+'</h2>';
-    html+='<p class="quiz-result-msg">Score: '+pct+'%. '+(passed?'The required pass mark is 80%. This item is recorded as completed.':'The required pass mark is 80%. Review the lesson and retake this assessment.')+'</p>';
+    html+='<p class="quiz-result-msg">Score: '+pct+'%. '+(passed?'The required pass mark is '+passMark+'%. This item is recorded as completed.':'The required pass mark is '+passMark+'%. Review the lesson and retake this assessment.')+'</p>';
     html+='<div class="quiz-result-stats"><div class="quiz-result-stat"><div class="num">'+correct+'</div><div class="lbl">Correct</div></div><div class="quiz-result-stat"><div class="num">'+(qs.length-correct)+'</div><div class="lbl">Incorrect</div></div><div class="quiz-result-stat"><div class="num">'+pct+'%</div><div class="lbl">Score</div></div></div>';
     html+='<div style="margin-top:25px;text-align:left;"><h3>Answer Review</h3>';
     qs.forEach(function(q,i){var ok=quizState.answers[i]===q.ans;html+='<div style="padding:10px;margin:8px 0;border-radius:8px;background:'+(ok?'#e8f5e9':'#fdecea')+';"><strong>Q'+(i+1)+': '+esc(q.q)+'</strong><div>Your answer: '+(quizState.answers[i]>=0?esc(q.opts[quizState.answers[i]]):'Not answered')+'</div>'+(!ok?'<div>Correct answer: <strong>'+esc(q.opts[q.ans])+'</strong></div>':'')+'<div style="font-size:12px;margin-top:4px;">'+esc(q.exp||'')+'</div></div>';});
-    html+='</div><div style="margin-top:25px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-primary" onclick="navigate(\''+quizState.courseId+'\')">← Back to Course</button>';
-    if(!passed) html+='<button class="btn btn-outline" onclick="startQuiz(\''+quizState.courseId+'\','+quizState.moduleIdx+','+quizState.lessonIdx+')">↻ Retake</button>';
+    html+='</div><div style="margin-top:25px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-primary" onclick="'+(quizState.isTVET?'openTVETCourse(\\''+quizState.courseId+'\\')':'navigate(\\''+quizState.courseId+'\\')')+'">← Back to Course</button>';
+    if(!passed) html+='<button class="btn btn-outline" onclick="'+(quizState.isTVET?'startTVETQuiz(\\''+quizState.courseId+'\\','+quizState.moduleIdx+','+quizState.lessonIdx+')':'startQuiz(\\''+quizState.courseId+'\\','+quizState.moduleIdx+','+quizState.lessonIdx+')')+'">↻ Retake</button>';
     if(passed && quizState.isFinal){
       var ready=allRequiredComplete(quizState.courseId,true);
       if(ready){
