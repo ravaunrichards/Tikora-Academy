@@ -1751,10 +1751,20 @@ function startTVETQuiz(slug, moduleIdx, lessonIdx) {
     return;
   }
 
-  // Prefer questions tied to the actual units in this course/module; legacy catalogue metadata quizzes are fallback only.
+  // Prefer the generated, course-specific assessment bank. Fall back to the live
+  // question generator only when this deployment has not yet built the static bank.
   var questions = [];
   try {
-    if (typeof generateCourseKnowledgeQuestions === 'function') {
+    var planCourse = window.COURSE_LESSON_PLANS && window.COURSE_LESSON_PLANS.courses &&
+      window.COURSE_LESSON_PLANS.courses[slug];
+    var planModule = planCourse && Array.isArray(planCourse.modules) ? planCourse.modules[moduleIdx] : null;
+    var planAssessment = planModule && Array.isArray(planModule.assessments)
+      ? planModule.assessments.find(function (assessment) { return assessment.itemIndex === lessonIdx; })
+      : null;
+    if (planAssessment && Array.isArray(planAssessment.questions)) {
+      questions = planAssessment.questions.slice();
+    }
+    if (!questions.length && typeof generateCourseKnowledgeQuestions === 'function') {
       questions = generateCourseKnowledgeQuestions(slug, moduleIdx, lesson.questions || 10, !!lesson.isFinal);
     }
   } catch (error) {
