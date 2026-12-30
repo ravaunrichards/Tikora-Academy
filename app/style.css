@@ -566,3 +566,12 @@ body{overflow:visible;min-height:100%;touch-action:auto}
 .tikora-brand-lockup{display:flex;align-items:center;gap:0;}
 .tikora-brand-lockup>img{display:block;width:158px;max-width:42vw;height:auto;object-fit:contain;}
 .brand-hero-mark{display:block;object-fit:contain;padding:10px;background:transparent;border:0;box-shadow:none;}
+
+/* Academy administrator virtual classroom controls */
+.ta-class-admin-form{display:grid;gap:10px;max-width:760px}
+.ta-class-admin-form label{font-weight:700;color:#263247}
+.ta-class-admin-form input,.ta-class-admin-form select,.ta-class-admin-form textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;color:#172033;font:inherit}
+.ta-class-admin-times{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ta-class-admin-form button{justify-self:start;border:0;border-radius:10px;padding:12px 18px;background:#253b80;color:#fff;font-weight:700;cursor:pointer}
+.ta-class-admin-form button:disabled{opacity:.6;cursor:wait}
+@media(max-width:640px){.ta-class-admin-times{grid-template-columns:1fr}}
