@@ -31,12 +31,45 @@ const document = {
     };
   }
 };
-const sandbox = { NEW_QUIZBANK: {}, document, COURSE_DATA: { [courseId]: course }, console };
+const tvetCourseId = 'nc-test-tractor-level-2';
+const tvetCourse = {
+  name: 'Tractor Operation and Maintenance — Level 2',
+  cat: 'Agriculture',
+  level: 2,
+  lvlLabel: 'Intermediate',
+  desc: 'A course in safe tractor operation, inspection and maintenance for farm work.',
+  cert: 'Tikora Academy Level 2',
+  certFull: 'Certificate of Completion — Tractor Operation and Maintenance — Level 2',
+  modules: [
+    { title: 'Module 1: Competency Units', lessons: [
+      { title: 'Perform pre-start operation of tractor', type: 'lesson', duration: '75 hrs' },
+      { title: 'Module 1 Quiz', type: 'quiz', questions: 5, duration: '5 min' }
+    ] },
+    { title: 'FINAL ASSESSMENT', lessons: [
+      { title: 'Tractor Operation and Maintenance — Level 2 — Final Assessment', type: 'quiz', questions: 5, duration: '5 min', isFinal: true }
+    ] }
+  ]
+};
+const sandbox = {
+  NEW_QUIZBANK: {},
+  document,
+  COURSE_DATA: { [courseId]: course },
+  NEW_COURSES: { [tvetCourseId]: tvetCourse },
+  console
+};
 sandbox.window = sandbox;
 const window = sandbox;
 vm.createContext(sandbox);
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
+
+assert.ok(window.COURSE_DATA[tvetCourseId], 'new TVET catalogue is bridged into the course engine registry');
+assert.equal(window.COURSE_DATA[tvetCourseId].name, tvetCourse.name, 'bridged TVET course preserves its correct title');
+const tvetQuestions = window.generateCourseKnowledgeQuestions(tvetCourseId, 0, 5, false);
+assert.ok(tvetQuestions.length > 0, 'TVET module quiz generates questions from its course units');
+assert.ok(tvetQuestions.every(q => q.q.includes(tvetCourse.name)), 'TVET quiz questions identify the correct course');
+const tvetFinal = window.generateCourseKnowledgeQuestions(tvetCourseId, 0, 5, true);
+assert.ok(tvetFinal.length > 0, 'TVET final assessment generates course-wide questions');
 
 const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
 assert.equal(questions.length, 4, 'module assessment returns requested question count');
