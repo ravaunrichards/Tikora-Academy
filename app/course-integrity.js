@@ -328,6 +328,7 @@
     body+='<p><strong>Course:</strong> '+esc(courseName)+' · <strong>Module:</strong> '+esc(moduleName)+' · <strong>Programme allocation:</strong> '+esc(lesson.duration||'As scheduled')+'</p></header>';
     body+='<section><h3>Lesson purpose</h3><p>This lesson develops the knowledge and skill needed to '+esc(task)+'. It is part of <strong>'+esc(courseName)+'</strong>; examples, practice and assessment should be interpreted in the context of this occupation and this qualification level. The competency-unit title is the scope anchor: do not substitute unrelated subject matter.</p>';
     body+='<p>'+esc(p.focus.charAt(0).toUpperCase()+p.focus.slice(1))+'.</p></section>';
+    body+='<section class="ta-lesson-plan"><h3>Instructor lesson plan and learning sequence</h3><p><strong>Suggested teaching session:</strong> 90 minutes, followed by the supervised practice hours allocated to this competency unit ('+esc(lesson.duration||'confirm with the programme timetable')+'). The instructor should adapt the session to learner needs, available facilities and the approved programme delivery plan.</p><div class="ta-lesson-plan-grid"><div><h4>1. Engage and diagnose — 10 minutes</h4><p><strong>Instructor:</strong> connect '+esc(title)+' to a real workplace task, explain the expected standard and ask learners to identify prior knowledge and safety concerns.</p><p><strong>Learner:</strong> describe the task purpose, identify who relies on the outcome and raise questions about unfamiliar terms.</p></div><div><h4>2. Teach essential knowledge — 15 minutes</h4><p><strong>Instructor:</strong> explain the unit concepts, terminology, governing instructions and decision points. Use diagrams, authentic records or equipment examples relevant to '+esc(courseName)+'.</p><p><strong>Learner:</strong> annotate notes, explain key terms and relate each concept to the competency-unit outcome.</p></div><div><h4>3. Demonstrate the method — 15 minutes</h4><p><strong>Instructor:</strong> model the task sequence using the approved equipment, documents, care/service plan or controlled simulation. Think aloud about quality checks and stop-work decisions.</p><p><strong>Learner:</strong> observe, record the sequence and identify the critical control points.</p></div><div><h4>4. Guided practice — 25 minutes</h4><p><strong>Instructor:</strong> coach learners through the first practice cycle, observe technique and correct errors before unsafe habits develop.</p><p><strong>Learner:</strong> practise each stage, use the checklist and explain decisions while receiving feedback.</p></div><div><h4>5. Independent application — 15 minutes</h4><p><strong>Instructor:</strong> set a realistic scenario with a changed condition or quality issue and observe learner decisions without giving away the answer.</p><p><strong>Learner:</strong> complete the task or approved simulation, check the result and record evidence appropriate to the unit.</p></div><div><h4>6. Review and assess — 10 minutes</h4><p><strong>Instructor:</strong> use questioning, an observation checklist and feedback against the stated criteria; record further-practice needs.</p><p><strong>Learner:</strong> explain what was achieved, identify an improvement and complete the lesson knowledge check.</p></div></div><h4>Resources and learning environment</h4><ul><li>Current course/unit outline, learner notes, relevant workplace procedure and instructor demonstration checklist.</li><li>Subject-specific equipment, tools, materials, forms, diagrams or approved simulation resources for '+esc(title)+'.</li><li>Suitable training space, accessibility adjustments, required PPE and safety controls confirmed before practical work.</li></ul><h4>Formative assessment checkpoints</h4><ol><li>Oral questioning confirms the purpose and key terminology of the unit.</li><li>Observation confirms preparation, correct sequence and appropriate safety decisions.</li><li>A completed task record or learner explanation demonstrates verification and accurate reporting.</li><li>Feedback identifies whether the learner is ready for the next supervised practice stage.</li></ol></section>';
     body+='<section><h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to:</p><ul>';
     body+='<li>Explain the purpose, key terms and expected result of '+esc(task)+'.</li>';
     body+='<li>Identify the relevant information, tools, materials, people or equipment needed for the task.</li>';
@@ -378,7 +379,12 @@
       [/forklift|load|cargo|slings|lifting/ ,{concepts:['Safe lifting depends on rated capacity, load centre, attachment rating, load stability, visibility and route conditions.','Pedestrian segregation and pre-use inspection are essential; practical operation requires authorised supervised training.'],sequence:['Inspect equipment, attachments and operating area.','Identify load weight, dimensions, centre of gravity and rated capacity.','Plan a clear route and separate pedestrians.','Move and position the load using the approved operating procedure.','Park securely, lower attachments and report defects.'],errors:['Exceeding rated capacity','Travelling with an unstable or raised load contrary to procedure','Operating where pedestrians cannot be safely separated'] }]
     ];
     for(var i=0;i<rules.length;i++) if(rules[i][0].test(t)) return rules[i][1];
-    return null;
+    var profile=assessmentProfile(domain), principle=unitPrinciple(title,domain)||profile.method;
+    return {
+      concepts:[principle,'For this competency unit, identify the required inputs, the expected output, the quality criteria and the record that proves the work was completed.'],
+      sequence:['Confirm the unit outcome, learner role, task instruction and applicable workplace requirements.','Prepare the required resources, equipment, information and safety controls for '+title+'.','Carry out the task in the approved sequence, checking each critical stage against the procedure.','Inspect or review the result against the required quality criteria and correct or escalate any deviation.','Complete the appropriate record, handover and reflection for the task.'],
+      errors:['Starting before the task requirements, permissions and hazards are confirmed','Skipping a required process or quality-control step','Failing to record the result or report an exception']
+    };
   }
 
   function assessmentProfile(domain){
@@ -514,58 +520,28 @@
     function addUnitQuestions(unit){
       var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
       var expected=levelGuidance(level), principle=unitPrinciple(unit.title,domain)||p.method;
-      questions.push(makeAssessmentQuestion(
-        'In "'+data.name+'" (Level '+level+'), which approach best demonstrates competent performance of "'+unit.title+'"?',
-        principle,
-        ['Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
-        principle+' This reflects the course context and the expected Level '+level+' performance.'
-      ));
-      questions.push(makeAssessmentQuestion(
-        'While working on "'+unit.title+'" in "'+data.name+'", an unexpected risk or condition is identified. What is the best response?',
-        p.safety,
-        ['Ignore it if the task can be completed quickly','Change the procedure without authority and do not record the change','Continue and mention it only if someone asks later'],
-        'The safe response is to '+p.safety+'. This protects people and supports accountable workplace practice.'
-      ));
-      questions.push(makeAssessmentQuestion(
-        'Which evidence would best support a fair assessment of "'+unit.title+'" in "'+data.name+'"?',
-        p.evidence,
-        ['A statement that the learner has watched the lesson','A course attendance entry without evidence of the task','An unrelated quiz result from another subject'],
-        'Assessment should be based on relevant evidence of the unit. '+p.evidence.charAt(0).toUpperCase()+p.evidence.slice(1)+'.'
-      ));
-      questions.push(makeAssessmentQuestion(
-        'In "'+data.name+'" (Level '+level+'), what performance expectation is appropriate when completing "'+unit.title+'"?',
-        expected.expectation,
-        ['Complete the task without regard to the course procedure or evidence','Perform every task independently even when the role requires supervision','Memorise the unit title without demonstrating understanding'],
-        'At Level '+level+', the expected learner role is '+expected.role+'. '+expected.expectation
-      ));
-      questions.push(makeAssessmentQuestion(
-        'Before beginning "'+unit.title+'" in "'+data.name+'", what should the learner confirm?',
-        'The applicable instruction or specification, learner role, resources, work conditions and required permissions',
-        ['Only the time available, without checking the task requirements','That the task can be completed without any records or quality checks','That the same method is suitable for every workplace and situation'],
-        'Preparation reduces avoidable errors. Confirm the task requirements, role, resources, conditions and authority before starting.'
-      ));
-      questions.push(makeAssessmentQuestion(
-        'In "'+data.name+'", how should a learner verify the outcome of "'+unit.title+'" before closing the task?',
-        'Compare the result with the relevant unit or workplace criteria, record any deviation and arrange correction or escalation',
-        ['Assume the task is correct because the activity has stopped','Delete incomplete records so the task appears finished','Ask an unrelated person to approve it without showing evidence'],
-        'Verification compares actual results with stated criteria and ensures that defects or unmet requirements are addressed and documented.'
-      ));
+      var teaching=unitTeachingNotes(unit.title,domain);
+      var concepts=teaching.concepts, sequence=teaching.sequence, errors=teaching.errors;
+      var unitQuestions=[
+        makeAssessmentQuestion('In "'+data.name+'", which technical or professional principle most directly guides "'+unit.title+'"?',concepts[0],[principle,'Complete the task quickly without checking the expected result','Use a method from an unrelated occupation without confirming suitability'],concepts[0]+' This is the core knowledge learners must apply to this competency unit.'),
+        makeAssessmentQuestion('When completing "'+unit.title+'", what should happen immediately after this first stage: "'+sequence[0]+'"?',sequence[1],[sequence[2],errors[0],'Close the task without checking the result'], 'The correct sequence is: '+sequence.slice(0,3).join(' Then ')+'. Follow the approved task sequence rather than skipping a control point.'),
+        makeAssessmentQuestion('Which error must be actively prevented while carrying out "'+unit.title+'"?',errors[0],[errors[1]||'Failing to check the finished work',errors[2]||'Leaving the task record incomplete','Following the approved procedure and recording the result'], 'Prevent '+errors[0].toLowerCase()+'. The other listed actions are either different risks or correct professional practice.'),
+        makeAssessmentQuestion('What evidence best demonstrates that the learner can perform "'+unit.title+'" in "'+data.name+'"?',p.evidence,['A record that the learner opened the lesson','Attendance without a task demonstration or work product','A quiz result from an unrelated course'], 'Relevant evidence for this unit includes '+p.evidence+'. Evidence must relate to the actual competency, not attendance alone.'),
+        makeAssessmentQuestion('At Level '+level+', what is the expected standard when completing "'+unit.title+'"?',expected.expectation,['Ignore the course procedure and decide the standard independently','Work without supervision even where the task is restricted','Repeat the unit title without explaining or demonstrating it'], 'The expected role is '+expected.role+'. '+expected.expectation),
+        makeAssessmentQuestion('A safety or quality concern appears during "'+unit.title+'" in "'+data.name+'". What is the appropriate response?',p.safety,['Ignore the concern if the task is nearly finished','Change the approved method without authority and omit the record','Continue and report only if someone later notices'], 'The learner should '+p.safety+'. Stop-work, escalation and accurate records protect people and maintain quality.')
+      ];
+      unitQuestions.forEach(function(q){q.unitTitle=unit.title;questions.push(q);});
     }
     lessons.forEach(addUnitQuestions);
-    // Small modules still receive the full advertised question count. These extra
-    // items are anchored to the module's own subject and course-level application.
-    var extraIndex=0;
-    while(questions.length<requested && extraIndex<12){
-      var module=data.modules[moduleIdx]||data.modules[0];
-      var extraTitle=(module&&module.title?module.title:data.name)+' — '+[
-        'planning and preparation','quality verification','workplace communication','records and evidence',
-        'professional judgement','integrated practical application','problem solving','continuous improvement',
-        'resource selection','risk control','task handover','review of outcomes'
-      ][extraIndex++];
-      addUnitQuestions({title:extraTitle,module:module&&module.title?module.title:data.name});
+    // Select one question from each competency unit before adding second questions.
+    // This prevents a short module quiz from testing only the first unit in its module.
+    var selected=[], remaining=questions.slice(), seen={};
+    remaining.sort(function(){return Math.random()-0.5;});
+    remaining.forEach(function(q){if(selected.length<requested&&!seen[q.unitTitle]){seen[q.unitTitle]=true;selected.push(q);}});
+    if(selected.length<requested){
+      remaining.forEach(function(q){if(selected.length<requested&&selected.indexOf(q)===-1)selected.push(q);});
     }
-    questions.sort(function(){return Math.random()-0.5;});
-    return questions.slice(0,requested);
+    return selected.slice(0,requested);
   };
 
   var _legacyGetLessonContent=window.getLessonContent;
