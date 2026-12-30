@@ -547,6 +547,12 @@
 
   var _legacyGetLessonContent=window.getLessonContent;
   window.getLessonContent=function(courseId,moduleIdx,lessonIdx){
+    var staticCourse=window.COURSE_LESSON_PLANS&&window.COURSE_LESSON_PLANS.courses&&window.COURSE_LESSON_PLANS.courses[courseId];
+    var staticModule=staticCourse&&Array.isArray(staticCourse.modules)?staticCourse.modules[moduleIdx]:null;
+    var staticUnit=staticModule&&Array.isArray(staticModule.units)?staticModule.units.find(function(unit){return unit.itemIndex===lessonIdx;}):null;
+    if(staticUnit&&typeof staticUnit.lessonHtml==='string'&&staticUnit.lessonHtml.length>1800){
+      return {title:staticUnit.title,content:staticUnit.lessonHtml};
+    }
     var data=COURSE_DATA[courseId];
     if(!data) return _legacyGetLessonContent(courseId,moduleIdx,lessonIdx);
     if(data.meta && (courseId.indexOf('nc-')===0 || courseId==='course-senior' || courseId==='course-junior' || courseId.indexOf('driver')!==-1)) {
