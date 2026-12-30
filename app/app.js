@@ -1703,20 +1703,36 @@ function completeTVETLesson(slug, moduleIdx, lessonIdx) {
 }
 
 function startTVETQuiz(slug, moduleIdx, lessonIdx) {
-  const course = window.NEW_COURSES[slug];
-  if (!course) return;
-  const lesson = course.modules[moduleIdx].lessons[lessonIdx];
+  const course = window.NEW_COURSES && window.NEW_COURSES[slug];
+  const module = course && Array.isArray(course.modules) ? course.modules[moduleIdx] : null;
+  const lesson = module && Array.isArray(module.lessons) ? module.lessons[lessonIdx] : null;
+  if (!course || !lesson || lesson.type !== 'quiz') {
+    showToast('This assessment could not be opened because its course record is incomplete. Return to the course and try again.', true);
+    if (course) openTVETCourse(slug);
+    return;
+  }
 
   // Prefer questions tied to the actual units in this course/module; legacy catalogue metadata quizzes are fallback only.
   var questions = [];
-  if (typeof generateCourseKnowledgeQuestions === 'function') {
-    questions = generateCourseKnowledgeQuestions(slug, moduleIdx, lesson.questions || 10, !!lesson.isFinal);
+  try {
+    if (typeof generateCourseKnowledgeQuestions === 'function') {
+      questions = generateCourseKnowledgeQuestions(slug, moduleIdx, lesson.questions || 10, !!lesson.isFinal);
+    }
+  } catch (error) {
+    console.error('TVET quiz generation failed:', slug, error);
   }
-  if (questions.length === 0 && window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) {
+  if ((!Array.isArray(questions) || questions.length === 0) && window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) {
     questions = shuffle(window.NEW_QUIZZES[slug]).slice(0, Math.min(lesson.questions || 10, window.NEW_QUIZZES[slug].length));
   }
-  if (questions.length === 0) {
-    showToast('Course-specific assessment questions are not available yet.', true);
+  if (!Array.isArray(questions) || questions.length === 0) {
+    navigate('quiz');
+    document.getElementById('quiz-page-title').textContent = lesson.title;
+    document.getElementById('quiz-page-subtitle').textContent = course.name;
+    document.getElementById('quiz-viewer-content').innerHTML =
+      '<div class="quiz-empty-state" role="alert"><h2>Assessment temporarily unavailable</h2>' +
+      '<p>The question bank for this assessment could not be loaded. Your course progress has not been changed.</p>' +
+      '<button class="btn btn-primary" onclick="openTVETCourse(\'' + slug + '\')">Return to course</button></div>';
+    showToast('Assessment question bank is unavailable.', true);
     return;
   }
 
@@ -1886,7 +1902,12 @@ function updateTimerDisplay() {
 
 function renderQuizQuestion() {
   const q = quizState.questions[quizState.current];
-  if (!q) return;
+  const viewer = document.getElementById('quiz-viewer-content');
+  if (!q || !Array.isArray(q.opts) || q.opts.length !== 4 || typeof q.ans !== 'number' || q.ans < 0 || q.ans >= q.opts.length) {
+    if (viewer) viewer.innerHTML = '<div class="quiz-empty-state" role="alert"><h2>Quiz content unavailable</h2><p>This question is incomplete or could not be loaded. Return to the course and reopen the assessment.</p><button class="btn btn-primary" onclick="openTVETCourse(\'' + (quizState.courseId || '') + '\')">Return to course</button></div>';
+    if (quizState.timer) clearInterval(quizState.timer);
+    return;
+  }
   const total = quizState.questions.length;
   const letters = ['A', 'B', 'C', 'D'];
   const pct = Math.round(((quizState.current + 1) / total) * 100);
