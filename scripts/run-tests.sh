@@ -13,6 +13,9 @@ done
 echo "  parsed OK: $SYN_OK  failed: $SYN_BAD"
 [ "$SYN_BAD" -ne 0 ] && FAILED=1
 
+echo "== 1a. Regenerate lesson plans before learner-route tests =="
+node scripts/build-course-lesson-plans.js || FAILED=1
+
 echo "== 2. Grading unit tests =="
 node tests/unit/grading.test.js || FAILED=1
 
