@@ -81,6 +81,8 @@ tvetIds.forEach(id => {
           'every course lesson opens with substantive content: ' + data.name + ' / ' + item.title);
         assert.ok(page.content.includes(escapeExpected(data.name)), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
         assert.ok(page.content.includes(escapeExpected(item.title.replace(/[—–]/g, '-'))), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes('Instructor lesson plan and learning sequence'), 'every competency unit has a real teaching sequence: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes('Knowledge check — answer guide'), 'every competency unit has answer guidance: ' + data.name + ' / ' + item.title);
         totalLessonPages++;
       }
       if (item.type === 'quiz') {
@@ -89,6 +91,11 @@ tvetIds.forEach(id => {
         const bank = window.generateCourseKnowledgeQuestions(id, mi, requested, !!item.isFinal);
         assert.equal(bank.length, requested,
           'every quiz entry creates its advertised number of questions: ' + data.name + ' / ' + item.title);
+        const requiredUnitCount = item.isFinal
+          ? data.modules.reduce((count, current) => count + (current.lessons || []).filter(x => x.type === 'lesson').length, 0)
+          : (mod.lessons || []).filter(x => x.type === 'lesson').length;
+        assert.ok(new Set(bank.map(q => q.unitTitle).filter(Boolean)).size >= Math.min(requested, requiredUnitCount),
+          'quiz samples distinct competency units before repeating a unit: ' + data.name + ' / ' + item.title);
         bank.forEach((q, qi) => {
           assert.ok(q.q.includes(data.name), 'question identifies its own course: ' + data.name + ' / ' + item.title + ' / ' + qi);
           assert.equal(q.opts.length, 4, 'question has four answer choices');
@@ -109,6 +116,10 @@ tvetIds.forEach(id => {
   assert.equal(courseAudit.checks.finalAssessment, 'PASS', 'course validator confirms exactly one final assessment: ' + data.name);
   assert.equal(courseAudit.checks.lessonDepth, 'PASS', 'course validator confirms full lesson depth: ' + data.name);
   assert.equal(courseAudit.checks.courseAlignment, 'PASS', 'course validator confirms course and level alignment: ' + data.name);
+  assert.equal(courseAudit.checks.lessonPlans, 'PASS', 'course validator confirms structured lesson plans: ' + data.name);
+  assert.equal(courseAudit.checks.lessonTracking, 'PASS', 'course validator confirms lesson tracking metadata: ' + data.name);
+  assert.equal(courseAudit.checks.questionCoverage, 'PASS', 'course validator confirms unit-balanced question coverage: ' + data.name);
+  assert.equal(courseAudit.checks.placeholderTracking, 'PASS', 'course validator confirms no placeholder lesson content: ' + data.name);
 });
 assert.ok(totalQuizEntries >= tvetIds.length, 'every course has at least one quiz entry');
 assert.ok(totalGeneratedQuestions > totalQuizEntries, 'the catalogue generates a real question bank, not empty quiz placeholders');
@@ -176,6 +187,8 @@ const lesson = window.getLessonContent(courseId, 0, 0);
 assert.ok(lesson.content.includes('Early Childhood Special Needs'), 'lesson identifies the exact course');
 assert.ok(lesson.content.includes('Level 3 performance expectations'), 'lesson is calibrated to the course level');
 assert.ok(lesson.content.includes('Practical learning activity'), 'lesson includes applied practice');
+assert.ok(lesson.content.includes('Instructor lesson plan and learning sequence'), 'lesson includes a timed instructor-led lesson plan');
+assert.ok(lesson.content.includes('Knowledge check — answer guide'), 'lesson includes unit-specific question answers');
 assert.ok(lesson.content.includes('Study notes and key takeaways'), 'lesson includes revision notes');
 assert.ok(lesson.content.includes('Applied workplace case study'), 'lesson includes an applied workplace case');
 assert.ok(lesson.content.includes('Practical assignment and submission brief'), 'lesson includes an assignment brief');
@@ -187,5 +200,7 @@ const report = window.validateCourse(courseId);
 assert.equal(report.checks.quiz, 'PASS', 'module and final assessments are validated');
 assert.equal(report.checks.lessonDepth, 'PASS', 'lesson meets the teaching-depth checklist');
 assert.equal(report.checks.courseAlignment, 'PASS', 'lesson matches course and level');
+assert.equal(report.checks.lessonPlans, 'PASS', 'lesson plan section is validated');
+assert.equal(report.checks.questionCoverage, 'PASS', 'unit quiz coverage is validated');
 console.log('COURSE CATALOGUE QA: ' + tvetIds.length + ' courses, ' + totalLessonPages + ' lesson pages, ' + totalQuizEntries + ' quiz routes, ' + totalGeneratedQuestions + ' generated questions; every quiz launched, rendered and submitted.');
 console.log('COURSE CONTENT ENGINE: lesson routing, level alignment and assessment generation passed');
