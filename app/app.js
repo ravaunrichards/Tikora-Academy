@@ -1655,11 +1655,15 @@ function startTVETLesson(slug, moduleIdx, lessonIdx) {
   const prev = pos > 0 ? flat[pos - 1] : null;
   const next = pos < flat.length - 1 ? flat[pos + 1] : null;
 
-  // Use course-integrity.js buildTopicLesson for content generation
-  var content = { content: '<p>Lesson content for this competency unit.</p>' };
-  if (typeof buildTopicLesson === 'function') {
-    var built = buildTopicLesson(lesson.title, course.cat);
+  // Prefer the course-aware lesson engine; it maps the unit to its own course and numeric level.
+  var content = { content: '<p>Lesson content is being prepared for this competency unit.</p>' };
+  if (typeof getLessonContent === 'function') {
+    var built = getLessonContent(slug, moduleIdx, lessonIdx);
     if (built && built.content) content = built;
+  }
+  if ((!content.content || content.content.indexOf('being prepared') !== -1) && typeof buildTopicLesson === 'function') {
+    var fallback = buildTopicLesson(lesson.title, course.cat);
+    if (fallback && fallback.content) content = fallback;
   }
 
   let html = '<div class="lesson-viewer-header"><h3>' + escapeHtml(lesson.title) + '</h3>';
@@ -1703,13 +1707,16 @@ function startTVETQuiz(slug, moduleIdx, lessonIdx) {
   if (!course) return;
   const lesson = course.modules[moduleIdx].lessons[lessonIdx];
 
-  // Get quiz questions from NEW_QUIZZES if available
+  // Prefer questions tied to the actual units in this course/module; legacy catalogue metadata quizzes are fallback only.
   var questions = [];
-  if (window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) {
+  if (typeof generateCourseKnowledgeQuestions === 'function') {
+    questions = generateCourseKnowledgeQuestions(slug, moduleIdx, lesson.questions || 10, !!lesson.isFinal);
+  }
+  if (questions.length === 0 && window.NEW_QUIZZES && window.NEW_QUIZZES[slug]) {
     questions = shuffle(window.NEW_QUIZZES[slug]).slice(0, Math.min(lesson.questions || 10, window.NEW_QUIZZES[slug].length));
   }
   if (questions.length === 0) {
-    showToast('Quiz questions are being prepared for this course.', true);
+    showToast('Course-specific assessment questions are not available yet.', true);
     return;
   }
 
