@@ -1430,7 +1430,7 @@ function loadTVETCourseContent() {
   html += '<span class="level-' + (course.lvlLabel || 'beginner').toLowerCase() + '">' + escapeHtml(course.lvlLabel || 'Beginner') + '</span>';
   html += '<span class="course-price ' + (course.price === 'Free' ? 'free' : '') + '">' + escapeHtml(course.price || 'Free') + '</span>';
   html += '</div>';
-  html += '<div class="course-meta"><span>' + course.unitCount + ' Competency Units</span><span>' + course.totalHours + ' Total Hours</span><span>Certificate: ' + escapeHtml(course.cert || '') + '</span></div>';
+  html += '<div class="course-meta"><span>' + course.unitCount + ' Competency Units</span><span>0 Lectures</span><span>' + course.totalHours + ' Total Hours</span><span>Certificate: ' + escapeHtml(course.cert || '') + '</span></div>';
   html += '<p style="margin-top:8px;font-size:13px;color:#666;">' + escapeHtml(course.certFull || '') + '</p>';
   html += '</div>';
 
@@ -1542,6 +1542,7 @@ function tvetOverviewHtml(course) {
   h += '<div class="course-meta" style="margin:10px 0;"><span>Category: ' + escapeHtml(course.cat || '') + '</span>'
      + '<span>Level: ' + escapeHtml(course.lvlLabel || 'Foundation') + ' (Level ' + Number(course.level || 1) + ')</span>'
      + '<span>' + (course.unitCount || objs.length) + ' Competency Units</span>'
+     + '<span>0 Lectures</span>'
      + '<span>' + escapeHtml(String(course.totalHours || 'Hours to be confirmed')) + ' Total Guided Learning Hours</span></div>';
   h += '<h4 style="margin:14px 0 6px;">Entry guidance</h4><p>' + escapeHtml(course.prerequisites || 'Review the course entry guidance with an instructor before enrolment.') + '</p>';
   if (objs.length) {
@@ -2906,7 +2907,7 @@ function populateTVETGrid() {
     html += '<div class="card-header"><span class="badge badge-new"><span data-ta-icon="book" data-ta-icon-size="22"></span></span>' + escapeHtml(c.cat) + '</div>';
     html += '<div class="card-body"><h3>' + escapeHtml(c.name) + '</h3>';
     html += '<p>' + escapeHtml(c.desc).substring(0, 140) + '...</p>';
-    html += '<div class="course-meta"><span class="level-' + levelClass + '">' + escapeHtml(c.lvlLabel || 'Beginner') + '</span><span>' + c.unitCount + ' Units</span><span>' + c.totalHours + ' Hrs</span></div>';
+    html += '<div class="course-meta"><span class="level-' + levelClass + '">' + escapeHtml(c.lvlLabel || 'Beginner') + '</span><span>' + c.unitCount + ' Units</span><span>0 Lectures</span><span>' + c.totalHours + ' Hrs</span></div>';
     html += '<div class="course-footer"><span class="course-price ' + priceClass + '">' + escapeHtml(c.price || 'Free') + '</span>';
     html += '<button class="btn btn-primary btn-sm">Preview</button></div></div></div>';
   });
