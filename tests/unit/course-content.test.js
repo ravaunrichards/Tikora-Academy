@@ -20,9 +20,11 @@ const course = {
     ] }
   ]
 };
+const dom = {};
 const document = {
   readyState: 'loading',
   addEventListener: function () {},
+  getElementById: function (id) { return dom[id] || (dom[id] = { textContent: '', innerHTML: '' }); },
   createElement: function () {
     let value = '';
     return {
@@ -36,7 +38,19 @@ const sandbox = {
   document,
   COURSE_DATA: { [courseId]: course },
   NEW_COURSES: {},
-  console
+  console,
+  quizState: {},
+  navigate: function () {},
+  showToast: function () {},
+  startQuizTimer: function () {},
+  shuffle: function (items) { return items.slice(); },
+  clearInterval: function () {},
+  getProgress: function () { return sandbox.__progress || {}; },
+  setProgress: function (value) { sandbox.__progress = value; },
+  getCertificates: function () { return sandbox.__certificates || []; },
+  setCertificates: function (value) { sandbox.__certificates = value; },
+  escapeHtml: function (value) { return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); },
+  formatTime: function (value) { return String(Math.floor(value / 60)).padStart(2, '0') + ':' + String(value % 60).padStart(2, '0'); }
 };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
@@ -94,6 +108,45 @@ assert.equal(totalLessonPages, tvetIds.reduce((n, id) =>
   n + sandbox.NEW_COURSES[id].modules.reduce((m, mod) =>
     m + (mod.lessons || []).filter(item => item.type === 'lesson').length, 0), 0),
   'every lesson page in all 35 courses was exercised');
+
+// Exercise the actual learner-facing TVET launch and question renderer for every
+// quiz entry, not just the lower-level question-bank generator.
+const appSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'app.js'), 'utf8');
+function extractFunction(name, nextFunctionName) {
+  const begin = appSource.indexOf('function ' + name + '(');
+  assert.ok(begin >= 0, 'app.js exposes ' + name);
+  const end = nextFunctionName ? appSource.indexOf('function ' + nextFunctionName + '(', begin) : -1;
+  assert.ok(end > begin, 'app.js function boundary exists for ' + name);
+  return appSource.slice(begin, end);
+}
+vm.runInContext(
+  extractFunction('startTVETQuiz', 'getLessonContent') +
+  extractFunction('renderQuizQuestion', 'formatTime') +
+  extractFunction('formatTime', 'selectQuizOption'),
+  sandbox,
+  { timeout: 5000 }
+);
+let launchedQuizRoutes = 0;
+tvetIds.forEach(id => {
+  const data = sandbox.NEW_COURSES[id];
+  data.modules.forEach((mod, mi) => {
+    (mod.lessons || []).forEach((item, li) => {
+      if (item.type !== 'quiz') return;
+      sandbox.startTVETQuiz(id, mi, li);
+      assert.equal(sandbox.quizState.courseId, id, 'quiz route keeps the selected course ID');
+      assert.equal(sandbox.quizState.moduleIdx, mi, 'quiz route keeps the selected module');
+      assert.equal(sandbox.quizState.lessonIdx, li, 'quiz route keeps the selected assessment');
+      assert.equal(sandbox.quizState.questions.length, Math.max(1, Number(item.questions) || 10),
+        'learner route loads the full requested quiz: ' + data.name + ' / ' + item.title);
+      assert.ok(dom['quiz-viewer-content'].innerHTML.includes('Question 1 of'),
+        'learner sees a rendered first question, not a blank page: ' + data.name + ' / ' + item.title);
+      assert.ok(dom['quiz-viewer-content'].innerHTML.includes('quiz-option'),
+        'learner sees selectable answer choices: ' + data.name + ' / ' + item.title);
+      launchedQuizRoutes++;
+    });
+  });
+});
+assert.equal(launchedQuizRoutes, totalQuizEntries, 'every catalogue quiz route was launched and rendered');
 
 const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
 assert.equal(questions.length, 4, 'module assessment returns requested question count');
