@@ -416,6 +416,12 @@
     return null;
   }
 
+
+  function makeAssessmentQuestion(prompt,correct,distractors,explanation){
+    var options=[correct].concat(distractors).sort(function(){return Math.random()-0.5;});
+    return {q:prompt,opts:options,ans:options.indexOf(correct),exp:explanation};
+  }
+
   window.generateCourseKnowledgeQuestions=function(courseId,moduleIdx,count,isFinal){
     var data=COURSE_DATA[courseId];
     if(!data||!data.modules) return [];
@@ -429,30 +435,42 @@
     lessons.forEach(function(unit){
       var domain=topicRule(unit.title,data.cat), p=assessmentProfile(domain);
       var expected=levelGuidance(level), principle=unitPrinciple(unit.title,domain)||p.method;
-      questions.push({
-        q:'In "'+data.name+'" (Level '+level+'), which approach best demonstrates competent performance of "'+unit.title+'"?',
-        opts:[principle,'Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
-        ans:0,
-        exp:principle+' This reflects the course context and the expected Level '+level+' performance.'
-      });
-      questions.push({
-        q:'While working on "'+unit.title+'" in "'+data.name+'", an unexpected risk or condition is identified. What is the best response?',
-        opts:[p.safety,'Ignore it if the task can be completed quickly','Change the procedure without authority and do not record the change','Continue and mention it only if someone asks later'],
-        ans:0,
-        exp:'The safe response is to '+p.safety+'. This protects people and supports accountable workplace practice.'
-      });
-      questions.push({
-        q:'Which evidence would best support a fair assessment of "'+unit.title+'" in "'+data.name+'"?',
-        opts:[p.evidence,'A statement that the learner has watched the lesson','A course attendance entry without evidence of the task','An unrelated quiz result from another subject'],
-        ans:0,
-        exp:'Assessment should be based on relevant evidence of the unit. '+p.evidence.charAt(0).toUpperCase()+p.evidence.slice(1)+'.'
-      });
-      questions.push({
-        q:'What performance expectation is appropriate for this Level '+level+' course when completing "'+unit.title+'"?',
-        opts:[expected.expectation,'Complete the task without regard to the course procedure or evidence','Perform every task independently even when the role requires supervision','Memorise the unit title without demonstrating understanding'],
-        ans:0,
-        exp:'At Level '+level+', the expected learner role is '+expected.role+'. '+expected.expectation
-      });
+      questions.push(makeAssessmentQuestion(
+        'In "'+data.name+'" (Level '+level+'), which approach best demonstrates competent performance of "'+unit.title+'"?',
+        principle,
+        ['Skip preparation and rely on memory rather than the approved procedure','Continue even when the result differs from the specification','Use tools or information without checking whether they are suitable'],
+        principle+' This reflects the course context and the expected Level '+level+' performance.'
+      ));
+      questions.push(makeAssessmentQuestion(
+        'While working on "'+unit.title+'" in "'+data.name+'", an unexpected risk or condition is identified. What is the best response?',
+        p.safety,
+        ['Ignore it if the task can be completed quickly','Change the procedure without authority and do not record the change','Continue and mention it only if someone asks later'],
+        'The safe response is to '+p.safety+'. This protects people and supports accountable workplace practice.'
+      ));
+      questions.push(makeAssessmentQuestion(
+        'Which evidence would best support a fair assessment of "'+unit.title+'" in "'+data.name+'"?',
+        p.evidence,
+        ['A statement that the learner has watched the lesson','A course attendance entry without evidence of the task','An unrelated quiz result from another subject'],
+        'Assessment should be based on relevant evidence of the unit. '+p.evidence.charAt(0).toUpperCase()+p.evidence.slice(1)+'.'
+      ));
+      questions.push(makeAssessmentQuestion(
+        'What performance expectation is appropriate for this Level '+level+' course when completing "'+unit.title+'"?',
+        expected.expectation,
+        ['Complete the task without regard to the course procedure or evidence','Perform every task independently even when the role requires supervision','Memorise the unit title without demonstrating understanding'],
+        'At Level '+level+', the expected learner role is '+expected.role+'. '+expected.expectation
+      ));
+      questions.push(makeAssessmentQuestion(
+        'Before beginning "'+unit.title+'" in "'+data.name+'", what should the learner confirm?',
+        'The applicable instruction or specification, learner role, resources, work conditions and required permissions',
+        ['Only the time available, without checking the task requirements','That the task can be completed without any records or quality checks','That the same method is suitable for every workplace and situation'],
+        'Preparation reduces avoidable errors. Confirm the task requirements, role, resources, conditions and authority before starting.'
+      ));
+      questions.push(makeAssessmentQuestion(
+        'How should a learner verify the outcome of "'+unit.title+'" before closing the task?',
+        'Compare the result with the relevant unit or workplace criteria, record any deviation and arrange correction or escalation',
+        ['Assume the task is correct because the activity has stopped','Delete incomplete records so the task appears finished','Ask an unrelated person to approve it without showing evidence'],
+        'Verification compares actual results with stated criteria and ensures that defects or unmet requirements are addressed and documented.'
+      ));
     });
     // Mix question order, then take the requested number without changing answer keys.
     questions.sort(function(){return Math.random()-0.5;});
