@@ -62,8 +62,8 @@ tvetIds.forEach(id => {
         const page = window.getLessonContent(id, mi, li);
         assert.ok(page && typeof page.content === 'string' && page.content.length > 1800,
           'every course lesson opens with substantive content: ' + data.name + ' / ' + item.title);
-        assert.ok(page.content.includes(data.name), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
-        assert.ok(page.content.includes(item.title), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(data.name.replace(/&/g, '&amp;')), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(item.title.replace(/&/g, '&amp;')), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
         totalLessonPages++;
       }
       if (item.type === 'quiz') {
