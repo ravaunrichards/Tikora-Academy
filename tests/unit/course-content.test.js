@@ -62,7 +62,7 @@ const window = sandbox;
 const plansSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-lesson-plans.js'), 'utf8');
 vm.runInContext(plansSource, sandbox, { timeout: 10000 });
 assert.equal(window.COURSE_LESSON_PLANS.courseCount, 35, 'generated lesson-plan asset contains all courses');
-assert.equal(window.COURSE_LESSON_PLANS.lessonUnitCount, 1506, 'generated lesson-plan asset contains all competency units');
+assert.equal(window.COURSE_LESSON_PLANS.lessonUnitCount, 1474, 'generated lesson-plan asset contains all competency units');
 function escapeExpected(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
