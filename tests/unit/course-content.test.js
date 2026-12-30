@@ -49,6 +49,8 @@ const sandbox = {
   setProgress: function (value) { sandbox.__progress = value; },
   getCertificates: function () { return sandbox.__certificates || []; },
   setCertificates: function (value) { sandbox.__certificates = value; },
+  getEnrolled: function () { return sandbox.__enrolled || []; },
+  setEnrolled: function (value) { sandbox.__enrolled = value; },
   escapeHtml: function (value) { return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); },
   formatTime: function (value) { return String(Math.floor(value / 60)).padStart(2, '0') + ':' + String(value % 60).padStart(2, '0'); }
 };
@@ -159,7 +161,9 @@ function extractFunction(name, nextFunctionName) {
   return appSource.slice(begin, end);
 }
 vm.runInContext(
-  extractFunction('startTVETLesson', 'completeTVETLesson') +
+  extractFunction('startTVETLesson', 'maybeAwardTVETCertificate') +
+  extractFunction('maybeAwardTVETCertificate', 'completeTVETLesson') +
+  extractFunction('completeTVETLesson', 'startTVETQuiz') +
   extractFunction('startTVETQuiz', 'getLessonContent') +
   extractFunction('renderQuizQuestion', 'formatTime') +
   extractFunction('formatTime', 'selectQuizOption') +
@@ -202,6 +206,18 @@ tvetIds.forEach(id => {
   });
 });
 assert.equal(launchedQuizRoutes, totalQuizEntries, 'every catalogue quiz route was launched and rendered');
+assert.equal(sandbox.getCertificates().length, 0, 'passing only the final assessment without enrolment and all course units must not issue a certificate');
+const certificateCourseId = tvetIds[0];
+const certificateCourse = sandbox.NEW_COURSES[certificateCourseId];
+sandbox.__enrolled = [certificateCourse.name];
+sandbox.__progress = { [certificateCourse.name]: { completed: 2, total: 3, finalAssessmentPassed: true, lessons: ['unit one', 'final assessment'] } };
+assert.equal(sandbox.maybeAwardTVETCertificate(certificateCourseId), false, 'certificate remains locked while any required course item is incomplete');
+assert.equal(sandbox.getCertificates().length, 0, 'an incomplete course cannot create a certificate record');
+sandbox.__progress[certificateCourse.name].completed = 3;
+assert.equal(sandbox.maybeAwardTVETCertificate(certificateCourseId), true, 'a fully enrolled and completed course with a passed final assessment becomes certificate-eligible');
+assert.equal(sandbox.getCertificates().length, 1, 'eligible course creates exactly one certificate record');
+assert.equal(sandbox.maybeAwardTVETCertificate(certificateCourseId), true, 'rechecking eligibility is idempotent');
+assert.equal(sandbox.getCertificates().length, 1, 'rechecking does not create duplicate certificates');
 
 const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
 assert.equal(questions.length, 4, 'module assessment returns requested question count');
