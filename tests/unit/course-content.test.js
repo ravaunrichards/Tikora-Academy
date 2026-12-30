@@ -59,6 +59,9 @@ vm.runInContext(catalogueSource, sandbox, { timeout: 5000 });
 const tvetIds = Object.keys(sandbox.NEW_COURSES || {});
 assert.equal(tvetIds.length, 35, 'the complete 35-course TVET catalogue loads in the test runtime');
 const window = sandbox;
+function escapeExpected(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
 
@@ -76,8 +79,8 @@ tvetIds.forEach(id => {
         const page = window.getLessonContent(id, mi, li);
         assert.ok(page && typeof page.content === 'string' && page.content.length > 1800,
           'every course lesson opens with substantive content: ' + data.name + ' / ' + item.title);
-        assert.ok(page.content.includes(data.name.replace(/&/g, '&amp;')), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
-        assert.ok(page.content.includes(item.title.replace(/[—–]/g, '-').replace(/&/g, '&amp;')), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(escapeExpected(data.name)), 'lesson content is course-specific: ' + data.name + ' / ' + item.title);
+        assert.ok(page.content.includes(escapeExpected(item.title.replace(/[—–]/g, '-'))), 'lesson content names the correct unit: ' + data.name + ' / ' + item.title);
         totalLessonPages++;
       }
       if (item.type === 'quiz') {
