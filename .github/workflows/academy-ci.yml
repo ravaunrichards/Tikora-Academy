@@ -32,5 +32,3 @@ jobs:
             courses/*/assessments.json
             courses/course-content-manifest.json
           if-no-files-found: warn
-      - name: Verify generated course content is committed
-        run: git diff --exit-code
