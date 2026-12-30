@@ -57,6 +57,8 @@ assert.ok(lesson.content.includes('Study notes and key takeaways'), 'lesson incl
 assert.ok(lesson.content.includes('Applied workplace case study'), 'lesson includes an applied workplace case');
 assert.ok(lesson.content.includes('Practical assignment and submission brief'), 'lesson includes an assignment brief');
 assert.ok(lesson.content.includes('Assessment rubric'), 'lesson includes a marking rubric');
+assert.ok(lesson.content.includes('Technical concepts and recommended task sequence'), 'lesson includes subject-specific technical teaching');
+assert.ok(lesson.content.includes('Common errors to prevent'), 'lesson identifies course-relevant errors to avoid');
 assert.ok(lesson.content.includes('Education &amp; Childcare'), 'early-childhood content is routed to the correct subject domain');
 const report = window.validateCourse(courseId);
 assert.equal(report.checks.quiz, 'PASS', 'module and final assessments are validated');
