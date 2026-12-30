@@ -231,25 +231,85 @@
     return out;
   }
 
+  function levelGuidance(level){
+    if(level<=1) return {
+      role:'Foundation learner working with direct instruction and close supervision',
+      verbs:'identify, name, describe, follow a demonstrated sequence and report when unsure',
+      expectation:'The learner should explain the purpose of the task, recognise common tools and hazards, follow the approved procedure under direct supervision and ask for help before acting outside their competence.',
+      evidence:'A labelled diagram or checklist, short explanation, supervised demonstration and accurate reporting of an observed issue.'
+    };
+    if(level===2) return {
+      role:'Skilled learner carrying out routine tasks under normal workplace supervision',
+      verbs:'prepare, select, carry out, measure, record, check and report',
+      expectation:'The learner should prepare the work, select suitable tools or information, carry out routine steps in the correct order, check the result against stated requirements and report faults or exceptions.',
+      evidence:'A completed task sheet, accurate measurements or records, a practical demonstration, a quality check and a brief explanation of decisions.'
+    };
+    if(level===3) return {
+      role:'Experienced learner expected to work with greater independence',
+      verbs:'plan, interpret, perform, diagnose, adapt, monitor, evaluate and justify',
+      expectation:'The learner should plan the task, interpret relevant information, perform the work with limited routine guidance, identify and respond to deviations, evaluate the result and explain the reasoning behind decisions.',
+      evidence:'A task plan, completed practical work, troubleshooting record, quality verification and a reflective explanation supported by evidence.'
+    };
+    return {
+      role:'Advanced learner operating in a specialist, supervisory or coordinating capacity',
+      verbs:'analyse, design, coordinate, supervise, optimise, validate, lead and recommend',
+      expectation:'The learner should analyse requirements and constraints, coordinate people or resources where relevant, select and justify an approach, manage risk and quality, evaluate outcomes and recommend improvements.',
+      evidence:'A documented plan, justified technical or operational decisions, quality/risk review, evidence of coordination or supervision and an improvement recommendation.'
+    };
+  }
+
+  function referenceLinks(domain){
+    var common=[['NCTVET Jamaica — Competency Standards','https://www.nctvetjamaica.org/?page_id=272'],['HEART/NSTA Trust — Occupational standards and training','https://www.heart-nsta.org/what-we-offer/']];
+    var specific={
+      'Agriculture':[['FAO — Sustainable agricultural development','https://www.fao.org/sustainable-development-goals/'],['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials']],
+      'Allied Health':[['WHO — Patient safety','https://www.who.int/health-topics/patient-safety'],['CDC — Infection control','https://www.cdc.gov/infection-control/']],
+      'Automotive':[['O*NET OnLine — Automotive service technicians and mechanics','https://www.onetonline.org/'],['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials']],
+      'Beauty & Wellness':[['OSHA — Healthcare and personal service safety resources','https://www.osha.gov/'],['O*NET OnLine — Occupation information','https://www.onetonline.org/']],
+      'Business & Management':[['Jamaica Business Development Corporation','https://www.jbdc.net/'],['O*NET OnLine — Management occupations','https://www.onetonline.org/']],
+      'Education & Childcare':[['UNICEF — Early childhood development','https://www.unicef.org/early-childhood-development'],['WHO — Nurturing care framework','https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/child-health/nurturing-care']],
+      'Electrical & HVAC':[['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials'],['OSHA — Electrical safety','https://www.osha.gov/electrical']],
+      'Construction & Trades':[['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials'],['OSHA — Construction safety','https://www.osha.gov/construction']],
+      'Hospitality':[['WHO — Food safety','https://www.who.int/health-topics/food-safety'],['FAO — Codex Alimentarius','https://www.fao.org/fao-who-codexalimentarius/']],
+      'Security':[['NCTVET Jamaica — Assessment pathways and process','https://www.nctvetjamaica.org/?page_id=298'],['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials']],
+      'ICT':[['NIST — Cybersecurity Framework','https://www.nist.gov/cyberframework'],['CISA — Secure Our World','https://www.cisa.gov/secure-our-world']],
+      'Logistics & Operations':[['OSHA — Warehousing','https://www.osha.gov/warehousing'],['ILO — Occupational safety and health training materials','https://www.ilo.org/training-materials']]
+    };
+    return common.concat(specific[domain]||specific['Business & Management']);
+  }
+
   function buildSubjectLesson(courseId, moduleIdx, lessonIdx){
     var data=COURSE_DATA[courseId], lesson=data.modules[moduleIdx].lessons[lessonIdx];
     var domain=topicRule(lesson.title,data.cat), p=DOMAIN_PROFILES[domain]||profileFor(data);
-    var specific=lessonSpecific(lesson.title,domain);
-    var body='<h2>'+esc(lesson.title)+'</h2>';
-    body+='<p><strong>Course:</strong> '+esc(data.name)+'<br><strong>Module:</strong> '+esc(data.modules[moduleIdx].title)+'<br><strong>Programme allocation:</strong> '+esc(lesson.duration)+'</p>';
-    body+='<h3>Introduction</h3><p>This lesson addresses the competency topic <strong>'+esc(lesson.title)+'</strong> within the course boundary. The material below is educational content prepared for this platform and is aligned to the supplied programme-unit title; it is not presented as an external accreditation document.</p>';
-    body+='<h3>Learning objectives</h3><ul>';
-    body+='<li>Explain the purpose and key terms associated with this unit.</li>';
-    body+='<li>Identify the main procedures, tools, risks or quality requirements relevant to the unit.</li>';
-    body+='<li>Apply the unit to a realistic workplace situation at the course level.</li></ul>';
-    body+='<h3>Main explanation</h3><p>'+esc(p.focus.charAt(0).toUpperCase()+p.focus.slice(1))+'. Within this lesson, the learner should connect that broader field to the specific task named above and follow the relevant sequence, workplace procedure and quality requirements.</p>';
-    if(specific.length){ body+='<ul>'; specific.forEach(function(x){body+='<li>'+esc(x)+'</li>';}); body+='</ul>'; }
-    body+='<h3>Practical example</h3><p>'+esc(p.example)+'</p>';
-    body+='<h3>Important terminology</h3><ul><li><strong>Procedure:</strong> the approved sequence used to complete the task safely and consistently.</li><li><strong>Verification:</strong> checking that the work or result meets the required condition before completion or handover.</li><li><strong>Escalation:</strong> referring a problem beyond the learner’s authority or competence to the appropriate person.</li></ul>';
-    body+='<h3>Practice activity</h3><p>Using a realistic scenario for <strong>'+esc(lesson.title)+'</strong>, identify the task objective, list the main preparation steps, identify two risks or quality checks, describe the correct sequence and state what evidence you would record or report.</p>';
-    body+='<h3>Safety and quality</h3><p>'+esc(p.safety)+'</p>';
-    body+='<h3>Summary</h3><p>The key outcome is to understand <strong>'+esc(lesson.title)+'</strong> as a course-specific competency and to apply it accurately, safely and within the stated level and role.</p>';
-    body+='<div class="highlight-box">Knowledge check: Before continuing, explain the purpose of this unit, one important procedure, one risk or quality control and one practical way the skill could be demonstrated.</div>';
+    var specific=lessonSpecific(lesson.title,domain), level=Number(data.level|| (data.meta&&data.meta.level)||2), band=levelGuidance(level);
+    var courseName=data.name, moduleName=data.modules[moduleIdx].title;
+    var title=cleanTitle(lesson.title), task=title.charAt(0).toLowerCase()+title.slice(1);
+    var body='<article class="ta-course-lesson ta-course-lesson--level-'+level+'">';
+    body+='<header><p class="ta-lesson-kicker">'+esc(domain)+' · Level '+level+' learning</p><h2>'+esc(title)+'</h2>';
+    body+='<p><strong>Course:</strong> '+esc(courseName)+' · <strong>Module:</strong> '+esc(moduleName)+' · <strong>Programme allocation:</strong> '+esc(lesson.duration||'As scheduled')+'</p></header>';
+    body+='<section><h3>Lesson purpose</h3><p>This lesson develops the knowledge and skill needed to '+esc(task)+'. It is part of <strong>'+esc(courseName)+'</strong>; examples, practice and assessment should be interpreted in the context of this occupation and this qualification level. The competency-unit title is the scope anchor: do not substitute unrelated subject matter.</p>';
+    body+='<p>'+esc(p.focus.charAt(0).toUpperCase()+p.focus.slice(1))+'.</p></section>';
+    body+='<section><h3>Learning outcomes</h3><p>By the end of this lesson, you should be able to:</p><ul>';
+    body+='<li>Explain the purpose, key terms and expected result of '+esc(task)+'.</li>';
+    body+='<li>Identify the relevant information, tools, materials, people or equipment needed for the task.</li>';
+    body+='<li>Describe the correct sequence, decision points and quality checks for the task.</li>';
+    body+='<li>Recognise risks, limits of authority and situations that must be reported or escalated.</li>';
+    body+='<li>Produce evidence that shows the task has been completed to the stated requirements.</li></ul></section>';
+    body+='<section><h3>Core knowledge and concepts</h3><p><strong>Purpose and context.</strong> Understand why '+esc(task)+' is required in this workplace, who relies on the result and how the task connects to the wider course. A good outcome is not simply a completed action; it must meet the required standard, protect people and property, and leave an accurate record where the workplace requires one.</p>';
+    body+='<p><strong>Preparation.</strong> Confirm the task instruction, relevant plan or specification, learner role, work area, resources and required permissions. Check that tools, equipment, materials and information are suitable and in serviceable condition. Clarify unclear instructions before proceeding.</p>';
+    body+='<p><strong>Method.</strong> Follow the approved workplace or manufacturer procedure in the correct order. Use the course terminology accurately, avoid shortcuts, keep the work organised and pause when the observed condition differs from the expected condition.</p>';
+    if(specific.length){body+='<h4>Topic-specific guidance</h4><ul>';specific.forEach(function(x){body+='<li>'+esc(x)+'</li>';});body+='</ul>';}
+    body+='<p><strong>Verification.</strong> Compare the result with the stated specification, service requirement, care plan, recipe, drawing, data rule or other relevant acceptance criteria. Record the outcome honestly. A task is not complete merely because the activity has stopped.</p></section>';
+    body+='<section><h3>Level '+level+' performance expectations</h3><p><strong>Expected learner role:</strong> '+esc(band.role)+'.</p><p><strong>Performance focus:</strong> At this level, learners should '+esc(band.verbs)+'.</p><p>'+esc(band.expectation)+'</p><p><strong>Evidence that may demonstrate learning:</strong> '+esc(band.evidence)+'</p></section>';
+    body+='<section><h3>Worked workplace scenario</h3><p>'+esc(p.example)+'</p><p><strong>Your task:</strong> Apply the scenario to <em>'+esc(title)+'</em>. State the required outcome, the information and resources you would check first, the sequence you would follow, the standard you would use to verify the result and the record or report that should be completed.</p></section>';
+    body+='<section><h3>Practical learning activity</h3><ol><li><strong>Brief:</strong> Write a one-sentence task objective using the lesson title and course context.</li><li><strong>Prepare:</strong> List the information, tools, materials, equipment, permissions and protective measures required.</li><li><strong>Plan:</strong> Put the task stages in a logical order and identify any hold points where a supervisor, client, instructor or authorised person must confirm the next step.</li><li><strong>Perform or simulate:</strong> Complete the activity in an approved training environment. Do not attempt hazardous, clinical, regulated or specialist work without the required supervision, facilities and authorisation.</li><li><strong>Check:</strong> Compare the outcome with the stated criteria and identify any defect, error or unmet requirement.</li><li><strong>Record:</strong> Complete a task sheet, observation record, service note, care record, calculation, diagram or other evidence appropriate to this unit.</li><li><strong>Reflect:</strong> Explain what went well, what would be improved and when the issue should be escalated.</li></ol></section>';
+    body+='<section><h3>Safety, ethics and professional practice</h3><p>'+esc(p.safety)+'</p><p>Protect confidential information, respect the people affected by the work, use resources responsibly and follow current Jamaican law, workplace policy and applicable technical standards. If a task is outside your training, authority or available facilities, stop and seek qualified supervision.</p></section>';
+    body+='<section><h3>Knowledge check</h3><ol><li>What is the intended result of '+esc(task)+'?</li><li>Which instruction, standard, plan or workplace record governs the task?</li><li>What preparation and safety checks must happen before work begins?</li><li>How will you verify that the result meets the required quality?</li><li>What condition would cause you to stop, report or escalate?</li></ol></section>';
+    body+='<section><h3>Evidence checklist</h3><ul><li>Task objective and relevant course/unit identified.</li><li>Preparation, resources and safety requirements documented.</li><li>Correct sequence and decisions explained or demonstrated.</li><li>Result checked against relevant criteria.</li><li>Records completed accurately and professionally.</li><li>Limitations, errors and escalation needs recognised.</li></ul></section>';
+    body+='<section><h3>Lesson summary</h3><p>Competence in <strong>'+esc(title)+'</strong> means applying the knowledge and method to the right workplace context, at the expected Level '+level+' standard, while meeting safety, quality, communication and record-keeping requirements.</p></section>';
+    body+='<section><h3>Further study and reference sources</h3><p>Use these sources to extend your understanding. They provide supporting guidance; they do not replace the exact qualification plan, current Jamaican requirements, employer procedures or instructor direction.</p><ul>';
+    referenceLinks(domain).forEach(function(src){body+='<li><a href="'+esc(src[1])+'" target="_blank" rel="noopener noreferrer">'+esc(src[0])+'</a></li>';});
+    body+='</ul><p><small>Curriculum note: This lesson is platform-developed learning support mapped to the supplied course and competency-unit title. External awarding-body alignment and accreditation must be confirmed by a qualified subject-matter expert before any official qualification claim is made.</small></p></section>';
+    body+='<div class="highlight-box"><strong>Before you continue:</strong> Be ready to explain the task, describe the correct method, identify its risks and quality checks, and show what evidence would demonstrate competence.</div></article>';
     return {title:lesson.title,content:body};
   }
 
