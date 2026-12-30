@@ -104,6 +104,11 @@ tvetIds.forEach(id => {
   const finalEntries = data.modules.flatMap((mod, mi) =>
     (mod.lessons || []).map((item, li) => ({ item, mi, li })).filter(x => x.item.type === 'quiz' && x.item.isFinal));
   assert.equal(finalEntries.length, 1, 'each course has exactly one final assessment: ' + data.name);
+  const courseAudit = window.validateCourse(id);
+  assert.equal(courseAudit.checks.quiz, 'PASS', 'course validator confirms module and final quiz banks: ' + data.name);
+  assert.equal(courseAudit.checks.finalAssessment, 'PASS', 'course validator confirms exactly one final assessment: ' + data.name);
+  assert.equal(courseAudit.checks.lessonDepth, 'PASS', 'course validator confirms full lesson depth: ' + data.name);
+  assert.equal(courseAudit.checks.courseAlignment, 'PASS', 'course validator confirms course and level alignment: ' + data.name);
 });
 assert.ok(totalQuizEntries >= tvetIds.length, 'every course has at least one quiz entry');
 assert.ok(totalGeneratedQuestions > totalQuizEntries, 'the catalogue generates a real question bank, not empty quiz placeholders');
