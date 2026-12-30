@@ -25,7 +25,7 @@
     var list = el('academyClassList');
     if (!list) return;
     if (!Array.isArray(sessions) || !sessions.length) {
-      list.innerHTML = '<div class="ta-classrooms-muted">No live classes are scheduled for your enrolled courses yet. Your instructors will publish sessions here.</div>';
+      list.innerHTML = '<div class="ta-classrooms-muted">' + (global.academyIsAdmin ? 'No Academy live classes are scheduled yet. Use the administrator panel above to schedule the first class.' : 'No live classes are scheduled for your enrolled courses yet. Your instructors will publish sessions here.') + '</div>';
       return;
     }
     list.innerHTML = sessions.map(function (item) {
@@ -76,11 +76,64 @@
     await refreshCourseControls();
     try {
       var result = await api.classroom('list');
+      global.academyIsAdmin = result.isAdmin === true;
+      renderAdminClassControls(result);
       renderSessions(result.sessions || []);
-      status((result.sessions || []).length ? 'Your Academy timetable is up to date.' : 'Your timetable is ready. New classes will appear here when scheduled.');
+      status((result.sessions || []).length ? (global.academyIsAdmin ? 'Administrator access verified. All Academy classes are available to you.' : 'Your Academy timetable is up to date.') : (global.academyIsAdmin ? 'Administrator access verified. No classes have been scheduled yet.' : 'Your timetable is ready. New classes will appear here when scheduled.'));
     } catch (error) {
       status(error.message || 'The classroom service is temporarily unavailable.', true);
       renderSessions([]);
+    }
+  }
+  function localDateTimeValue(date) {
+    var offset = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+  }
+  function renderAdminClassControls(result) {
+    var panel = el('academyAdminClassPanel');
+    if (!panel) return;
+    panel.hidden = result.isAdmin !== true;
+    if (!result.isAdmin) return;
+    var select = el('academyAdminCourse');
+    if (select) {
+      var courses = Array.isArray(result.adminCourses) ? result.adminCourses : [];
+      select.innerHTML = '<option value="">Choose a published course</option>' + courses.map(function (course) {
+        return '<option value="' + safe(course.course_id) + '">' + safe(course.title) + '</option>';
+      }).join('');
+      if (!courses.length) select.innerHTML = '<option value="">No published courses available</option>';
+    }
+    var starts = el('academyAdminStartsAt'), ends = el('academyAdminEndsAt');
+    if (starts && !starts.value) starts.value = localDateTimeValue(new Date(Date.now() + 60000));
+    if (ends && !ends.value) ends.value = localDateTimeValue(new Date(Date.now() + 3660000));
+  }
+  async function createAdminClass(event) {
+    event.preventDefault();
+    var button = el('academyAdminCreateClassButton');
+    var feedback = el('academyAdminClassFeedback');
+    var course = el('academyAdminCourse'), title = el('academyAdminClassTitle');
+    var description = el('academyAdminClassDescription'), starts = el('academyAdminStartsAt'), ends = el('academyAdminEndsAt');
+    if (!course || !course.value || !title || !starts || !ends || !starts.value || !ends.value) {
+      if (feedback) feedback.textContent = 'Complete the course, title, start and end fields.';
+      return;
+    }
+    if (button) button.disabled = true;
+    if (feedback) feedback.textContent = 'Creating your live classroom…';
+    try {
+      var result = await bridge().classroom('admin-create-session', {
+        courseId: course.value, title: title.value.trim(),
+        description: description ? description.value.trim() : '',
+        startsAt: new Date(starts.value).toISOString(),
+        endsAt: new Date(ends.value).toISOString()
+      });
+      if (feedback) feedback.textContent = 'Class scheduled. It is now available in the administrator timetable.';
+      if (title) title.value = '';
+      if (description) description.value = '';
+      await refresh();
+    } catch (error) {
+      if (feedback) feedback.textContent = error.message || 'Could not schedule the live class.';
+      status(error.message || 'Could not schedule the live class.', true);
+    } finally {
+      if (button) button.disabled = false;
     }
   }
   var raisedHands = new Set();
@@ -255,6 +308,7 @@
     }
   });
   document.addEventListener('DOMContentLoaded', function () {
+    if (el('academyAdminCreateClassForm')) el('academyAdminCreateClassForm').addEventListener('submit', createAdminClass);
     if (el('academyMicToggle')) el('academyMicToggle').addEventListener('click', function () { setMedia('microphone', !microphoneEnabled); });
     if (el('academyCameraToggle')) el('academyCameraToggle').addEventListener('click', function () { setMedia('camera', !cameraEnabled); });
     if (el('academyLeaveClass')) el('academyLeaveClass').addEventListener('click', leave);
