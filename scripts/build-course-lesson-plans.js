@@ -62,7 +62,7 @@ const refs = {
 function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function notesFor(title, profile) {
   const t=String(title).toLowerCase();
-  for(const [rx,data] of unitRules) if(rx.test(t)) return {concepts:data[0],sequence:data[1],errors:data[2]};
+  for(const [rx,concepts,sequence,errors] of unitRules) if(rx.test(t)) return {concepts,sequence,errors};
   return {
     concepts:['The purpose of '+title+' is to produce a defined workplace outcome that meets the course procedure, quality criteria and role requirements.','The learner must identify the required inputs, expected output, decision points and record that demonstrates the work.'],
     sequence:['Confirm the unit outcome, learner role, task instruction and applicable workplace requirements.','Prepare the required resources, equipment, information and safety controls for '+title+'.','Carry out the task in the approved sequence, checking critical stages against the procedure.','Review the result against quality criteria and correct or escalate any deviation.','Complete the appropriate record, handover and reflection.'],
