@@ -1,0 +1,55 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const courseId = 'nc-test-early-childhood-level-3';
+const course = {
+  name: 'Early Childhood Special Needs — Level 3',
+  cat: 'Education & Childcare',
+  level: 3,
+  lvlLabel: 'Advanced',
+  modules: [
+    { title: 'Module 1: Competency Units', lessons: [
+      { title: 'Support children with additional learning needs', type: 'lesson', duration: '40 hrs' },
+      { title: 'Module 1 Quiz', type: 'quiz', questions: 4, duration: '4 min' }
+    ] },
+    { title: 'FINAL ASSESSMENT', lessons: [
+      { title: 'Early Childhood Special Needs — Level 3 — Final Assessment', type: 'quiz', questions: 4, duration: '4 min', isFinal: true }
+    ] }
+  ]
+};
+const window = { NEW_QUIZBANK: {} };
+const document = {
+  readyState: 'loading',
+  addEventListener: function () {},
+  createElement: function () {
+    let value = '';
+    return {
+      set textContent(v) { value = String(v); },
+      get innerHTML() { return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    };
+  }
+};
+const sandbox = { window, document, COURSE_DATA: { [courseId]: course }, console };
+vm.createContext(sandbox);
+const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
+vm.runInContext(source, sandbox, { timeout: 5000 });
+
+const questions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, false);
+assert.equal(questions.length, 4, 'module assessment returns requested question count');
+questions.forEach((q, i) => {
+  assert.ok(q.q.includes('Support children with additional learning needs'), 'question is tied to the actual course unit');
+  assert.equal(q.opts.length, 4, 'question has four options');
+  assert.ok(q.ans >= 0 && q.ans < 4, 'answer index is valid');
+  assert.ok(q.exp && q.exp.length > 20, 'answer includes explanatory feedback');
+});
+const finalQuestions = window.generateCourseKnowledgeQuestions(courseId, 0, 4, true);
+assert.equal(finalQuestions.length, 4, 'final assessment can draw across all course units');
+const lesson = window.getLessonContent(courseId, 0, 0);
+assert.ok(lesson.content.includes('Early Childhood Special Needs'), 'lesson identifies the exact course');
+assert.ok(lesson.content.includes('Level 3 performance expectations'), 'lesson is calibrated to the course level');
+assert.ok(lesson.content.includes('Practical learning activity'), 'lesson includes applied practice');
+assert.ok(lesson.content.includes('Education &amp; Childcare'), 'early-childhood content is routed to the correct subject domain');
+console.log('COURSE CONTENT ENGINE: lesson routing, level alignment and assessment generation passed');
