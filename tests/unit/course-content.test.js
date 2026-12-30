@@ -64,7 +64,8 @@ vm.runInContext(plansSource, sandbox, { timeout: 10000 });
 assert.equal(window.COURSE_LESSON_PLANS.courseCount, 35, 'generated lesson-plan asset contains all courses');
 assert.equal(window.COURSE_LESSON_PLANS.lessonUnitCount, 1474, 'generated lesson-plan asset contains all competency units');
 function escapeExpected(value) {
-  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  // Match DOM textContent -> innerHTML escaping; quotes remain literal in text nodes.
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 const source = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'course-integrity.js'), 'utf8');
 vm.runInContext(source, sandbox, { timeout: 5000 });
