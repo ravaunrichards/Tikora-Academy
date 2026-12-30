@@ -16,6 +16,9 @@ echo "  parsed OK: $SYN_OK  failed: $SYN_BAD"
 echo "== 2. Grading unit tests =="
 node tests/unit/grading.test.js || FAILED=1
 
+echo "== 2a. Course content and assessment engine tests =="
+node tests/unit/course-content.test.js || FAILED=1
+
 echo "== 3. Course + quiz data integrity =="
 node tests/integration/data-integrity.test.js || FAILED=1
 
