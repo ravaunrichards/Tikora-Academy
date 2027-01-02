@@ -15,7 +15,7 @@
     "serve": "npx --yes serve app",
     "build:course-directories": "node scripts/build-course-directories.js",
     "check:tikora-standard": "node scripts/check-tikora-functional-standard.mjs",
-    "check:release-readiness": "node scripts/check-tikora-functional-standard.mjs --release-gate",
+    "check:release-readiness": "node scripts/check-release-readiness.mjs",
     "prebuild": "npm run check:tikora-standard",
     "pretest": "npm run check:tikora-standard"
   },
