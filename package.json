@@ -13,7 +13,11 @@
     "build:lesson-plans": "node scripts/build-course-lesson-plans.js",
     "build": "node scripts/build-registry.js && node scripts/build-sql-seed.js && node scripts/build-course-lesson-plans.js && node scripts/build-course-directories.js",
     "serve": "npx --yes serve app",
-    "build:course-directories": "node scripts/build-course-directories.js"
+    "build:course-directories": "node scripts/build-course-directories.js",
+    "check:tikora-standard": "node scripts/check-tikora-functional-standard.mjs",
+    "prebuild": "npm run check:tikora-standard",
+    "pretest": "npm run check:tikora-standard",
+    "release:readiness": "node scripts/check-release-readiness.mjs"
   },
   "engines": {
     "node": ">=16"
