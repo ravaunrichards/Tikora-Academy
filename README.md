@@ -13,11 +13,15 @@ A client-side Progressive Web App (PWA) for technical, vocational, academic, and
 
 ## Architecture and current boundaries
 
-The deployable runtime is the self-contained `app/` directory. `app/index.html` loads the browser modules in a fixed order; `app/service-worker.js` manages offline caching; and current learner state is stored in browser `localStorage`.
+The deployable runtime is the self-contained `app/` directory. `app/index.html` loads browser modules in a fixed order; `app/service-worker.js` manages offline caching; and the standalone PWA remains independently deployable.
 
-A Supabase/PostgreSQL backend is designed under `database/`, but it is **not deployed or connected as the authority for the running application**. Until that backend is implemented, accounts, permissions, progress, and certificates remain client-side and must not be treated as tamper-proof.
+**Identity is shared with TIKORA.** Standalone Academy uses the same TIKORA Supabase Auth project through `app/academy-auth.js`. When embedded in TIKORA, the host passes the current session and canonical profile through the origin-checked `TikoraAcademyBridge`; Academy does not create a separate identity store. The access token stays in memory and is sent only to the configured TIKORA Supabase functions.
 
-**Payments are not available in this release.** Bank-transfer instructions, stored bank account information, donation checkout, receipt collection, and the previous payment page have been removed. PayPal card processing is a possible future integration and is not configured or active.
+**Learning records are server-authoritative.** The shared TIKORA Supabase project contains the Academy LMS schema and the active `academy-learning` Edge Function. Authenticated operations cover learner overview, lesson progress, randomized assessment challenges, server-side grading, assessment attempts and completion certificates. The active `academy-classroom` function handles course controls, enrolment and live classroom operations. Browser-local state may support interface preferences or caching; it is not the authority for learner progress, grades or issued certificates. Lesson completion is learner self-attested, not independent proof of practical competence. Certificates are Academy course-completion records and do not imply HEART/NSTA or government accreditation.
+
+The standalone repository also contains a `database/` design directory for reference and development. Production Academy schema changes belong in the main TIKORA repository's ordered Supabase migrations and use the existing TIKORA project. Do not create a separate Academy Supabase or LiveKit project.
+
+**Payments are not available in this release.** Bank-transfer instructions, stored bank account information, donation checkout, receipt collection, and the previous payment page have been removed. PayPal card processing is not configured or active.
 
 ## Repository layout
 
