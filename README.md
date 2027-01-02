@@ -87,4 +87,4 @@ Serve **`app/`** as the HTTPS web document root. The Node tools, tests, database
 
 ## Project status
 
-See [docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md](docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md), [docs/audit/KNOWN_ISSUES.md](docs/audit/KNOWN_ISSUES.md), [docs/COMPLETENESS_AUDIT.md](docs/COMPLETENESS_AUDIT.md), and [docs/OPERATIONS.md](docs/OPERATIONS.md) for the current operational boundaries and verification requirements.
+The current source, deployment and shared-backend evidence is recorded in [docs/audit/ACADEMY_PRODUCTION_AUDIT_2027-01-02.md](docs/audit/ACADEMY_PRODUCTION_AUDIT_2027-01-02.md). Historical audit records are retained for traceability. See also [docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md](docs/audit/ACADEMY_RELEASE_GAP_AUDIT.md), [docs/audit/KNOWN_ISSUES.md](docs/audit/KNOWN_ISSUES.md), [docs/COMPLETENESS_AUDIT.md](docs/COMPLETENESS_AUDIT.md), and [docs/OPERATIONS.md](docs/OPERATIONS.md) for the current operational boundaries and verification requirements.
